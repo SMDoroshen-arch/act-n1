@@ -759,7 +759,7 @@
     t.textContent = msg;
     t.className = 'no-print show' + (type ? ' ' + type : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3200);
+    toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3400);
   }
 
   function safeSet(k, v) {
@@ -833,7 +833,10 @@
   }
 
   formIds.forEach(id => {
-    $(id).addEventListener('input', saveAllState);
+    $(id).addEventListener('input', () => {
+      if (id === 'notes-inp') voiceBaseText = $('notes-inp').value.trim();
+      saveAllState();
+    });
   });
   $('rt-warranty').addEventListener('click', () => setRepairType('warranty'));
   $('rt-nonwarranty').addEventListener('click', () => setRepairType('non-warranty'));
@@ -976,90 +979,194 @@
     const area = $('notes-inp');
     const cur = area.value.trim();
     area.value = cur ? (cur + '\n' + val) : val;
+    voiceBaseText = area.value.trim();
     e.target.value = '';
     saveAllState();
     showToast('Шаблон добавлен', 'ok');
   });
 
-  // --- Continuous Voice Input (Android-safe) ---
+  // --- Fixed Voice Input (Anti-Duplicate & Anti-Loop for Android Chrome) ---
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const isAndroid = /Android/i.test(navigator.userAgent);
   let recognition = null;
   let isRecording = false;
   let voiceBaseText = '';
   let restartTimer = null;
+  let recSessionId = 0;
+  let rapidFailCount = 0;
 
-  function setMicUI(active) {
+  function setMicUI(active, label = '') {
     const btn = $('btn-mic');
     btn.classList.toggle('recording', active);
-    btn.textContent = active ? '⏹ Остановить запись' : '🎤 Голосовой ввод';
+    btn.textContent = active ? (label || '⏹ Остановить запись (слушаю...)') : '🎤 Голосовой ввод';
+  }
+
+  function mergeTranscripts(chunks) {
+    let acc = '';
+    for (const raw of chunks) {
+      const part = (raw || '').trim();
+      if (!part) continue;
+      if (!acc) { acc = part; continue; }
+      const accLow = acc.toLowerCase();
+      const partLow = part.toLowerCase();
+      if (partLow === accLow || accLow.startsWith(partLow)) continue;
+      if (partLow.startsWith(accLow)) { acc = part; continue; }
+      acc += ' ' + part;
+    }
+    return acc.trim();
+  }
+
+  function appendUniqueText(base, addition) {
+    const b = (base || '').trim();
+    const a = (addition || '').trim();
+    if (!a) return b;
+    if (!b) return a;
+    return b + ' ' + a;
   }
 
   function startVoiceSession() {
-    if (!SpeechRec) return showToast('Голосовой ввод не поддерживается в этом браузере. Откройте в Chrome.', 'err');
+    if (!SpeechRec) return showToast('Голосовой ввод не поддерживается. Откройте в Chrome.', 'err');
     saveAllState();
     isRecording = true;
+    rapidFailCount = 0;
     voiceBaseText = $('notes-inp').value.trim();
-    setMicUI(true);
+    setMicUI(true, '⏹ Остановить запись (слушаю...)');
     launchRecognition();
   }
 
-  function stopVoiceSession() {
+  function stopVoiceSession(errMsg = '') {
     isRecording = false;
+    recSessionId++;
     clearTimeout(restartTimer);
     if (recognition) {
-      try { recognition.onend = null; recognition.stop(); } catch (e) {}
+      try {
+        recognition.onstart = null;
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        recognition.abort();
+      } catch (e) {}
       recognition = null;
     }
     setMicUI(false);
     saveAllState();
+    if (errMsg) showToast(errMsg, 'err');
   }
 
   function launchRecognition() {
     if (!isRecording) return;
+    clearTimeout(restartTimer);
+    if (recognition) {
+      try {
+        recognition.onstart = null;
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        recognition.abort();
+      } catch (e) {}
+      recognition = null;
+    }
+
+    const myId = ++recSessionId;
+    const startedAt = Date.now();
+    let gotResult = false;
+    let lastError = '';
+    let finalTextInSession = '';
+
     try {
-      recognition = new SpeechRec();
-      recognition.lang = 'ru-RU';
-      recognition.continuous = true;
-      recognition.interimResults = true;
+      const rec = new SpeechRec();
+      recognition = rec;
+      rec.lang = 'ru-RU';
+      rec.maxAlternatives = 1;
+      // Android Chrome duplicates words and drops sessions when continuous/interimResults are true
+      rec.continuous = !isAndroid;
+      rec.interimResults = !isAndroid;
 
-      let sessionFinal = '';
+      rec.onstart = () => {
+        if (myId !== recSessionId || !isRecording) return;
+        setMicUI(true, '⏹ Остановить запись (слушаю...)');
+      };
 
-      recognition.onresult = event => {
-        let interim = '';
-        let finals = '';
+      rec.onresult = event => {
+        if (myId !== recSessionId || !isRecording) return;
+        gotResult = true;
+        rapidFailCount = 0;
+
+        const finalChunks = [];
+        let interimText = '';
+
         for (let i = 0; i < event.results.length; i++) {
-          const chunk = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finals += chunk + ' ';
-          else interim += chunk;
+          const res = event.results[i];
+          const txt = (res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
+          if (!txt) continue;
+          if (res.isFinal) {
+            finalChunks.push(txt);
+          } else if (!isAndroid) {
+            interimText = txt;
+          }
         }
-        sessionFinal = finals.trim();
-        const combined = [voiceBaseText, sessionFinal, interim.trim()].filter(Boolean).join(' ');
-        $('notes-inp').value = combined;
+
+        finalTextInSession = mergeTranscripts(finalChunks);
+        const displaySession = (!isAndroid && interimText)
+          ? appendUniqueText(finalTextInSession, interimText)
+          : finalTextInSession;
+
+        $('notes-inp').value = appendUniqueText(voiceBaseText, displaySession);
         saveAllState();
       };
 
-      recognition.onerror = event => {
-        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          showToast('Нет доступа к микрофону. Разрешите микрофон в настройках браузера.', 'err');
-          stopVoiceSession();
+      rec.onerror = event => {
+        if (myId !== recSessionId) return;
+        lastError = event.error || '';
+        if (lastError === 'not-allowed' || lastError === 'service-not-allowed') {
+          stopVoiceSession('Нет доступа к микрофону. Разрешите микрофон в настройках браузера.');
+        } else if (lastError === 'audio-capture') {
+          stopVoiceSession('Микрофон занят другим приложением или недоступен.');
         }
       };
 
-      recognition.onend = () => {
-        if (isRecording) {
-          voiceBaseText = $('notes-inp').value.trim();
-          restartTimer = setTimeout(() => {
-            if (isRecording) launchRecognition();
-          }, 160);
-        } else {
+      rec.onend = () => {
+        if (myId !== recSessionId) return;
+        recognition = null;
+
+        if (finalTextInSession) {
+          voiceBaseText = appendUniqueText(voiceBaseText, finalTextInSession);
+          $('notes-inp').value = voiceBaseText;
+          saveAllState();
+        }
+
+        if (!isRecording) {
           setMicUI(false);
+          return;
         }
+
+        const elapsed = Date.now() - startedAt;
+        if (!gotResult && elapsed < 500 && lastError !== 'no-speech') {
+          rapidFailCount++;
+          if (rapidFailCount >= 3) {
+            stopVoiceSession('Сбой микрофона в браузере. Используйте микрофон на клавиатуре или нажмите снова.');
+            return;
+          }
+        } else {
+          rapidFailCount = 0;
+        }
+
+        const delay = isAndroid ? (lastError === 'no-speech' ? 750 : 450) : 250;
+        setMicUI(true, '⏹ Остановить запись (пауза...)');
+        restartTimer = setTimeout(() => {
+          if (isRecording && myId === recSessionId) launchRecognition();
+        }, delay);
       };
 
-      recognition.start();
+      rec.start();
     } catch (e) {
-      if (isRecording) {
-        restartTimer = setTimeout(() => { if (isRecording) launchRecognition(); }, 350);
+      rapidFailCount++;
+      if (rapidFailCount >= 3) {
+        stopVoiceSession('Не удалось запустить микрофон. Проверьте разрешения браузера.');
+      } else {
+        restartTimer = setTimeout(() => {
+          if (isRecording && myId === recSessionId) launchRecognition();
+        }, 600);
       }
     }
   }
@@ -1734,6 +1841,7 @@
     ['f-tool','f-work1','f-work2','f-part1','f-part2','f-part3','f-sum','f-comment','notes-inp'].forEach(id => {
       $(id).value = '';
     });
+    voiceBaseText = '';
     $('f-date').value = getDefaultDateStr();
     $('f-master').value = 'SD';
     setRepairType('', false);
