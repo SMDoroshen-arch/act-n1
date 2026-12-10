@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#111827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Акт N1">
+<title>Акт N1 — Генератор актов ремонта</title>
+<link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='84' fill='%23ffffff'%3EN1%3C/text%3E%3Cpolygon points='148,36 168,36 168,56' fill='%2310b981'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='84' fill='%23ffffff'%3EN1%3C/text%3E%3Cpolygon points='148,36 168,36 168,56' fill='%2310b981'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --green: #059669;
+    --green-dark: #047857;
+    --red: #dc2626;
+    --amber: #d97706;
+    --dark: #111827;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px; line-height: 1.4;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--dark); color: #fff;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-badge {
+    background: #fff; color: var(--dark);
+    font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 6px;
+  }
+  .btn-settings {
+    background: #1f2937; color: #fff; border: 1px solid #374151;
+    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-settings:active { background: #374151; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    background: #ef4444;
+  }
+  .dot.ok { background: #10b981; }
+
+  /* Layout */
+  .wrap {
+    max-width: 860px; margin: 0 auto;
+    padding: 12px 12px 90px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .card-title {
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  /* Settings panel (hidden by default) */
+  #settings-panel { display: none; border-color: #cbd5e1; background: #f8fafc; }
+  #settings-panel.open { display: block; }
+  .field-label {
+    display: block; font-size: 12px; font-weight: 700; color: #334155;
+    text-transform: uppercase; letter-spacing: 0.4px; margin: 0 0 6px;
+  }
+  .input-row { display: flex; gap: 8px; align-items: center; }
+  .inp, .sel, .txt {
+    width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 12px; font-size: 14px; font-family: inherit;
+    background: #fff; color: var(--ink); outline: none;
+  }
+  .inp:focus, .sel:focus, .txt:focus { border-color: var(--primary); }
+  .txt { min-height: 98px; resize: vertical; line-height: 1.45; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .hint a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+  /* Buttons */
+  .btn {
+    border: none; border-radius: 11px; padding: 11px 14px;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: opacity 0.15s, transform 0.08s;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-full { width: 100%; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--green-dark); }
+  .btn-dark { background: var(--dark); color: #fff; }
+  .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+  .btn-danger-soft { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .btn-mic {
+    background: #fff1f2; color: #be123c; border: 1.5px solid #fecdd3;
+  }
+  .btn-mic.recording {
+    background: #dc2626; color: #fff; border-color: #dc2626;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); }
+    70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+    100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Photo upload */
+  .photo-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .photo-preview-wrap {
+    display: none; align-items: center; gap: 10px;
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px; margin-bottom: 10px;
+  }
+  .photo-preview-wrap.has-photo { display: flex; }
+  .photo-thumb {
+    width: 58px; height: 58px; object-fit: cover;
+    border-radius: 8px; border: 1px solid #cbd5e1; flex-shrink: 0;
+  }
+  .photo-meta { flex: 1; font-size: 12px; color: #334155; }
+  .photo-meta strong { display: block; font-size: 13px; color: var(--ink); }
+
+  /* AI status bar */
+  .ai-status {
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-size: 13px; font-weight: 600;
+  }
+  .ai-status.show { display: flex; }
+  .btn-cancel-ai {
+    background: #fff; color: #b91c1c; border: 1px solid #fca5a5;
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Preview Stage (A5 Landscape: 210x148mm => 794x559px) */
+  .preview-shell {
+    width: 100%; overflow: hidden;
+    background: #cbd5e1; border-radius: 12px; padding: 10px;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  #preview-stage {
+    position: relative;
+    width: 794px; height: 559px;
+    transform-origin: top left;
+    flex-shrink: 0;
+  }
+  .act-sheet {
+    width: 794px; height: 559px;
+    background: #ffffff; color: #111111;
+    padding: 20px 26px 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sheet header */
+  .sheet-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .sheet-logo-col {
+    width: 245px; display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .sheet-exec {
+    align-self: flex-end; font-size: 12px; color: #333; margin-top: -12px; margin-right: 4px;
+  }
+  .sheet-info-col { width: 475px; }
+  .sheet-title-wrap {
+    display: flex; align-items: baseline; gap: 4px;
+    font-size: 18px; font-weight: 700; color: #111; margin-bottom: 6px;
+  }
+  .sheet-date-inp {
+    font-family: inherit; font-size: 18px; font-weight: 700; color: #111;
+    border: none; border-bottom: 1px dashed transparent; background: transparent;
+    padding: 0; width: 205px; outline: none;
+  }
+  .sheet-date-inp:focus { border-bottom-color: var(--primary); background: #eff6ff; }
+  .sheet-req {
+    font-size: 11.5px; line-height: 1.35; color: #222;
+  }
+
+  /* Sheet table */
+  .act-table {
+    width: 100%; border-collapse: collapse; table-layout: fixed;
+    margin-bottom: 7px;
+  }
+  .act-table th, .act-table td {
+    border: 1.2px solid #222; padding: 0; vertical-align: middle;
+  }
+  .act-table .col-num { width: 32px; text-align: center; font-size: 12px; color: #222; }
+  .act-table .col-main { width: 510px; }
+  .act-table .col-type { width: 200px; }
+  .act-table .hdr-cell {
+    text-align: center; font-size: 13px; font-weight: 700; color: #111;
+    height: 22px; background: #fff;
+  }
+  .act-table .hdr-sub {
+    text-align: center; font-size: 13px; font-weight: 400; color: #111;
+    height: 22px;
+  }
+  .act-table .data-row { height: 24px; }
+  .cell-inp {
+    width: 100%; height: 23px; border: none; outline: none; background: transparent;
+    font-family: Arial, sans-serif; font-size: 12.5px; color: #000;
+    padding: 2px 6px;
+  }
+  .cell-inp:focus { background: #eff6ff; }
+
+  .repair-type-cell {
+    vertical-align: top !important; padding: 5px 4px !important; text-align: center;
+  }
+  .rt-wrap {
+    display: flex; align-items: center; justify-content: space-around; gap: 2px;
+    margin-top: 2px;
+  }
+  .rt-opt {
+    font-size: 11.5px; color: #111; padding: 3px 6px; border-radius: 999px;
+    cursor: pointer; border: 1.6px solid transparent; user-select: none;
+    white-space: nowrap;
+  }
+  .rt-opt.active {
+    border-color: #111; font-weight: 700;
+  }
+
+  /* Sum line */
+  .sum-row {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: #111; margin: 5px 0 6px;
+  }
+  .sum-box {
+    width: 112px; height: 22px; border: 1.2px dashed #222;
+    font-family: Arial, sans-serif; font-size: 12.5px; text-align: center;
+    padding: 1px 4px; outline: none; background: transparent;
+  }
+  .sum-box:focus { background: #eff6ff; border-color: var(--primary); }
+
+  /* Comment lined block (5 lines) */
+  .comment-wrap {
+    position: relative; margin-bottom: 10px;
+  }
+  .comment-label {
+    position: absolute; left: 0; top: 1px;
+    font-size: 12.5px; color: #111; pointer-events: none; z-index: 2;
+    background: #fff; padding-right: 4px;
+  }
+  .comment-area {
+    width: 100%; height: 110px; /* 5 lines x 22px */
+    border: none; outline: none; resize: none; overflow: hidden;
+    font-family: Arial, sans-serif; font-size: 12.5px; line-height: 22px;
+    color: #000; text-indent: 88px; padding: 0; margin: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 20.8px,
+      #222 20.8px,
+      #222 22px
+    );
+  }
+  .comment-area:focus { background-color: rgba(239,246,255,0.45); }
+
+  /* Master footer */
+  .master-row {
+    display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: #111;
+  }
+  .master-inp {
+    width: 240px; border: none; border-bottom: 1.2px solid #222;
+    font-family: Arial, sans-serif; font-size: 13px; font-weight: 700;
+    padding: 0 6px 1px; outline: none; background: transparent; color: #000;
+  }
+  .master-inp:focus { background: #eff6ff; }
+
+  /* Ready act card */
+  #ready-card { display: none; border: 1.5px solid #6ee7b7; background: #ecfdf5; }
+  #ready-card.show { display: block; }
+  .ready-img {
+    width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid #cbd5e1; background: #fff; display: block; margin-top: 10px;
+  }
+
+  /* Fullscreen viewer */
+  #fs-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: #ffffff; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px;
+  }
+  #fs-overlay.open { display: flex; }
+  #fs-overlay img {
+    max-width: 100%; max-height: 86vh; object-fit: contain;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.12);
+  }
+  .fs-close {
+    position: fixed; top: 12px; right: 12px;
+    background: rgba(15,23,42,0.82); color: #fff; border: none;
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  /* PIN Lock Screen */
+  #pin-screen {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: #0f172a; color: #fff;
+    flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+  }
+  #pin-screen.locked { display: flex; }
+  .pin-dots { display: flex; gap: 14px; margin: 18px 0 24px; }
+  .pin-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid #64748b; background: transparent;
+  }
+  .pin-dot.filled { background: #10b981; border-color: #10b981; }
+  .pin-pad {
+    display: grid; grid-template-columns: repeat(3, 74px); gap: 12px;
+  }
+  .pin-key {
+    height: 60px; border-radius: 14px; border: 1px solid #334155;
+    background: #1e293b; color: #fff; font-size: 22px; font-weight: 700; cursor: pointer;
+  }
+  .pin-key:active { background: #334155; }
+  .pin-err { color: #f87171; font-size: 13px; min-height: 20px; margin-bottom: 8px; }
+
+  /* Single clean bottom toast */
+  #toast {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(24px);
+    z-index: 150; max-width: calc(100vw - 24px);
+    background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.err { background: #b91c1c; }
+  #toast.ok { background: #047857; }
+
+  /* Print CSS */
+  @media print {
+    @page { size: 210mm 148mm; margin: 0; }
+    body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .topbar, .no-print, #toast, #fs-overlay, #pin-screen { display: none !important; }
+    .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+    .preview-card { border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+    .preview-card .card-title { display: none !important; }
+    .preview-shell { background: #fff !important; padding: 0 !important; border-radius: 0 !important; display: block !important; height: auto !important; }
+    #preview-stage { transform: none !important; width: 210mm !important; height: 148mm !important; }
+    .act-sheet { width: 210mm !important; height: 148mm !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PIN Lock Overlay -->
+<div id="pin-screen">
+  <div style="font-size:13px; color:#94a3b8; font-weight:700; letter-spacing:1px;">NUMBER ONE • АКТ РЕМОНТА</div>
+  <h2 style="margin:6px 0 0; font-size:20px;">Введите PIN-код</h2>
+  <div class="pin-dots" id="pin-dots">
+    <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+  </div>
+  <div class="pin-err" id="pin-err"></div>
+  <div class="pin-pad">
+    <button type="button" class="pin-key" data-k="1">1</button>
+    <button type="button" class="pin-key" data-k="2">2</button>
+    <button type="button" class="pin-key" data-k="3">3</button>
+    <button type="button" class="pin-key" data-k="4">4</button>
+    <button type="button" class="pin-key" data-k="5">5</button>
+    <button type="button" class="pin-key" data-k="6">6</button>
+    <button type="button" class="pin-key" data-k="7">7</button>
+    <button type="button" class="pin-key" data-k="8">8</button>
+    <button type="button" class="pin-key" data-k="9">9</button>
+    <button type="button" class="pin-key" data-k="C" style="font-size:15px;color:#cbd5e1;">Сброс</button>
+    <button type="button" class="pin-key" data-k="0">0</button>
+    <button type="button" class="pin-key" data-k="B" style="font-size:18px;">⌫</button>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="topbar no-print">
+  <div class="brand">
+    <span class="brand-badge">N1</span>
+    <span>NUMBER ONE • Акт ремонта</span>
+  </div>
+  <button type="button" class="btn-settings" id="btn-toggle-settings">
+    <span class="dot" id="api-dot"></span>
+    <span>⚙️ Настройки</span>
+  </button>
+</header>
+
+<main class="wrap">
+  <!-- Hidden Settings Panel -->
+  <section class="card no-print" id="settings-panel">
+    <div class="card-title">
+      <span>Настройки Gemini API и защиты</span>
+      <span class="card-sub" id="active-model-label">Модель: авто</span>
+    </div>
+
+    <label class="field-label" for="api-key-inp">Gemini API-ключ</label>
+    <div class="input-row">
+      <input type="password" id="api-key-inp" class="inp" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+      <button type="button" class="btn btn-soft" id="btn-eye" style="padding:10px 12px;" title="Показать/скрыть">👁️</button>
+    </div>
+    <p class="hint">
+      Бесплатный ключ: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (нужен VPN). Ключ хранится только в памяти этого телефона.
+    </p>
+    <div class="grid-2" style="margin-top:10px;">
+      <button type="button" class="btn btn-primary" id="btn-save-api">Сохранить ключ</button>
+      <button type="button" class="btn btn-soft" id="btn-test-api">Проверить ключ</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <label class="field-label" for="pin-inp">Защита входа (4-значный PIN, по желанию)</label>
+    <div class="input-row">
+      <input type="tel" inputmode="numeric" maxlength="4" id="pin-inp" class="inp" placeholder="Например: 1234">
+      <button type="button" class="btn btn-dark" id="btn-save-pin" style="white-space:nowrap;">Задать PIN</button>
+      <button type="button" class="btn btn-danger-soft" id="btn-clear-pin" style="white-space:nowrap;">Убрать</button>
+    </div>
+    <p class="hint" id="pin-status-hint">PIN-код не установлен.</p>
+  </section>
+
+  <!-- Step 1: Input & AI -->
+  <section class="card no-print">
+    <div class="card-title">
+      <span>1. Фото инструмента и описание поломки</span>
+      <span class="card-sub">Голос + ИИ</span>
+    </div>
+
+    <!-- Photo input -->
+    <input type="file" id="photo-input" accept="image/*" style="display:none;">
+    <div class="photo-bar">
+      <button type="button" class="btn btn-soft btn-full" id="btn-photo">📷 Фото коробки / шильдика (для точной модели)</button>
+    </div>
+    <div class="photo-preview-wrap" id="photo-preview-wrap">
+      <img id="photo-thumb" class="photo-thumb" alt="Фото инструмента">
+      <div class="photo-meta">
+        <strong>Фото прикреплено</strong>
+        <span id="photo-size-info">Сжато для быстрой отправки</span>
+      </div>
+      <button type="button" class="btn btn-danger-soft" id="btn-remove-photo" style="padding:7px 11px;">✕</button>
+    </div>
+
+    <!-- Voice button -->
+    <button type="button" class="btn btn-mic btn-full" id="btn-mic" style="margin-bottom:10px;">
+      🎤 Голосовой ввод
+    </button>
+
+    <!-- Notes textarea -->
+    <textarea id="notes-inp" class="txt" placeholder="Надиктуй или напиши своими словами: что за инструмент, что вышло из строя, какие запчасти менялись (если не менялись — не пиши), гарантия или ремонт по лояльности..."></textarea>
+
+    <!-- Quick tags dropdown -->
+    <div style="margin-top:10px;">
+      <label class="field-label" for="tag-select">Быстрые теги (шаблоны причин)</label>
+      <select id="tag-select" class="sel">
+        <option value="">— Добавить шаблон причины —</option>
+        <option value="Случай негарантийный, но выполнен ремонт в рамках лояльности сервисного центра (в виде исключения).">Ремонт по лояльности СЦ (в виде исключения)</option>
+        <option value="Перегрузка инструмента при эксплуатации, перегрев обмоток электродвигателя.">Перегрузка / перегрев обмоток</option>
+        <option value="Естественный износ расходных элементов (щётки, подшипники, уплотнения).">Естественный износ расходников</option>
+        <option value="Попадание пыли, влаги или посторонних частиц внутрь механизма.">Попадание пыли / влаги / грязи</option>
+        <option value="Нарушение правил хранения и эксплуатации: замерзание воды/жидкости при отрицательной температуре, заклинивание узла без разрушения деталей.">Замерзание на морозе (нарушение эксплуатации)</option>
+        <option value="Работа без смазки или использование некачественной топливной смеси.">Работа без смазки / плохая топливная смесь</option>
+        <option value="Механическое повреждение узлов вследствие удара или падения инструмента.">Механическое повреждение / удар</option>
+        <option value="Выявлен производственный дефект. Выполнен гарантийный ремонт.">Заводской брак (гарантийный ремонт)</option>
+        <option value="Признаки самостоятельного вскрытия или неквалифицированного вмешательства.">Самостоятельное вскрытие / ремонт</option>
+        <option value="Заявленная неисправность при диагностике не подтвердилась. Проведена проверка и профилактика.">Неисправность не подтвердилась (диагностика)</option>
+      </select>
+    </div>
+
+    <!-- Fill via AI -->
+    <button type="button" class="btn btn-primary btn-full" id="btn-fill-ai" style="margin-top:12px; padding:13px;">
+      ⚡ Заполнить акт через ИИ
+    </button>
+
+    <div class="ai-status" id="ai-status">
+      <span id="ai-status-text">Запрос к Gemini... (0 с)</span>
+      <button type="button" class="btn-cancel-ai" id="btn-cancel-ai">Отмена</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Share / PDF / Print -->
+  <section class="card no-print">
+    <div class="card-title">
+      <span>2. Отправка PDF в MAX и печать</span>
+      <span class="card-sub">A5 • 210×148 мм</span>
+    </div>
+
+    <button type="button" class="btn btn-green btn-full" id="btn-share-pdf" style="padding:14px; font-size:15px; margin-bottom:9px;">
+      📤 Поделиться PDF (A5)
+    </button>
+
+    <div class="grid-3">
+      <button type="button" class="btn btn-dark" id="btn-download-pdf" style="font-size:13px; padding:10px 6px;">💾 PDF</button>
+      <button type="button" class="btn btn-soft" id="btn-print" style="font-size:13px; padding:10px 6px;">🖨️ Печать</button>
+      <button type="button" class="btn btn-soft" id="btn-clear" style="font-size:13px; padding:10px 6px;">🗑️ Сброс (SD)</button>
+    </div>
+  </section>
+
+  <!-- Ready Act Card -->
+  <section class="card no-print" id="ready-card">
+    <div class="card-title" style="color:#065f46;">
+      <span>Готовый акт (A5)</span>
+      <span class="card-sub" id="ready-filename" style="color:#047857;"></span>
+    </div>
+    <div class="grid-3">
+      <button type="button" class="btn btn-green" id="btn-ready-share-pdf" style="font-size:12px; padding:9px 6px;">📤 PDF</button>
+      <button type="button" class="btn btn-primary" id="btn-ready-share-png" style="font-size:12px; padding:9px 6px;">🖼️ PNG</button>
+      <button type="button" class="btn btn-soft" id="btn-fullscreen" style="font-size:12px; padding:9px 6px;">🔍 На экран</button>
+    </div>
+    <img id="ready-img" class="ready-img" alt="Готовый акт A5">
+    <p class="hint" style="color:#065f46;">Если мессенджер не прикрепил файл — нажми «PNG» или зажми пальцем изображение выше.</p>
+  </section>
+
+  <!-- Step 3: Live Editable A5 Form Preview -->
+  <section class="card preview-card">
+    <div class="card-title no-print">
+      <span>3. Бланк акта (можно править вручную)</span>
+      <span class="card-sub">Половинка A4 • A5 альбомный</span>
+    </div>
+
+    <div class="preview-shell" id="preview-shell">
+      <div id="preview-stage">
+        <div class="act-sheet" id="act-sheet">
+          <!-- Header -->
+          <div class="sheet-head">
+            <div class="sheet-logo-col">
+              <!-- Monochrome Vector Logo NUMBER ONE + 2 gears + wrench -->
+              <svg viewBox="0 0 215 92" width="188" height="80" xmlns="http://www.w3.org/2000/svg" aria-label="NUMBER ONE">
+                <!-- Letter N -->
+                <g fill="#555555">
+                  <polygon points="8,4 22,4 22,42 8,42"/>
+                  <polygon points="22,4 38,30 38,42 22,16" fill="#444444"/>
+                  <polygon points="36,4 50,4 50,42 36,42" fill="#6b6b6b"/>
+                  <polygon points="24,4 36,4 36,22" fill="#777777" opacity="0.55"/>
+                </g>
+                <!-- NUMBER ONE text -->
+                <text x="58" y="21" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="18.5" letter-spacing="1.2" fill="#4a4a4a">NUMBER</text>
+                <text x="58" y="40" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="18.5" letter-spacing="1.4" fill="#737373">ONE</text>
+                <!-- Corner triangle near R -->
+                <polygon points="170,2 183,2 183,15" fill="#555555"/>
+                <!-- Big hollow gear (12 teeth) centered at (92, 65) -->
+                <g transform="translate(92,65)" fill="#737373">
+                  <circle r="15.5"/>
+                  <rect x="-2.4" y="-19.5" width="4.8" height="39" rx="0.8"/>
+                  <rect x="-2.4" y="-19.5" width="4.8" height="39" rx="0.8" transform="rotate(30)"/>
+                  <rect x="-2.4" y="-19.5" width="4.8" height="39" rx="0.8" transform="rotate(60)"/>
+                  <rect x="-2.4" y="-19.5" width="4.8" height="39" rx="0.8" transform="rotate(90)"/>
+                  <rect x="-2.4" y="-19.5" width="4.8" height="39" rx="0.8" transform="rotate(120)"/>
+                  <rect x="-2.4" y="-19.5" width="4.8" height="39" rx="0.8" transform="rotate(150)"/>
+                  <circle r="10.2" fill="#ffffff"/>
+                </g>
+                <!-- Small hollow gear (8 teeth) centered at (119, 54) -->
+                <g transform="translate(119,54)" fill="#737373">
+                  <circle r="8.2"/>
+                  <rect x="-1.7" y="-11" width="3.4" height="22" rx="0.6"/>
+                  <rect x="-1.7" y="-11" width="3.4" height="22" rx="0.6" transform="rotate(45)"/>
+                  <rect x="-1.7" y="-11" width="3.4" height="22" rx="0.6" transform="rotate(90)"/>
+                  <rect x="-1.7" y="-11" width="3.4" height="22" rx="0.6" transform="rotate(135)"/>
+                  <circle r="4.8" fill="#ffffff"/>
+                </g>
+                <!-- Double-ended open wrench below big gear -->
+                <g fill="#737373">
+                  <rect x="77" y="81.5" width="30" height="5.2" rx="1"/>
+                  <circle cx="75.5" cy="84.1" r="6.2"/>
+                  <circle cx="108.5" cy="84.1" r="6.2"/>
+                  <!-- Jaw cutouts -->
+                  <rect x="68" y="81.6" width="7.2" height="5" rx="1.2" fill="#ffffff"/>
+                  <rect x="108.8" y="81.6" width="7.2" height="5" rx="1.2" fill="#ffffff"/>
+                </g>
+              </svg>
+              <div class="sheet-exec">Исполнитель:</div>
+            </div>
+
+            <div class="sheet-info-col">
+              <div class="sheet-title-wrap">
+                <span>Акт передачи из ремонта</span>
+                <input type="text" id="f-date" class="sheet-date-inp" value="">
+              </div>
+              <div class="sheet-req">
+                Индивидуальный предприниматель Сибирко М.Д. ИНН<br>
+                263203175220 Юридический адрес: 357501, Россия,<br>
+                Ставропольский край, г. Пятигорск, тел.+7 906 411-79-88
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Table -->
+          <table class="act-table">
+            <colgroup>
+              <col class="col-num">
+              <col class="col-main">
+              <col class="col-type">
+            </colgroup>
+            <tr>
+              <th class="hdr-cell" style="font-weight:400;">№</th>
+              <th colspan="2" class="hdr-cell">Наименование инструмента</th>
+            </tr>
+            <tr class="data-row">
+              <td class="col-num">1</td>
+              <td colspan="2"><input type="text" id="f-tool" class="cell-inp" placeholder=""></td>
+            </tr>
+            <tr>
+              <td class="col-num"></td>
+              <td class="hdr-sub">Выполненная работа:</td>
+              <td class="hdr-cell">Вид ремонта:</td>
+            </tr>
+            <tr class="data-row">
+              <td class="col-num">1</td>
+              <td><input type="text" id="f-work1" class="cell-inp"></td>
+              <td rowspan="2" class="repair-type-cell">
+                <div class="rt-wrap">
+                  <span class="rt-opt" id="rt-warranty" data-val="warranty">Гарантийный</span>
+                  <span class="rt-opt" id="rt-nonwarranty" data-val="non-warranty">Не гарантийный</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="data-row">
+              <td class="col-num">2</td>
+              <td><input type="text" id="f-work2" class="cell-inp"></td>
+            </tr>
+            <tr>
+              <td class="col-num"></td>
+              <td colspan="2" class="hdr-sub">Установленные запчасти:</td>
+            </tr>
+            <tr class="data-row">
+              <td class="col-num">1</td>
+              <td colspan="2"><input type="text" id="f-part1" class="cell-inp"></td>
+            </tr>
+            <tr class="data-row">
+              <td class="col-num">2</td>
+              <td colspan="2"><input type="text" id="f-part2" class="cell-inp"></td>
+            </tr>
+            <tr class="data-row">
+              <td class="col-num">3</td>
+              <td colspan="2"><input type="text" id="f-part3" class="cell-inp"></td>
+            </tr>
+          </table>
+
+          <!-- Sum -->
+          <div class="sum-row">
+            <span>Всего наименований на сумму</span>
+            <input type="text" id="f-sum" class="sum-box" value="">
+            <span>руб. (Заполняется, если платный ремонт)</span>
+          </div>
+
+          <!-- Comment (5 lines) -->
+          <div class="comment-wrap">
+            <span class="comment-label">Комментарий:</span>
+            <textarea id="f-comment" class="comment-area" rows="5"></textarea>
+          </div>
+
+          <!-- Master -->
+          <div class="master-row">
+            <span>Мастер:</span>
+            <input type="text" id="f-master" class="master-inp" value="SD">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Fullscreen Image Modal -->
+<div id="fs-overlay" class="no-print">
+  <button type="button" class="fs-close" id="btn-fs-close">✕ Закрыть</button>
+  <img id="fs-img" alt="Акт на весь экран">
+</div>
+
+<!-- Single Toast -->
+<div id="toast" class="no-print"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // --- Dynamic PWA Manifest ---
+  try {
+    const manifest = {
+      name: "Акт передачи из ремонта — Number One",
+      short_name: "Акт N1",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#f1f5f9",
+      theme_color: "#111827",
+      icons: [{
+        src: document.getElementById('pwa-icon').href,
+        sizes: "192x192",
+        type: "image/svg+xml"
+      }]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const mLink = document.createElement('link');
+    mLink.rel = 'manifest';
+    mLink.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(mLink);
+  } catch (e) {}
+
+  // --- Helpers & Storage ---
+  const STORAGE_KEY = 'n1_repair_act_state_v6';
+  const API_KEY_STORE = 'n1_gemini_api_key_v6';
+  const MODEL_STORE = 'n1_gemini_model_v6';
+  const PIN_STORE = 'n1_app_pin_v6';
+
+  const $ = id => document.getElementById(id);
+
+  const MONTHS_RU = [
+    'январь','февраль','март','апрель','май','июнь',
+    'июль','август','сентябрь','октябрь','ноябрь','декабрь'
+  ];
+  function getDefaultDateStr() {
+    const d = new Date();
+    return MONTHS_RU[d.getMonth()] + ' ' + d.getFullYear() + ' г.';
+  }
+
+  let toastTimer = null;
+  function showToast(msg, type = '') {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'no-print show' + (type ? ' ' + type : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3200);
+  }
+
+  function safeSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+    try { sessionStorage.setItem(k, v); } catch (e) {}
+  }
+  function safeGet(k) {
+    try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+    try { const v = sessionStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+    return '';
+  }
+
+  // --- State ---
+  let repairType = ''; // 'warranty' | 'non-warranty' | ''
+  let photoBase64 = '';
+  let photoMime = 'image/jpeg';
+  let lastPdfBlob = null;
+  let lastPngBlob = null;
+  let lastPngUrl = '';
+  let lastFileBase = 'Акт_SD';
+  let aiAbort = null;
+  let aiTickTimer = null;
+
+  const formIds = ['f-date','f-tool','f-work1','f-work2','f-part1','f-part2','f-part3','f-sum','f-comment','f-master','notes-inp'];
+
+  function saveAllState() {
+    const data = { repairType, apiKey: $('api-key-inp').value.trim() };
+    formIds.forEach(id => { data[id] = $(id).value; });
+    const raw = JSON.stringify(data);
+    safeSet(STORAGE_KEY, raw);
+    try { window.name = 'N1STATE:' + raw; } catch (e) {}
+  }
+
+  function loadAllState() {
+    let raw = safeGet(STORAGE_KEY);
+    if (!raw && typeof window.name === 'string' && window.name.startsWith('N1STATE:')) {
+      raw = window.name.slice(8);
+    }
+    if (raw) {
+      try {
+        const data = JSON.parse(raw);
+        formIds.forEach(id => {
+          if (typeof data[id] === 'string') $(id).value = data[id];
+        });
+        if (data.repairType) setRepairType(data.repairType, false);
+        if (data.apiKey && !safeGet(API_KEY_STORE)) safeSet(API_KEY_STORE, data.apiKey);
+      } catch (e) {}
+    }
+    if (!$('f-date').value.trim()) $('f-date').value = getDefaultDateStr();
+    if (!$('f-master').value.trim()) $('f-master').value = 'SD';
+
+    const savedKey = safeGet(API_KEY_STORE);
+    if (savedKey) $('api-key-inp').value = savedKey;
+    updateApiStatusUI();
+    updatePinHint();
+  }
+
+  function updateApiStatusUI() {
+    const key = $('api-key-inp').value.trim();
+    const dot = $('api-dot');
+    dot.classList.toggle('ok', key.length > 15);
+    const cachedModel = safeGet(MODEL_STORE);
+    $('active-model-label').textContent = 'Модель: ' + (cachedModel ? cachedModel.replace('models/','') : 'авто');
+  }
+
+  function setRepairType(val, persist = true) {
+    repairType = (repairType === val && persist) ? '' : val;
+    $('rt-warranty').classList.toggle('active', repairType === 'warranty');
+    $('rt-nonwarranty').classList.toggle('active', repairType === 'non-warranty');
+    if (persist) saveAllState();
+  }
+
+  // Bind inputs for instant persistence
+  formIds.forEach(id => {
+    $(id).addEventListener('input', saveAllState);
+  });
+  $('rt-warranty').addEventListener('click', () => setRepairType('warranty'));
+  $('rt-nonwarranty').addEventListener('click', () => setRepairType('non-warranty'));
+
+  // --- PIN Lock Logic ---
+  let pinBuffer = '';
+  function updatePinHint() {
+    const pin = safeGet(PIN_STORE);
+    $('pin-status-hint').textContent = pin ? 'PIN-код включён (4 цифры).' : 'PIN-код не установлен.';
+  }
+  function checkPinOnStart() {
+    const savedPin = safeGet(PIN_STORE);
+    if (savedPin && savedPin.length === 4) {
+      $('pin-screen').classList.add('locked');
+    }
+  }
+  function renderPinDots() {
+    const dots = $('pin-dots').children;
+    for (let i = 0; i < 4; i++) {
+      dots[i].classList.toggle('filled', i < pinBuffer.length);
+    }
+  }
+  document.querySelectorAll('.pin-key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.k;
+      $('pin-err').textContent = '';
+      if (k === 'C') pinBuffer = '';
+      else if (k === 'B') pinBuffer = pinBuffer.slice(0, -1);
+      else if (pinBuffer.length < 4) pinBuffer += k;
+      renderPinDots();
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === safeGet(PIN_STORE)) {
+          $('pin-screen').classList.remove('locked');
+          pinBuffer = '';
+          renderPinDots();
+        } else {
+          $('pin-err').textContent = 'Неверный PIN-код';
+          pinBuffer = '';
+          setTimeout(renderPinDots, 250);
+        }
+      }
+    });
+  });
+  $('btn-save-pin').addEventListener('click', () => {
+    const val = $('pin-inp').value.replace(/\D/g, '');
+    if (val.length !== 4) return showToast('Введите ровно 4 цифры для PIN-кода', 'err');
+    safeSet(PIN_STORE, val);
+    $('pin-inp').value = '';
+    updatePinHint();
+    showToast('PIN-код сохранён', 'ok');
+  });
+  $('btn-clear-pin').addEventListener('click', () => {
+    safeSet(PIN_STORE, '');
+    try { localStorage.removeItem(PIN_STORE); } catch (e) {}
+    $('pin-inp').value = '';
+    updatePinHint();
+    showToast('PIN-код отключён', 'ok');
+  });
+
+  // --- Settings Toggle ---
+  $('btn-toggle-settings').addEventListener('click', () => {
+    $('settings-panel').classList.toggle('open');
+  });
+  $('btn-eye').addEventListener('click', () => {
+    const inp = $('api-key-inp');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  $('btn-save-api').addEventListener('click', () => {
+    const k = $('api-key-inp').value.trim();
+    if (!k) return showToast('Вставьте API-ключ', 'err');
+    safeSet(API_KEY_STORE, k);
+    safeSet(MODEL_STORE, '');
+    saveAllState();
+    updateApiStatusUI();
+    $('settings-panel').classList.remove('open');
+    showToast('API-ключ сохранён', 'ok');
+  });
+
+  // --- Photo Upload & Compression ---
+  function handleImageFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_DIM = 768;
+        let w = img.width, h = img.height;
+        if (w > MAX_DIM || h > MAX_DIM) {
+          if (w >= h) { h = Math.round(h * MAX_DIM / w); w = MAX_DIM; }
+          else { w = Math.round(w * MAX_DIM / h); h = MAX_DIM; }
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = c.toDataURL('image/jpeg', 0.68);
+        photoBase64 = dataUrl.split(',')[1];
+        photoMime = 'image/jpeg';
+        $('photo-thumb').src = dataUrl;
+        const kb = Math.round((photoBase64.length * 3) / 4 / 1024);
+        $('photo-size-info').textContent = w + '×' + h + ' px • ~' + kb + ' КБ';
+        $('photo-preview-wrap').classList.add('has-photo');
+        showToast('Фото прикреплено', 'ok');
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  $('btn-photo').addEventListener('click', () => {
+    saveAllState();
+    $('photo-input').click();
+  });
+  $('photo-input').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  $('btn-remove-photo').addEventListener('click', () => {
+    photoBase64 = '';
+    $('photo-thumb').src = '';
+    $('photo-preview-wrap').classList.remove('has-photo');
+  });
+  window.addEventListener('paste', e => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        handleImageFile(item.getAsFile());
+        break;
+      }
+    }
+  });
+
+  // --- Quick Tags Dropdown ---
+  $('tag-select').addEventListener('change', e => {
+    const val = e.target.value;
+    if (!val) return;
+    const area = $('notes-inp');
+    const cur = area.value.trim();
+    area.value = cur ? (cur + '\n' + val) : val;
+    e.target.value = '';
+    saveAllState();
+    showToast('Шаблон добавлен', 'ok');
+  });
+
+  // --- Continuous Voice Input (Android-safe) ---
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let isRecording = false;
+  let voiceBaseText = '';
+  let restartTimer = null;
+
+  function setMicUI(active) {
+    const btn = $('btn-mic');
+    btn.classList.toggle('recording', active);
+    btn.textContent = active ? '⏹ Остановить запись' : '🎤 Голосовой ввод';
+  }
+
+  function startVoiceSession() {
+    if (!SpeechRec) return showToast('Голосовой ввод не поддерживается в этом браузере. Откройте в Chrome.', 'err');
+    saveAllState();
+    isRecording = true;
+    voiceBaseText = $('notes-inp').value.trim();
+    setMicUI(true);
+    launchRecognition();
+  }
+
+  function stopVoiceSession() {
+    isRecording = false;
+    clearTimeout(restartTimer);
+    if (recognition) {
+      try { recognition.onend = null; recognition.stop(); } catch (e) {}
+      recognition = null;
+    }
+    setMicUI(false);
+    saveAllState();
+  }
+
+  function launchRecognition() {
+    if (!isRecording) return;
+    try {
+      recognition = new SpeechRec();
+      recognition.lang = 'ru-RU';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      let sessionFinal = '';
+
+      recognition.onresult = event => {
+        let interim = '';
+        let finals = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const chunk = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finals += chunk + ' ';
+          else interim += chunk;
+        }
+        sessionFinal = finals.trim();
+        const combined = [voiceBaseText, sessionFinal, interim.trim()].filter(Boolean).join(' ');
+        $('notes-inp').value = combined;
+        saveAllState();
+      };
+
+      recognition.onerror = event => {
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          showToast('Нет доступа к микрофону. Разрешите микрофон в настройках браузера.', 'err');
+          stopVoiceSession();
+        }
+      };
+
+      recognition.onend = () => {
+        if (isRecording) {
+          voiceBaseText = $('notes-inp').value.trim();
+          restartTimer = setTimeout(() => {
+            if (isRecording) launchRecognition();
+          }, 160);
+        } else {
+          setMicUI(false);
+        }
+      };
+
+      recognition.start();
+    } catch (e) {
+      if (isRecording) {
+        restartTimer = setTimeout(() => { if (isRecording) launchRecognition(); }, 350);
+      }
+    }
+  }
+
+  $('btn-mic').addEventListener('click', () => {
+    if (isRecording) stopVoiceSession();
+    else startVoiceSession();
+  });
+
+  // --- Gemini API (Dynamic Model Discovery + Fast No-Thinking + Anti-Hallucination) ---
+  async function fetchAvailableModels(apiKey, signal) {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey), { signal });
+    if (!res.ok) {
+      const errTxt = await res.text();
+      throw new Error('HTTP ' + res.status + ': ' + errTxt.slice(0, 140));
+    }
+    const json = await res.json();
+    const list = (json.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name)
+      .filter(n => /gemini/i.test(n) && !/embedding|imagen|veo|tts|audio|robotics|computer/i.test(n));
+
+    const score = name => {
+      const n = name.toLowerCase();
+      if (n.includes('2.5-flash-lite')) return 1;
+      if (n.includes('flash-lite')) return 2;
+      if (n.includes('3-flash')) return 3;
+      if (n.includes('2.5-flash')) return 4;
+      if (n.includes('2.0-flash')) return 5;
+      if (n.includes('flash')) return 6;
+      if (n.includes('pro')) return 10;
+      return 20;
+    };
+    list.sort((a, b) => score(a) - score(b));
+    return list;
+  }
+
+  $('btn-test-api').addEventListener('click', async () => {
+    const key = $('api-key-inp').value.trim();
+    if (!key) return showToast('Введите API-ключ', 'err');
+    showToast('Проверяю ключ и доступные модели...');
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      const models = await fetchAvailableModels(key, ctrl.signal);
+      clearTimeout(t);
+      if (!models.length) throw new Error('Не найдено доступных текстовых моделей');
+      safeSet(API_KEY_STORE, key);
+      safeSet(MODEL_STORE, models[0]);
+      updateApiStatusUI();
+      showToast('Ключ работает! Модель: ' + models[0].replace('models/', ''), 'ok');
+    } catch (e) {
+      showToast('Ошибка проверки: ' + (e.name === 'AbortError' ? 'Таймаут (проверьте VPN)' : e.message), 'err');
+    }
+  });
+
+  async function callGeminiModel(apiKey, modelName, parts, signal, disableThinking = true) {
+    const genConfig = {
+      temperature: 0.1,
+      topP: 0.8,
+      maxOutputTokens: 700,
+      responseMimeType: "application/json"
+    };
+    if (disableThinking) {
+      if (/2\.5/i.test(modelName)) genConfig.thinkingConfig = { thinkingBudget: 0 };
+      else if (/gemini-3/i.test(modelName)) genConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+    }
+
+    const body = {
+      systemInstruction: {
+        parts: [{
+          text:
+`Ты — технический специалист сервисного центра по ремонту электро- и бензоинструмента Number One.
+Твоя задача: заполнить поля «Акта передачи из ремонта» строго по фактам от мастера и (если есть) фото коробки/шильдика.
+
+СТРОГИЕ ПРАВИЛА ПРОТИВ ВЫДУМОК:
+1. ЗАПРЕЩЕНО придумывать неисправности, сломанные детали, трещины, деформации, разрушение лопастей или замену запчастей, о которых мастер НЕ говорил!
+2. Если мастер НЕ сказал, что какие-то запчасти менялись — поля part1, part2, part3 ОБЯЗАНЫ быть пустыми строками "".
+3. Если приложено фото коробки/шильдика — бери точное название, бренд и модель инструмента с фото в приоритете.
+4. Поле work1 и work2 — только реально выполненные работы (кратко, до 55 символов на строку, например: "Диагностика инструмента", "Разборка, очистка и просушка узла", "Замена ротора и щёток"). Если работа одна, work2 оставь "".
+5. Поле repairType: строго "warranty" (если гарантийный случай / заводской брак) или "non-warranty" (если негарантийный случай, нарушение эксплуатации, перегрузка, мороз, либо ремонт в рамках лояльности/исключения).
+6. Поле comment: грамотное, вежливое техническое заключение на 2–4 предложения (до 320 символов, чтобы уместиться в 5 строк бланка A5). Опирайся СТРОГО на слова мастера. Если указан ремонт по лояльности / в виде исключения — обязательно чётко отрази это в комментарии и укажи рекомендацию по правильной эксплуатации.
+
+Верни ТОЛЬКО JSON-объект без markdown-разметки:
+{
+  "toolName": "",
+  "work1": "",
+  "work2": "",
+  "repairType": "non-warranty",
+  "part1": "",
+  "part2": "",
+  "part3": "",
+  "comment": ""
+}`
+        }]
+      },
+      contents: [{ role: 'user', parts }],
+      generationConfig: genConfig
+    };
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      if (res.status === 400 && disableThinking && /thinking/i.test(txt)) {
+        return callGeminiModel(apiKey, modelName, parts, signal, false);
+      }
+      const err = new Error('HTTP ' + res.status + ': ' + txt.slice(0, 140));
+      err.status = res.status;
+      throw err;
+    }
+
+    const data = await res.json();
+    const outText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    if (!outText) throw new Error('Пустой ответ от ИИ');
+    return outText;
+  }
+
+  function extractJson(raw) {
+    const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('Некорректный формат ответа ИИ');
+    return JSON.parse(cleaned.slice(start, end + 1));
+  }
+
+  function setAiLoading(loading, label = '') {
+    $('btn-fill-ai').disabled = loading;
+    $('ai-status').classList.toggle('show', loading);
+    if (label) $('ai-status-text').textContent = label;
+  }
+
+  $('btn-cancel-ai').addEventListener('click', () => {
+    if (aiAbort) aiAbort.abort();
+  });
+
+  $('btn-fill-ai').addEventListener('click', async () => {
+    if (isRecording) stopVoiceSession();
+    const apiKey = $('api-key-inp').value.trim() || safeGet(API_KEY_STORE);
+    if (!apiKey) {
+      $('settings-panel').classList.add('open');
+      $('api-key-inp').focus();
+      return showToast('Сначала вставьте и сохраните Gemini API-ключ в Настройках', 'err');
+    }
+    const notes = $('notes-inp').value.trim();
+    if (!notes && !photoBase64) {
+      return showToast('Надиктуйте/напишите описание или прикрепите фото', 'err');
+    }
+
+    aiAbort = new AbortController();
+    const t0 = Date.now();
+    const hardTimeout = setTimeout(() => { if (aiAbort) aiAbort.abort(); }, 18000);
+    clearInterval(aiTickTimer);
+    setAiLoading(true, 'Отправляю запрос в Gemini... (0 с)');
+    aiTickTimer = setInterval(() => {
+      const sec = Math.floor((Date.now() - t0) / 1000);
+      $('ai-status-text').textContent = `Обработка ИИ... (${sec} с)`;
+    }, 500);
+
+    try {
+      const cached = safeGet(MODEL_STORE);
+      let candidates = [];
+      if (cached) candidates.push(cached);
+      try {
+        const discovered = await fetchAvailableModels(apiKey, aiAbort.signal);
+        discovered.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
+      } catch (e) {
+        if (!candidates.length) {
+          candidates = ['models/gemini-2.5-flash-lite', 'models/gemini-3-flash-preview', 'models/gemini-2.5-flash', 'models/gemini-2.0-flash'];
+        }
+      }
+
+      const parts = [];
+      if (photoBase64) {
+        parts.push({ inlineData: { mimeType: photoMime, data: photoBase64 } });
+      }
+      parts.push({
+        text: `Заметки мастера:\n${notes || '(текст не введён, определи название инструмента по фото)'}\n\nЗаполни JSON строго по фактам без домыслов.`
+      });
+
+      let rawReply = '';
+      let usedModel = '';
+      let lastErr = null;
+      for (const m of candidates.slice(0, 5)) {
+        try {
+          rawReply = await callGeminiModel(apiKey, m, parts, aiAbort.signal, true);
+          usedModel = m;
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (err.name === 'AbortError') throw err;
+          if (err.status === 401 || err.status === 403) throw err;
+        }
+      }
+      if (!rawReply) throw lastErr || new Error('Ни одна модель не ответила');
+
+      safeSet(MODEL_STORE, usedModel);
+      updateApiStatusUI();
+
+      const parsed = extractJson(rawReply);
+      if (parsed.toolName) $('f-tool').value = parsed.toolName;
+      $('f-work1').value = parsed.work1 || '';
+      $('f-work2').value = parsed.work2 || '';
+      $('f-part1').value = parsed.part1 || '';
+      $('f-part2').value = parsed.part2 || '';
+      $('f-part3').value = parsed.part3 || '';
+      $('f-comment').value = parsed.comment || '';
+      if (parsed.repairType === 'warranty' || parsed.repairType === 'non-warranty') {
+        setRepairType(parsed.repairType, false);
+      }
+      saveAllState();
+      showToast('Акт заполнен! Проверь бланк и отправляй PDF', 'ok');
+    } catch (e) {
+      if (e.name === 'AbortError') {
+        showToast('Запрос отменён или превысил 18 с. Проверь VPN.', 'err');
+      } else {
+        showToast('Ошибка Gemini: ' + e.message, 'err');
+      }
+    } finally {
+      clearTimeout(hardTimeout);
+      clearInterval(aiTickTimer);
+      setAiLoading(false);
+      aiAbort = null;
+    }
+  });
+
+  // --- Proportional A5 Preview Scaling ---
+  function updateScale() {
+    const shell = $('preview-shell');
+    const stage = $('preview-stage');
+    if (!shell || !stage) return;
+    const availW = Math.max(240, shell.clientWidth - 20);
+    const scale = Math.min(1, availW / 794);
+    stage.style.transform = `scale(${scale})`;
+    shell.style.height = Math.ceil(559 * scale + 20) + 'px';
+  }
+  window.addEventListener('resize', updateScale);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(updateScale).observe($('preview-shell'));
+  }
+
+  // --- Pure Canvas Renderer (1684x1187 px — Crisp A5 Landscape) ---
+  function drawGear(ctx, cx, cy, outerR, innerR, teeth, toothW, toothH, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < teeth; i++) {
+      ctx.save();
+      ctx.rotate((i * Math.PI * 2) / teeth);
+      ctx.fillRect(-toothW / 2, -(outerR + toothH), toothW, toothH + 3);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function wrapLines(ctx, text, firstLineMaxW, otherLineMaxW, maxLines) {
+    const clean = (text || '').replace(/\r/g, '').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean) return [];
+    const words = clean.split(' ');
+    const lines = [];
+    let current = '';
+    for (let i = 0; i < words.length; i++) {
+      const limit = lines.length === 0 ? firstLineMaxW : otherLineMaxW;
+      const test = current ? (current + ' ' + words[i]) : words[i];
+      if (ctx.measureText(test).width <= limit) {
+        current = test;
+      } else {
+        if (current) {
+          lines.push(current);
+          if (lines.length >= maxLines) return lines;
+          current = words[i];
+        } else {
+          lines.push(words[i]);
+          if (lines.length >= maxLines) return lines;
+          current = '';
+        }
+      }
+    }
+    if (current && lines.length < maxLines) lines.push(current);
+    return lines;
+  }
+
+  function drawClippedText(ctx, text, x, y, maxW) {
+    if (!text) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x - 2, y - 40, maxW + 4, 56);
+    ctx.clip();
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function renderActCanvas() {
+    const W = 1684, H = 1187; // A5 landscape @ ~203 DPI
+    const S = W / 794; // ~2.1209
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.scale(S, S);
+
+    const mx = 26;
+    const contentW = 794 - mx * 2; // 742
+
+    // 1. Monochrome Vector Logo NUMBER ONE (top-left)
+    ctx.save();
+    ctx.translate(mx, 18);
+    const ls = 0.87;
+    ctx.scale(ls, ls);
+    // Letter N
+    ctx.fillStyle = '#555555';
+    ctx.fillRect(8, 4, 14, 38);
+    ctx.fillStyle = '#444444';
+    ctx.beginPath();
+    ctx.moveTo(22, 4); ctx.lineTo(38, 30); ctx.lineTo(38, 42); ctx.lineTo(22, 16);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6b6b6b';
+    ctx.fillRect(36, 4, 14, 38);
+    // Text NUMBER / ONE
+    ctx.fillStyle = '#4a4a4a';
+    ctx.font = '900 18.5px Arial, Helvetica, sans-serif';
+    ctx.fillText('NUMBER', 58, 21);
+    ctx.fillStyle = '#737373';
+    ctx.font = '700 18.5px Arial, Helvetica, sans-serif';
+    ctx.fillText('ONE', 58, 40);
+    // Triangle
+    ctx.fillStyle = '#555555';
+    ctx.beginPath();
+    ctx.moveTo(170, 2); ctx.lineTo(183, 2); ctx.lineTo(183, 15);
+    ctx.closePath(); ctx.fill();
+    // Big gear & small gear
+    drawGear(ctx, 92, 65, 15.5, 10.2, 12, 4.8, 4.2, '#737373');
+    drawGear(ctx, 119, 54, 8.2, 4.8, 8, 3.4, 2.8, '#737373');
+    // Wrench
+    ctx.fillStyle = '#737373';
+    ctx.fillRect(77, 81.5, 30, 5.2);
+    ctx.beginPath(); ctx.arc(75.5, 84.1, 6.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(108.5, 84.1, 6.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(68, 81.6, 7.2, 5.0);
+    ctx.fillRect(108.8, 81.6, 7.2, 5.0);
+    ctx.restore();
+
+    // Исполнитель
+    ctx.fillStyle = '#333333';
+    ctx.font = '400 12px Arial, Helvetica, sans-serif';
+    ctx.fillText('Исполнитель:', mx + 178, 88);
+
+    // 2. Title & Requisites (top-right)
+    const rx = mx + 267;
+    ctx.fillStyle = '#111111';
+    ctx.font = '700 18px Arial, Helvetica, sans-serif';
+    const dateStr = $('f-date').value.trim() || getDefaultDateStr();
+    ctx.fillText('Акт передачи из ремонта ' + dateStr, rx, 36);
+
+    ctx.fillStyle = '#222222';
+    ctx.font = '400 11.5px Arial, Helvetica, sans-serif';
+    ctx.fillText('Индивидуальный предприниматель Сибирко М.Д. ИНН', rx, 55);
+    ctx.fillText('263203175220 Юридический адрес: 357501, Россия,', rx, 70);
+    ctx.fillText('Ставропольский край, г. Пятигорск, тел.+7 906 411-79-88', rx, 85);
+
+    // 3. Main Table
+    const ty = 104;
+    const c1 = 32;
+    const c2 = 510;
+    const c3 = contentW - c1 - c2; // 200
+    const rowHs = [23, 25, 23, 25, 25, 23, 25, 25, 25];
+    const ys = [ty];
+    for (let h of rowHs) ys.push(ys[ys.length - 1] + h);
+    const totalTH = ys[ys.length - 1] - ty;
+
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(mx, ty, contentW, totalTH);
+
+    // Horizontal lines
+    for (let i = 1; i < ys.length - 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(mx, ys[i]);
+      // Row 4 -> 5 doesn't cross col 3 (merged repair type cell)
+      ctx.lineTo(i === 4 ? (mx + c1 + c2) : (mx + contentW), ys[i]);
+      ctx.stroke();
+    }
+    // Vertical line after col 1
+    ctx.beginPath();
+    ctx.moveTo(mx + c1, ty);
+    ctx.lineTo(mx + c1, ys[ys.length - 1]);
+    ctx.stroke();
+    // Vertical line before col 3 (rows 2..5)
+    ctx.beginPath();
+    ctx.moveTo(mx + c1 + c2, ys[2]);
+    ctx.lineTo(mx + c1 + c2, ys[5]);
+    ctx.stroke();
+
+    // Table labels & values
+    ctx.fillStyle = '#111111';
+    ctx.textAlign = 'center';
+    ctx.font = '400 12px Arial, sans-serif';
+    ctx.fillText('№', mx + c1 / 2, ys[0] + 16);
+    ctx.fillText('1', mx + c1 / 2, ys[1] + 17);
+    ctx.fillText('1', mx + c1 / 2, ys[3] + 17);
+    ctx.fillText('2', mx + c1 / 2, ys[4] + 17);
+    ctx.fillText('1', mx + c1 / 2, ys[6] + 17);
+    ctx.fillText('2', mx + c1 / 2, ys[7] + 17);
+    ctx.fillText('3', mx + c1 / 2, ys[8] + 17);
+
+    ctx.font = '700 13px Arial, sans-serif';
+    ctx.fillText('Наименование инструмента', mx + c1 + (c2 + c3) / 2, ys[0] + 16);
+    ctx.fillText('Вид ремонта:', mx + c1 + c2 + c3 / 2, ys[2] + 16);
+
+    ctx.font = '400 13px Arial, sans-serif';
+    ctx.fillText('Выполненная работа:', mx + c1 + c2 / 2, ys[2] + 16);
+    ctx.fillText('Установленные запчасти:', mx + c1 + (c2 + c3) / 2, ys[5] + 16);
+
+    // Repair type options & oval highlight
+    const rtY = ys[3] + 22;
+    const rtLeftX = mx + c1 + c2 + 46;
+    const rtRightX = mx + c1 + c2 + 144;
+    ctx.font = (repairType === 'warranty' ? '700' : '400') + ' 11.5px Arial, sans-serif';
+    ctx.fillText('Гарантийный', rtLeftX, rtY);
+    ctx.font = (repairType === 'non-warranty' ? '700' : '400') + ' 11.5px Arial, sans-serif';
+    ctx.fillText('Не гарантийный', rtRightX, rtY);
+
+    if (repairType === 'warranty' || repairType === 'non-warranty') {
+      ctx.save();
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (repairType === 'warranty') {
+        ctx.ellipse(rtLeftX, rtY - 4, 42, 11, 0, 0, Math.PI * 2);
+      } else {
+        ctx.ellipse(rtRightX, rtY - 4, 51, 11, 0, 0, Math.PI * 2);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Data fields
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#000000';
+    ctx.font = '400 12.5px Arial, sans-serif';
+    drawClippedText(ctx, $('f-tool').value.trim(), mx + c1 + 6, ys[1] + 17, c2 + c3 - 12);
+    drawClippedText(ctx, $('f-work1').value.trim(), mx + c1 + 6, ys[3] + 17, c2 - 12);
+    drawClippedText(ctx, $('f-work2').value.trim(), mx + c1 + 6, ys[4] + 17, c2 - 12);
+    drawClippedText(ctx, $('f-part1').value.trim(), mx + c1 + 6, ys[6] + 17, c2 + c3 - 12);
+    drawClippedText(ctx, $('f-part2').value.trim(), mx + c1 + 6, ys[7] + 17, c2 + c3 - 12);
+    drawClippedText(ctx, $('f-part3').value.trim(), mx + c1 + 6, ys[8] + 17, c2 + c3 - 12);
+
+    // 4. Sum line
+    const sumY = ys[ys.length - 1] + 22;
+    ctx.fillStyle = '#111111';
+    ctx.font = '400 12.5px Arial, sans-serif';
+    ctx.fillText('Всего наименований на сумму', mx, sumY);
+
+    const boxX = mx + 186, boxY = sumY - 15, boxW = 112, boxH = 22;
+    ctx.save();
+    ctx.setLineDash([6, 3, 2, 3]);
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#222222';
+    ctx.strokeRect(boxX, boxY, boxW, boxH);
+    ctx.restore();
+
+    const sumVal = $('f-sum').value.trim();
+    if (sumVal) {
+      ctx.textAlign = 'center';
+      ctx.fillText(sumVal, boxX + boxW / 2, sumY);
+      ctx.textAlign = 'left';
+    }
+    ctx.fillText('руб. (Заполняется, если платный ремонт)', boxX + boxW + 8, sumY);
+
+    // 5. Comment (5 lined rows)
+    const commStartY = sumY + 28;
+    const lineStep = 23;
+    ctx.fillStyle = '#111111';
+    ctx.font = '400 12.5px Arial, sans-serif';
+    ctx.fillText('Комментарий:', mx, commStartY);
+
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1.05;
+    for (let i = 0; i < 5; i++) {
+      const ly = commStartY + i * lineStep + 3;
+      ctx.beginPath();
+      ctx.moveTo(i === 0 ? mx + 86 : mx, ly);
+      ctx.lineTo(mx + contentW, ly);
+      ctx.stroke();
+    }
+
+    const commText = $('f-comment').value.trim();
+    ctx.fillStyle = '#000000';
+    ctx.font = '400 12.5px Arial, sans-serif';
+    const cLines = wrapLines(ctx, commText, contentW - 92, contentW - 4, 5);
+    cLines.forEach((ln, idx) => {
+      const tx = idx === 0 ? (mx + 90) : mx;
+      const tyLine = commStartY + idx * lineStep;
+      ctx.fillText(ln, tx, tyLine);
+    });
+
+    // 6. Master footer
+    const mastY = commStartY + 5 * lineStep + 14;
+    ctx.fillStyle = '#111111';
+    ctx.font = '400 13px Arial, sans-serif';
+    ctx.fillText('Мастер:', mx, mastY);
+
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(mx + 56, mastY + 3);
+    ctx.lineTo(mx + 296, mastY + 3);
+    ctx.stroke();
+
+    ctx.fillStyle = '#000000';
+    ctx.font = '700 13px Arial, sans-serif';
+    ctx.fillText($('f-master').value.trim() || 'SD', mx + 64, mastY);
+
+    return c;
+  }
+
+  // --- Pure JS Binary PDF 1.4 Generator (A5 Landscape: 595.28 x 419.53 pt) ---
+  function jpegDataUrlToPdfBlob(jpegDataUrl, imgW, imgH) {
+    const b64 = jpegDataUrl.split(',')[1];
+    const binStr = atob(b64);
+    const imgBytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+    const enc = new TextEncoder();
+    const chunks = [];
+    const offsets = [0];
+    let pos = 0;
+
+    function pushStr(s) {
+      const b = enc.encode(s);
+      chunks.push(b);
+      pos += b.length;
+    }
+    function pushBytes(b) {
+      chunks.push(b);
+      pos += b.length;
+    }
+
+    const pageW = 595.28; // 210 mm
+    const pageH = 419.53; // 148 mm
+
+    pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+    // Obj 1: Catalog
+    offsets.push(pos);
+    pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    // Obj 2: Pages
+    offsets.push(pos);
+    pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+    // Obj 3: Page
+    offsets.push(pos);
+    pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+    // Obj 4: Image XObject (DCTDecode JPEG)
+    offsets.push(pos);
+    pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+    pushBytes(imgBytes);
+    pushStr('\nendstream\nendobj\n');
+
+    // Obj 5: Content stream
+    const streamStr = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+    offsets.push(pos);
+    pushStr(`5 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
+
+    // XRef
+    const xrefPos = pos;
+    pushStr('xref\n0 6\n0000000000 65535 f \n');
+    for (let i = 1; i <= 5; i++) {
+      pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+    }
+    pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  function buildTimestampName() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const master = ($('f-master').value.trim() || 'SD').replace(/[^a-zA-Zа-яА-Я0-9_-]/g, '');
+    return `Акт_${master}_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}`;
+  }
+
+  async function generateOutputs() {
+    const canvas = renderActCanvas();
+    const jpegUrl = canvas.toDataURL('image/jpeg', 0.92);
+    lastPdfBlob = jpegDataUrlToPdfBlob(jpegUrl, canvas.width, canvas.height);
+
+    lastPngBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (lastPngUrl) URL.revokeObjectURL(lastPngUrl);
+    lastPngUrl = URL.createObjectURL(lastPngBlob);
+
+    lastFileBase = buildTimestampName();
+    $('ready-filename').textContent = lastFileBase + '.pdf';
+    $('ready-img').src = lastPngUrl;
+    $('fs-img').src = lastPngUrl;
+    $('ready-card').classList.add('show');
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+  }
+
+  async function shareFile(blob, filename, mimeType) {
+    try {
+      const file = new File([blob], filename, { type: mimeType });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        showToast('Файл передан в меню отправки', 'ok');
+        return true;
+      }
+      if (navigator.share) {
+        await navigator.share({ files: [file] });
+        showToast('Файл передан в меню отправки', 'ok');
+        return true;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return true; // user cancelled share sheet
+    }
+    triggerDownload(blob, filename);
+    showToast('Меню отправки недоступно — файл скачан', 'ok');
+    return false;
+  }
+
+  $('btn-share-pdf').addEventListener('click', async () => {
+    await generateOutputs();
+    await shareFile(lastPdfBlob, lastFileBase + '.pdf', 'application/pdf');
+  });
+
+  $('btn-ready-share-pdf').addEventListener('click', async () => {
+    await generateOutputs();
+    await shareFile(lastPdfBlob, lastFileBase + '.pdf', 'application/pdf');
+  });
+
+  $('btn-ready-share-png').addEventListener('click', async () => {
+    await generateOutputs();
+    await shareFile(lastPngBlob, lastFileBase + '.png', 'image/png');
+  });
+
+  $('btn-download-pdf').addEventListener('click', async () => {
+    await generateOutputs();
+    triggerDownload(lastPdfBlob, lastFileBase + '.pdf');
+    showToast('PDF сохранён: ' + lastFileBase + '.pdf', 'ok');
+  });
+
+  $('btn-print').addEventListener('click', () => {
+    window.print();
+  });
+
+  $('btn-fullscreen').addEventListener('click', async () => {
+    if (!lastPngUrl) await generateOutputs();
+    $('fs-overlay').classList.add('open');
+  });
+  $('btn-fs-close').addEventListener('click', () => {
+    $('fs-overlay').classList.remove('open');
+  });
+
+  $('btn-clear').addEventListener('click', () => {
+    if (isRecording) stopVoiceSession();
+    ['f-tool','f-work1','f-work2','f-part1','f-part2','f-part3','f-sum','f-comment','notes-inp'].forEach(id => {
+      $(id).value = '';
+    });
+    $('f-date').value = getDefaultDateStr();
+    $('f-master').value = 'SD';
+    setRepairType('', false);
+    photoBase64 = '';
+    $('photo-thumb').src = '';
+    $('photo-preview-wrap').classList.remove('has-photo');
+    $('ready-card').classList.remove('show');
+    saveAllState();
+    showToast('Бланк очищен (мастер SD сохранён)', 'ok');
+  });
+
+  // Init
+  loadAllState();
+  checkPinOnStart();
+  requestAnimationFrame(updateScale);
+})();
+</script>
+</body>
+</html>
