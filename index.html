@@ -129,6 +129,9 @@
     background: #dc2626; color: #fff; border-color: #dc2626;
     animation: pulse 1.2s infinite;
   }
+  .btn-mic.processing {
+    background: #eff6ff; color: #1d4ed8; border-color: #93c5fd;
+  }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); }
     70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
@@ -137,6 +140,89 @@
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Master Selector Bar */
+  .master-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 11px; padding: 8px 10px; margin-bottom: 10px;
+  }
+  .master-bar-label {
+    font-size: 12px; font-weight: 700; color: #475569; white-space: nowrap;
+  }
+  .master-bar .sel {
+    padding: 8px 10px; font-weight: 700;
+  }
+  .btn-manage-masters {
+    padding: 8px 11px; font-size: 13px; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* Master Library Modal */
+  #masters-modal {
+    display: none; position: fixed; inset: 0; z-index: 120;
+    background: rgba(15, 23, 42, 0.58);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  #masters-modal.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 440px; max-height: 85vh;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    padding: 13px 16px; background: var(--dark); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 700; font-size: 15px;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.14); color: #fff; border: none;
+    border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .modal-body {
+    padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .master-list {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .master-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1.5px solid var(--border); border-radius: 11px; padding: 8px 10px;
+    background: #fff;
+  }
+  .master-item.active {
+    border-color: var(--green); background: #ecfdf5;
+  }
+  .master-item-main {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+    cursor: pointer; padding: 2px 0;
+  }
+  .master-radio {
+    width: 18px; height: 18px; border-radius: 50%; border: 2px solid #94a3b8;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 11px; color: #fff;
+  }
+  .master-item.active .master-radio {
+    border-color: var(--green); background: var(--green);
+  }
+  .master-name {
+    font-weight: 700; font-size: 14px; color: var(--ink);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .master-item-actions {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .btn-icon {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+    border-radius: 8px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn-icon.del { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+  .btn-icon.save { border-color: #6ee7b7; background: #059669; color: #fff; }
+  .master-edit-inp {
+    flex: 1; border: 1.5px solid var(--primary); border-radius: 8px;
+    padding: 6px 9px; font-size: 14px; font-weight: 600; font-family: inherit; outline: none;
+    min-width: 0;
+  }
 
   /* Photo upload */
   .photo-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -386,7 +472,7 @@
   @media print {
     @page { size: 210mm 148mm; margin: 0; }
     body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
-    .topbar, .no-print, #toast, #fs-overlay, #pin-screen { display: none !important; }
+    .topbar, .no-print, #toast, #fs-overlay, #pin-screen, #masters-modal { display: none !important; }
     .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
     .preview-card { border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
     .preview-card .card-title { display: none !important; }
@@ -420,6 +506,30 @@
     <button type="button" class="pin-key" data-k="C" style="font-size:15px;color:#cbd5e1;">Сброс</button>
     <button type="button" class="pin-key" data-k="0">0</button>
     <button type="button" class="pin-key" data-k="B" style="font-size:18px;">⌫</button>
+  </div>
+</div>
+
+<!-- Master Library Modal -->
+<div id="masters-modal" class="no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>👥 Библиотека мастеров</span>
+      <button type="button" class="modal-close" id="btn-close-masters">✕ Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label class="field-label" for="new-master-inp">Добавить нового мастера</label>
+        <div class="input-row">
+          <input type="text" id="new-master-inp" class="inp" placeholder="Например: SD, ИП, Иванов И.И." maxlength="40">
+          <button type="button" class="btn btn-primary" id="btn-add-master" style="white-space:nowrap;">+ Добавить</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Сохранённые мастера (нажмите для выбора)</label>
+        <div class="master-list" id="master-list"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -458,6 +568,12 @@
 
     <div class="divider"></div>
 
+    <button type="button" class="btn btn-soft btn-full" id="btn-settings-masters" style="margin-bottom:4px;">
+      👥 Открыть библиотеку мастеров
+    </button>
+
+    <div class="divider"></div>
+
     <label class="field-label" for="pin-inp">Защита входа (4-значный PIN, по желанию)</label>
     <div class="input-row">
       <input type="tel" inputmode="numeric" maxlength="4" id="pin-inp" class="inp" placeholder="Например: 1234">
@@ -488,10 +604,13 @@
       <button type="button" class="btn btn-danger-soft" id="btn-remove-photo" style="padding:7px 11px;">✕</button>
     </div>
 
-    <!-- Voice button -->
-    <button type="button" class="btn btn-mic btn-full" id="btn-mic" style="margin-bottom:10px;">
+    <!-- Silent Push-to-Start / Push-to-Stop Voice Button -->
+    <button type="button" class="btn btn-mic btn-full" id="btn-mic" style="margin-bottom:4px;">
       🎤 Голосовой ввод
     </button>
+    <p class="hint" id="mic-hint" style="margin:0 0 10px; text-align:center;">
+      Тихая запись без бульканья: нажал — говоришь сколько угодно, нажал снова — текст готов.
+    </p>
 
     <!-- Notes textarea -->
     <textarea id="notes-inp" class="txt" placeholder="Надиктуй или напиши своими словами: что за инструмент, что вышло из строя, какие запчасти менялись (если не менялись — не пиши), гарантия или ремонт по лояльности..."></textarea>
@@ -525,11 +644,18 @@
     </div>
   </section>
 
-  <!-- Step 2: Share / PDF / Print -->
+  <!-- Step 2: Master selector, Share / PDF / Print -->
   <section class="card no-print">
     <div class="card-title">
-      <span>2. Отправка PDF в MAX и печать</span>
+      <span>2. Мастер, отправка PDF в MAX и печать</span>
       <span class="card-sub">A5 • 210×148 мм</span>
+    </div>
+
+    <!-- Master Quick Selector -->
+    <div class="master-bar">
+      <span class="master-bar-label">Мастер:</span>
+      <select id="master-select" class="sel" aria-label="Выбор мастера"></select>
+      <button type="button" class="btn btn-soft btn-manage-masters" id="btn-open-masters">✏️ Мастера</button>
     </div>
 
     <button type="button" class="btn btn-green btn-full" id="btn-share-pdf" style="padding:14px; font-size:15px; margin-bottom:9px;">
@@ -539,7 +665,7 @@
     <div class="grid-3">
       <button type="button" class="btn btn-dark" id="btn-download-pdf" style="font-size:13px; padding:10px 6px;">💾 PDF</button>
       <button type="button" class="btn btn-soft" id="btn-print" style="font-size:13px; padding:10px 6px;">🖨️ Печать</button>
-      <button type="button" class="btn btn-soft" id="btn-clear" style="font-size:13px; padding:10px 6px;">🗑️ Сброс (SD)</button>
+      <button type="button" class="btn btn-soft" id="btn-clear" style="font-size:13px; padding:10px 6px;">🗑️ Сброс</button>
     </div>
   </section>
 
@@ -736,11 +862,13 @@
     document.head.appendChild(mLink);
   } catch (e) {}
 
-  // --- Helpers & Storage (same keys preserved so saved API key stays intact) ---
+  // --- Helpers & Storage (existing keys preserved so API key & PIN stay intact) ---
   const STORAGE_KEY = 'n1_repair_act_state_v6';
   const API_KEY_STORE = 'n1_gemini_api_key_v6';
   const MODEL_STORE = 'n1_gemini_model_v6';
   const PIN_STORE = 'n1_app_pin_v6';
+  const MASTERS_STORE = 'n1_masters_list_v1';
+  const SELECTED_MASTER_STORE = 'n1_selected_master_v1';
 
   const $ = id => document.getElementById(id);
 
@@ -759,7 +887,7 @@
     t.textContent = msg;
     t.className = 'no-print show' + (type ? ' ' + type : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3400);
+    toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3500);
   }
 
   function safeSet(k, v) {
@@ -783,6 +911,233 @@
   let aiAbort = null;
   let aiTickTimer = null;
 
+  // --- Master Library State ---
+  let mastersList = ['SD'];
+  let selectedMaster = 'SD';
+  let editingMasterIdx = -1;
+
+  function loadMasters() {
+    const rawList = safeGet(MASTERS_STORE);
+    if (rawList) {
+      try {
+        const arr = JSON.parse(rawList);
+        if (Array.isArray(arr) && arr.length > 0) {
+          mastersList = arr.map(s => String(s).trim()).filter(Boolean);
+        }
+      } catch (e) {}
+    }
+    if (!mastersList.length) mastersList = ['SD'];
+
+    const savedSel = safeGet(SELECTED_MASTER_STORE);
+    if (savedSel && mastersList.includes(savedSel)) {
+      selectedMaster = savedSel;
+    } else {
+      selectedMaster = mastersList[0];
+    }
+  }
+
+  function saveMasters() {
+    safeSet(MASTERS_STORE, JSON.stringify(mastersList));
+    safeSet(SELECTED_MASTER_STORE, selectedMaster);
+  }
+
+  function renderMasterSelect() {
+    const sel = $('master-select');
+    sel.innerHTML = '';
+    mastersList.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      if (name === selectedMaster) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    $('btn-clear').textContent = '🗑️ Сброс';
+  }
+
+  function applySelectedMaster(name, persist = true) {
+    selectedMaster = name;
+    $('f-master').value = name;
+    renderMasterSelect();
+    if ($('masters-modal').classList.contains('open')) renderMasterListModal();
+    if (persist) {
+      saveMasters();
+      saveAllState();
+    }
+  }
+
+  function renderMasterListModal() {
+    const listEl = $('master-list');
+    listEl.innerHTML = '';
+
+    mastersList.forEach((name, idx) => {
+      const isSelected = name === selectedMaster;
+      const row = document.createElement('div');
+      row.className = 'master-item' + (isSelected ? ' active' : '');
+
+      if (editingMasterIdx === idx) {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'master-edit-inp';
+        inp.value = name;
+        inp.maxLength = 40;
+
+        const actions = document.createElement('div');
+        actions.className = 'master-item-actions';
+
+        const btnSave = document.createElement('button');
+        btnSave.type = 'button';
+        btnSave.className = 'btn-icon save';
+        btnSave.textContent = '✓';
+        btnSave.title = 'Сохранить';
+
+        const btnCancel = document.createElement('button');
+        btnCancel.type = 'button';
+        btnCancel.className = 'btn-icon';
+        btnCancel.textContent = '✕';
+        btnCancel.title = 'Отмена';
+
+        const commitEdit = () => {
+          const val = inp.value.trim();
+          if (!val) return showToast('Имя мастера не может быть пустым', 'err');
+          const dupIdx = mastersList.findIndex((m, i) => i !== idx && m.toLowerCase() === val.toLowerCase());
+          if (dupIdx !== -1) return showToast('Такой мастер уже есть в списке', 'err');
+          const wasSelected = (mastersList[idx] === selectedMaster);
+          mastersList[idx] = val;
+          editingMasterIdx = -1;
+          if (wasSelected) {
+            applySelectedMaster(val, true);
+          } else {
+            saveMasters();
+            renderMasterSelect();
+            renderMasterListModal();
+          }
+          showToast('Мастер обновлён', 'ok');
+        };
+
+        btnSave.addEventListener('click', commitEdit);
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') commitEdit();
+          if (e.key === 'Escape') { editingMasterIdx = -1; renderMasterListModal(); }
+        });
+        btnCancel.addEventListener('click', () => {
+          editingMasterIdx = -1;
+          renderMasterListModal();
+        });
+
+        actions.appendChild(btnSave);
+        actions.appendChild(btnCancel);
+        row.appendChild(inp);
+        row.appendChild(actions);
+        listEl.appendChild(row);
+        setTimeout(() => { inp.focus(); inp.select(); }, 20);
+        return;
+      }
+
+      const main = document.createElement('div');
+      main.className = 'master-item-main';
+      main.addEventListener('click', () => {
+        applySelectedMaster(name, true);
+        showToast('Выбран мастер: ' + name, 'ok');
+      });
+
+      const radio = document.createElement('span');
+      radio.className = 'master-radio';
+      radio.textContent = isSelected ? '✓' : '';
+
+      const label = document.createElement('span');
+      label.className = 'master-name';
+      label.textContent = name;
+
+      main.appendChild(radio);
+      main.appendChild(label);
+
+      const actions = document.createElement('div');
+      actions.className = 'master-item-actions';
+
+      const btnEdit = document.createElement('button');
+      btnEdit.type = 'button';
+      btnEdit.className = 'btn-icon';
+      btnEdit.textContent = '✏️';
+      btnEdit.title = 'Редактировать';
+      btnEdit.addEventListener('click', e => {
+        e.stopPropagation();
+        editingMasterIdx = idx;
+        renderMasterListModal();
+      });
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn-icon del';
+      btnDel.textContent = '🗑️';
+      btnDel.title = 'Удалить';
+      btnDel.addEventListener('click', e => {
+        e.stopPropagation();
+        if (mastersList.length <= 1) {
+          return showToast('В списке должен остаться хотя бы один мастер', 'err');
+        }
+        const removed = mastersList[idx];
+        mastersList.splice(idx, 1);
+        editingMasterIdx = -1;
+        if (selectedMaster === removed) {
+          applySelectedMaster(mastersList[0], true);
+        } else {
+          saveMasters();
+          renderMasterSelect();
+          renderMasterListModal();
+        }
+        showToast('Мастер «' + removed + '» удалён', 'ok');
+      });
+
+      actions.appendChild(btnEdit);
+      actions.appendChild(btnDel);
+      row.appendChild(main);
+      row.appendChild(actions);
+      listEl.appendChild(row);
+    });
+  }
+
+  function openMastersModal() {
+    editingMasterIdx = -1;
+    renderMasterListModal();
+    $('masters-modal').classList.add('open');
+  }
+  function closeMastersModal() {
+    editingMasterIdx = -1;
+    $('masters-modal').classList.remove('open');
+  }
+
+  $('master-select').addEventListener('change', e => {
+    applySelectedMaster(e.target.value, true);
+    showToast('Мастер: ' + e.target.value, 'ok');
+  });
+  $('btn-open-masters').addEventListener('click', openMastersModal);
+  $('btn-settings-masters').addEventListener('click', () => {
+    $('settings-panel').classList.remove('open');
+    openMastersModal();
+  });
+  $('btn-close-masters').addEventListener('click', closeMastersModal);
+  $('masters-modal').addEventListener('click', e => {
+    if (e.target === $('masters-modal')) closeMastersModal();
+  });
+
+  function addNewMaster() {
+    const inp = $('new-master-inp');
+    const val = inp.value.trim();
+    if (!val) return showToast('Введите инициалы или имя мастера', 'err');
+    if (mastersList.some(m => m.toLowerCase() === val.toLowerCase())) {
+      return showToast('Такой мастер уже есть в библиотеке', 'err');
+    }
+    mastersList.push(val);
+    inp.value = '';
+    editingMasterIdx = -1;
+    applySelectedMaster(val, true);
+    showToast('Добавлен и выбран мастер: ' + val, 'ok');
+  }
+  $('btn-add-master').addEventListener('click', addNewMaster);
+  $('new-master-inp').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addNewMaster();
+  });
+
   const formIds = ['f-date','f-tool','f-work1','f-work2','f-part1','f-part2','f-part3','f-sum','f-comment','f-master','notes-inp'];
 
   function saveAllState() {
@@ -794,6 +1149,7 @@
   }
 
   function loadAllState() {
+    loadMasters();
     let raw = safeGet(STORAGE_KEY);
     if (!raw && typeof window.name === 'string' && window.name.startsWith('N1STATE:')) {
       raw = window.name.slice(8);
@@ -809,7 +1165,11 @@
       } catch (e) {}
     }
     if (!$('f-date').value.trim()) $('f-date').value = getDefaultDateStr();
-    if (!$('f-master').value.trim()) $('f-master').value = 'SD';
+    if (!$('f-master').value.trim()) $('f-master').value = selectedMaster;
+    else if (mastersList.includes($('f-master').value.trim())) {
+      selectedMaster = $('f-master').value.trim();
+    }
+    renderMasterSelect();
 
     const savedKey = safeGet(API_KEY_STORE);
     if (savedKey) $('api-key-inp').value = savedKey;
@@ -834,7 +1194,14 @@
 
   formIds.forEach(id => {
     $(id).addEventListener('input', () => {
-      if (id === 'notes-inp') voiceBaseText = $('notes-inp').value.trim();
+      if (id === 'f-master') {
+        const v = $('f-master').value.trim();
+        if (mastersList.includes(v)) {
+          selectedMaster = v;
+          saveMasters();
+          renderMasterSelect();
+        }
+      }
       saveAllState();
     });
   });
@@ -979,204 +1346,12 @@
     const area = $('notes-inp');
     const cur = area.value.trim();
     area.value = cur ? (cur + '\n' + val) : val;
-    voiceBaseText = area.value.trim();
     e.target.value = '';
     saveAllState();
     showToast('Шаблон добавлен', 'ok');
   });
 
-  // --- Fixed Voice Input (Anti-Duplicate & Anti-Loop for Android Chrome) ---
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  let recognition = null;
-  let isRecording = false;
-  let voiceBaseText = '';
-  let restartTimer = null;
-  let recSessionId = 0;
-  let rapidFailCount = 0;
-
-  function setMicUI(active, label = '') {
-    const btn = $('btn-mic');
-    btn.classList.toggle('recording', active);
-    btn.textContent = active ? (label || '⏹ Остановить запись (слушаю...)') : '🎤 Голосовой ввод';
-  }
-
-  function mergeTranscripts(chunks) {
-    let acc = '';
-    for (const raw of chunks) {
-      const part = (raw || '').trim();
-      if (!part) continue;
-      if (!acc) { acc = part; continue; }
-      const accLow = acc.toLowerCase();
-      const partLow = part.toLowerCase();
-      if (partLow === accLow || accLow.startsWith(partLow)) continue;
-      if (partLow.startsWith(accLow)) { acc = part; continue; }
-      acc += ' ' + part;
-    }
-    return acc.trim();
-  }
-
-  function appendUniqueText(base, addition) {
-    const b = (base || '').trim();
-    const a = (addition || '').trim();
-    if (!a) return b;
-    if (!b) return a;
-    return b + ' ' + a;
-  }
-
-  function startVoiceSession() {
-    if (!SpeechRec) return showToast('Голосовой ввод не поддерживается. Откройте в Chrome.', 'err');
-    saveAllState();
-    isRecording = true;
-    rapidFailCount = 0;
-    voiceBaseText = $('notes-inp').value.trim();
-    setMicUI(true, '⏹ Остановить запись (слушаю...)');
-    launchRecognition();
-  }
-
-  function stopVoiceSession(errMsg = '') {
-    isRecording = false;
-    recSessionId++;
-    clearTimeout(restartTimer);
-    if (recognition) {
-      try {
-        recognition.onstart = null;
-        recognition.onresult = null;
-        recognition.onerror = null;
-        recognition.onend = null;
-        recognition.abort();
-      } catch (e) {}
-      recognition = null;
-    }
-    setMicUI(false);
-    saveAllState();
-    if (errMsg) showToast(errMsg, 'err');
-  }
-
-  function launchRecognition() {
-    if (!isRecording) return;
-    clearTimeout(restartTimer);
-    if (recognition) {
-      try {
-        recognition.onstart = null;
-        recognition.onresult = null;
-        recognition.onerror = null;
-        recognition.onend = null;
-        recognition.abort();
-      } catch (e) {}
-      recognition = null;
-    }
-
-    const myId = ++recSessionId;
-    const startedAt = Date.now();
-    let gotResult = false;
-    let lastError = '';
-    let finalTextInSession = '';
-
-    try {
-      const rec = new SpeechRec();
-      recognition = rec;
-      rec.lang = 'ru-RU';
-      rec.maxAlternatives = 1;
-      // Android Chrome duplicates words and drops sessions when continuous/interimResults are true
-      rec.continuous = !isAndroid;
-      rec.interimResults = !isAndroid;
-
-      rec.onstart = () => {
-        if (myId !== recSessionId || !isRecording) return;
-        setMicUI(true, '⏹ Остановить запись (слушаю...)');
-      };
-
-      rec.onresult = event => {
-        if (myId !== recSessionId || !isRecording) return;
-        gotResult = true;
-        rapidFailCount = 0;
-
-        const finalChunks = [];
-        let interimText = '';
-
-        for (let i = 0; i < event.results.length; i++) {
-          const res = event.results[i];
-          const txt = (res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
-          if (!txt) continue;
-          if (res.isFinal) {
-            finalChunks.push(txt);
-          } else if (!isAndroid) {
-            interimText = txt;
-          }
-        }
-
-        finalTextInSession = mergeTranscripts(finalChunks);
-        const displaySession = (!isAndroid && interimText)
-          ? appendUniqueText(finalTextInSession, interimText)
-          : finalTextInSession;
-
-        $('notes-inp').value = appendUniqueText(voiceBaseText, displaySession);
-        saveAllState();
-      };
-
-      rec.onerror = event => {
-        if (myId !== recSessionId) return;
-        lastError = event.error || '';
-        if (lastError === 'not-allowed' || lastError === 'service-not-allowed') {
-          stopVoiceSession('Нет доступа к микрофону. Разрешите микрофон в настройках браузера.');
-        } else if (lastError === 'audio-capture') {
-          stopVoiceSession('Микрофон занят другим приложением или недоступен.');
-        }
-      };
-
-      rec.onend = () => {
-        if (myId !== recSessionId) return;
-        recognition = null;
-
-        if (finalTextInSession) {
-          voiceBaseText = appendUniqueText(voiceBaseText, finalTextInSession);
-          $('notes-inp').value = voiceBaseText;
-          saveAllState();
-        }
-
-        if (!isRecording) {
-          setMicUI(false);
-          return;
-        }
-
-        const elapsed = Date.now() - startedAt;
-        if (!gotResult && elapsed < 500 && lastError !== 'no-speech') {
-          rapidFailCount++;
-          if (rapidFailCount >= 3) {
-            stopVoiceSession('Сбой микрофона в браузере. Используйте микрофон на клавиатуре или нажмите снова.');
-            return;
-          }
-        } else {
-          rapidFailCount = 0;
-        }
-
-        const delay = isAndroid ? (lastError === 'no-speech' ? 750 : 450) : 250;
-        setMicUI(true, '⏹ Остановить запись (пауза...)');
-        restartTimer = setTimeout(() => {
-          if (isRecording && myId === recSessionId) launchRecognition();
-        }, delay);
-      };
-
-      rec.start();
-    } catch (e) {
-      rapidFailCount++;
-      if (rapidFailCount >= 3) {
-        stopVoiceSession('Не удалось запустить микрофон. Проверьте разрешения браузера.');
-      } else {
-        restartTimer = setTimeout(() => {
-          if (isRecording && myId === recSessionId) launchRecognition();
-        }, 600);
-      }
-    }
-  }
-
-  $('btn-mic').addEventListener('click', () => {
-    if (isRecording) stopVoiceSession();
-    else startVoiceSession();
-  });
-
-  // --- Gemini API ---
+  // --- Gemini API Helpers ---
   async function fetchAvailableModels(apiKey, signal) {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey), { signal });
     if (!res.ok) {
@@ -1204,6 +1379,21 @@
     return list;
   }
 
+  async function getCandidateModels(apiKey, signal) {
+    const cached = safeGet(MODEL_STORE);
+    let candidates = [];
+    if (cached) candidates.push(cached);
+    try {
+      const discovered = await fetchAvailableModels(apiKey, signal);
+      discovered.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
+    } catch (e) {
+      if (!candidates.length) {
+        candidates = ['models/gemini-2.5-flash-lite', 'models/gemini-3-flash-preview', 'models/gemini-2.5-flash', 'models/gemini-2.0-flash'];
+      }
+    }
+    return candidates;
+  }
+
   $('btn-test-api').addEventListener('click', async () => {
     const key = $('api-key-inp').value.trim();
     if (!key) return showToast('Введите API-ключ', 'err');
@@ -1223,6 +1413,348 @@
     }
   });
 
+  // --- Silent Continuous Voice Recording via MediaRecorder + Gemini Audio Transcription ---
+  let mediaRecorder = null;
+  let mediaStream = null;
+  let audioChunks = [];
+  let isRecordingAudio = false;
+  let isTranscribingAudio = false;
+  let recStartTime = 0;
+  let recTimerInterval = null;
+  let recMaxTimeout = null;
+
+  function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function updateMicButtonState(state, extra = '') {
+    const btn = $('btn-mic');
+    btn.classList.remove('recording', 'processing');
+    btn.disabled = false;
+    if (state === 'recording') {
+      btn.classList.add('recording');
+      btn.textContent = '⏹ Остановить запись (' + (extra || '0:00') + ')';
+    } else if (state === 'processing') {
+      btn.classList.add('processing');
+      btn.disabled = true;
+      btn.textContent = '⏳ Расшифровываю голос...';
+    } else {
+      btn.textContent = '🎤 Голосовой ввод';
+    }
+  }
+
+  function releaseMicrophone() {
+    clearInterval(recTimerInterval);
+    clearTimeout(recMaxTimeout);
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+      mediaStream = null;
+    }
+  }
+
+  function uint8ToBase64(bytes) {
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function encodeWav16(float32Samples, sampleRate) {
+    const numSamples = float32Samples.length;
+    const buffer = new ArrayBuffer(44 + numSamples * 2);
+    const view = new DataView(buffer);
+    function writeStr(off, s) {
+      for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+    }
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + numSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, numSamples * 2, true);
+    let offset = 44;
+    for (let i = 0; i < numSamples; i++) {
+      const s = Math.max(-1, Math.min(1, float32Samples[i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      offset += 2;
+    }
+    return new Uint8Array(buffer);
+  }
+
+  async function blobToAudioPayload(blob) {
+    try {
+      const arrBuf = await blob.arrayBuffer();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('No AudioContext');
+      const ac = new AC();
+      const decoded = await ac.decodeAudioData(arrBuf.slice(0));
+      try { await ac.close(); } catch (e) {}
+      const targetRate = decoded.duration > 45 ? 12000 : 16000;
+      const srcRate = decoded.sampleRate;
+      const chCount = decoded.numberOfChannels;
+      const srcLen = decoded.length;
+      const mono = new Float32Array(srcLen);
+      for (let ch = 0; ch < chCount; ch++) {
+        const chData = decoded.getChannelData(ch);
+        for (let i = 0; i < srcLen; i++) mono[i] += chData[i] / chCount;
+      }
+      const ratio = srcRate / targetRate;
+      const outLen = Math.max(1, Math.floor(srcLen / ratio));
+      const out = new Float32Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const pos = i * ratio;
+        const idx = Math.floor(pos);
+        const frac = pos - idx;
+        const s0 = mono[idx] || 0;
+        const s1 = mono[Math.min(idx + 1, srcLen - 1)] || 0;
+        out[i] = s0 + (s1 - s0) * frac;
+      }
+      const wavBytes = encodeWav16(out, targetRate);
+      return { mimeType: 'audio/wav', base64: uint8ToBase64(wavBytes) };
+    } catch (e) {
+      const rawBytes = new Uint8Array(await blob.arrayBuffer());
+      const cleanMime = (blob.type || 'audio/webm').split(';')[0];
+      return { mimeType: cleanMime, base64: uint8ToBase64(rawBytes) };
+    }
+  }
+
+  async function callGeminiTranscribe(apiKey, modelName, audioPayload, signal, disableThinking = true) {
+    const genConfig = {
+      temperature: 0.0,
+      maxOutputTokens: 600
+    };
+    if (disableThinking) {
+      if (/2\.5/i.test(modelName)) genConfig.thinkingConfig = { thinkingBudget: 0 };
+      else if (/gemini-3/i.test(modelName)) genConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+    }
+
+    const body = {
+      contents: [{
+        role: 'user',
+        parts: [
+          { inlineData: { mimeType: audioPayload.mimeType, data: audioPayload.base64 } },
+          { text: 'Точно расшифруй эту голосовую заметку мастера по ремонту электро- и бензоинструмента на русском языке. Расставь знаки препинания, но ничего не добавляй и не выдумывай. Если на записи тишина, верни пустую строку. Верни ТОЛЬКО текст расшифровки без пояснений.' }
+        ]
+      }],
+      generationConfig: genConfig
+    };
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      if (res.status === 400 && disableThinking && /thinking/i.test(txt)) {
+        return callGeminiTranscribe(apiKey, modelName, audioPayload, signal, false);
+      }
+      const err = new Error('HTTP ' + res.status + ': ' + txt.slice(0, 140));
+      err.status = res.status;
+      throw err;
+    }
+
+    const data = await res.json();
+    return (data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '').trim();
+  }
+
+  async function transcribeRecordedBlob(blob) {
+    const apiKey = $('api-key-inp').value.trim() || safeGet(API_KEY_STORE);
+    if (!apiKey) {
+      updateMicButtonState('idle');
+      $('settings-panel').classList.add('open');
+      return showToast('Вставьте и сохраните Gemini API-ключ в Настройках', 'err');
+    }
+
+    isTranscribingAudio = true;
+    updateMicButtonState('processing');
+    const ctrl = new AbortController();
+    const tOut = setTimeout(() => ctrl.abort(), 25000);
+
+    try {
+      const audioPayload = await blobToAudioPayload(blob);
+      const candidates = await getCandidateModels(apiKey, ctrl.signal);
+
+      let transcript = '';
+      let usedModel = '';
+      let lastErr = null;
+      let succeeded = false;
+
+      for (const m of candidates.slice(0, 5)) {
+        try {
+          transcript = await callGeminiTranscribe(apiKey, m, audioPayload, ctrl.signal, true);
+          usedModel = m;
+          succeeded = true;
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (err.name === 'AbortError') throw err;
+          if (err.status === 401 || err.status === 403) throw err;
+        }
+      }
+
+      if (!succeeded) throw lastErr || new Error('Не удалось расшифровать аудио');
+
+      safeSet(MODEL_STORE, usedModel);
+      updateApiStatusUI();
+
+      if (transcript) {
+        const area = $('notes-inp');
+        const cur = area.value.trim();
+        area.value = cur ? (cur + ' ' + transcript) : transcript;
+        saveAllState();
+        showToast('Голос расшифрован', 'ok');
+      } else {
+        showToast('Речь не распознана (слишком тихо)', 'err');
+      }
+    } catch (e) {
+      if (e.name === 'AbortError') {
+        showToast('Превышено время расшифровки. Проверьте VPN.', 'err');
+      } else {
+        showToast('Ошибка расшифровки: ' + e.message, 'err');
+      }
+    } finally {
+      clearTimeout(tOut);
+      isTranscribingAudio = false;
+      updateMicButtonState('idle');
+    }
+  }
+
+  async function startSilentRecording() {
+    if (isTranscribingAudio) return;
+    const apiKey = $('api-key-inp').value.trim() || safeGet(API_KEY_STORE);
+    if (!apiKey) {
+      $('settings-panel').classList.add('open');
+      $('api-key-inp').focus();
+      return showToast('Сначала сохраните Gemini API-ключ в Настройках', 'err');
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      return showToast('Запись микрофона недоступна в этом браузере. Откройте через Chrome по HTTPS.', 'err');
+    }
+
+    saveAllState();
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+
+      const mimePrefs = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus'
+      ];
+      let chosenMime = '';
+      if (typeof MediaRecorder.isTypeSupported === 'function') {
+        for (const m of mimePrefs) {
+          if (MediaRecorder.isTypeSupported(m)) { chosenMime = m; break; }
+        }
+      }
+
+      audioChunks = [];
+      mediaRecorder = chosenMime
+        ? new MediaRecorder(mediaStream, { mimeType: chosenMime, audioBitsPerSecond: 32000 })
+        : new MediaRecorder(mediaStream);
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const elapsedMs = Date.now() - recStartTime;
+        const mime = (mediaRecorder && mediaRecorder.mimeType) || chosenMime || 'audio/webm';
+        const blob = new Blob(audioChunks, { type: mime });
+        audioChunks = [];
+        releaseMicrophone();
+        mediaRecorder = null;
+        isRecordingAudio = false;
+
+        if (elapsedMs < 400 || blob.size < 500) {
+          updateMicButtonState('idle');
+          showToast('Запись слишком короткая', 'err');
+          return;
+        }
+        transcribeRecordedBlob(blob);
+      };
+
+      mediaRecorder.start(250);
+      isRecordingAudio = true;
+      recStartTime = Date.now();
+      updateMicButtonState('recording', '0:00');
+
+      recTimerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - recStartTime) / 1000);
+        updateMicButtonState('recording', formatSec(sec));
+      }, 500);
+
+      // Safety cap at 3 minutes so file stays compact
+      recMaxTimeout = setTimeout(() => {
+        if (isRecordingAudio) {
+          showToast('Достигнут лимит 3 мин — завершаю запись');
+          stopSilentRecording();
+        }
+      }, 180000);
+    } catch (e) {
+      releaseMicrophone();
+      isRecordingAudio = false;
+      updateMicButtonState('idle');
+      showToast('Нет доступа к микрофону. Разрешите микрофон для этого сайта в Chrome.', 'err');
+    }
+  }
+
+  function stopSilentRecording() {
+    if (!isRecordingAudio) return;
+    clearInterval(recTimerInterval);
+    clearTimeout(recMaxTimeout);
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      try { mediaRecorder.stop(); } catch (e) {
+        releaseMicrophone();
+        isRecordingAudio = false;
+        updateMicButtonState('idle');
+      }
+    } else {
+      releaseMicrophone();
+      isRecordingAudio = false;
+      updateMicButtonState('idle');
+    }
+  }
+
+  function abortSilentRecording() {
+    if (!isRecordingAudio) return;
+    isRecordingAudio = false;
+    clearInterval(recTimerInterval);
+    clearTimeout(recMaxTimeout);
+    if (mediaRecorder) {
+      mediaRecorder.onstop = null;
+      try { if (mediaRecorder.state !== 'inactive') mediaRecorder.stop(); } catch (e) {}
+      mediaRecorder = null;
+    }
+    audioChunks = [];
+    releaseMicrophone();
+    updateMicButtonState('idle');
+  }
+
+  $('btn-mic').addEventListener('click', () => {
+    if (isTranscribingAudio) return;
+    if (isRecordingAudio) stopSilentRecording();
+    else startSilentRecording();
+  });
+
+  // --- Gemini API: Act Generation (Anti-Hallucination) ---
   async function callGeminiModel(apiKey, modelName, parts, signal, disableThinking = true) {
     const genConfig = {
       temperature: 0.1,
@@ -1310,7 +1842,12 @@
   });
 
   $('btn-fill-ai').addEventListener('click', async () => {
-    if (isRecording) stopVoiceSession();
+    if (isRecordingAudio) {
+      return showToast('Сначала остановите запись голоса (нажмите красную кнопку)', 'err');
+    }
+    if (isTranscribingAudio) {
+      return showToast('Дождитесь окончания расшифровки голоса', 'err');
+    }
     const apiKey = $('api-key-inp').value.trim() || safeGet(API_KEY_STORE);
     if (!apiKey) {
       $('settings-panel').classList.add('open');
@@ -1333,17 +1870,7 @@
     }, 500);
 
     try {
-      const cached = safeGet(MODEL_STORE);
-      let candidates = [];
-      if (cached) candidates.push(cached);
-      try {
-        const discovered = await fetchAvailableModels(apiKey, aiAbort.signal);
-        discovered.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
-      } catch (e) {
-        if (!candidates.length) {
-          candidates = ['models/gemini-2.5-flash-lite', 'models/gemini-3-flash-preview', 'models/gemini-2.5-flash', 'models/gemini-2.0-flash'];
-        }
-      }
+      const candidates = await getCandidateModels(apiKey, aiAbort.signal);
 
       const parts = [];
       if (photoBase64) {
@@ -1399,7 +1926,7 @@
     }
   });
 
-  // --- Fixed Proportional A5 Preview Scaling (Zero Left-Clipping on Mobile) ---
+  // --- Fixed Proportional A5 Preview Scaling ---
   function updateScale() {
     const shell = $('preview-shell');
     const sizer = $('preview-sizer');
@@ -1686,7 +2213,7 @@
 
     ctx.fillStyle = '#000000';
     ctx.font = '700 13px Arial, sans-serif';
-    ctx.fillText($('f-master').value.trim() || 'SD', mx + 64, mastY);
+    ctx.fillText($('f-master').value.trim() || selectedMaster || 'SD', mx + 64, mastY);
 
     return c;
   }
@@ -1749,7 +2276,7 @@
   function buildTimestampName() {
     const d = new Date();
     const pad = n => String(n).padStart(2, '0');
-    const master = ($('f-master').value.trim() || 'SD').replace(/[^a-zA-Zа-яА-Я0-9_-]/g, '');
+    const master = ($('f-master').value.trim() || selectedMaster || 'SD').replace(/[^a-zA-Zа-яА-Я0-9_-]/g, '_');
     return `Акт_${master}_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}`;
   }
 
@@ -1837,20 +2364,19 @@
   });
 
   $('btn-clear').addEventListener('click', () => {
-    if (isRecording) stopVoiceSession();
+    if (isRecordingAudio) abortSilentRecording();
     ['f-tool','f-work1','f-work2','f-part1','f-part2','f-part3','f-sum','f-comment','notes-inp'].forEach(id => {
       $(id).value = '';
     });
-    voiceBaseText = '';
     $('f-date').value = getDefaultDateStr();
-    $('f-master').value = 'SD';
+    $('f-master').value = selectedMaster || 'SD';
     setRepairType('', false);
     photoBase64 = '';
     $('photo-thumb').src = '';
     $('photo-preview-wrap').classList.remove('has-photo');
     $('ready-card').classList.remove('show');
     saveAllState();
-    showToast('Бланк очищен (мастер SD сохранён)', 'ok');
+    showToast('Бланк очищен (мастер ' + (selectedMaster || 'SD') + ' сохранён)', 'ok');
   });
 
   // Init
