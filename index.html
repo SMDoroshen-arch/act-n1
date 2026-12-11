@@ -131,18 +131,43 @@
     display: none;
   }
   .hist-count-badge.show { display: inline-block; }
+  .docs-mode-tag {
+    background: rgba(255, 255, 255, 0.12); color: #e5e7eb;
+    font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px;
+    letter-spacing: 0.2px;
+  }
+  .btn-topbar.docs-trigger {
+    border-color: var(--brand);
+    background: rgba(232, 90, 12, 0.18);
+  }
+  .btn-topbar.docs-trigger .docs-mode-tag {
+    background: var(--brand); color: #fff;
+  }
+  .btn-topbar.docs-ready {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.16);
+  }
+  .btn-topbar.docs-ready .docs-mode-tag {
+    background: #059669; color: #fff;
+  }
+  .btn-topbar.docs-off {
+    opacity: 0.72;
+  }
   .dot {
     width: 8px; height: 8px; border-radius: 50%; display: inline-block;
     background: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
   }
   .dot.ok { background: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+  .dot.warn { background: #ff7a29; box-shadow: 0 0 0 2px rgba(255, 122, 41, 0.28); }
+  .dot.muted { background: #64748b; box-shadow: none; }
 
   @media (max-width: 460px) {
     .topbar-inner { padding: 8px 10px; }
     .brand-title { font-size: 13.5px; }
     .brand-sub { font-size: 10.5px; }
     .topbar-lbl-hide-xs { display: none; }
-    .btn-topbar { padding: 7px 9px; font-size: 12.5px; }
+    .docs-mode-tag { display: none; }
+    .btn-topbar { padding: 7px 8px; font-size: 12.5px; }
   }
 
   /* Responsive Layout: Single-column on mobile/tablet, Two-column split on Desktop */
@@ -465,13 +490,7 @@
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
-  /* Auto Docs Lookup Bar (numberone.tools) */
-  .docs-auto-box {
-    margin-top: 10px; padding: 9px 10px;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; display: flex; flex-direction: column; gap: 6px;
-  }
-  .docs-auto-box .sel { padding: 8px 10px; font-size: 13px; }
+  /* Docs Status Pill inside Docs Modal */
   .docs-pill {
     display: none; font-size: 12px; font-weight: 600; line-height: 1.35;
     padding: 6px 9px; border-radius: 8px;
@@ -871,6 +890,36 @@
   </div>
 </div>
 
+<!-- Docs Auto-Lookup Modal (numberone.tools) -->
+<div id="docs-modal" class="modal-backdrop no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>📘 Документация numberone.tools</span>
+      <button type="button" class="modal-close" id="btn-close-docs">✕ Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label class="field-label" for="docs-mode-select">Режим автоподгрузки PDF с сайта</label>
+        <select id="docs-mode-select" class="sel">
+          <option value="auto">Авто — при «не гарантия», «лояльность», «исключение» и др.</option>
+          <option value="always">Всегда сверять документацию на сайте</option>
+          <option value="off">Выкл (только заметки и мои файлы)</option>
+        </select>
+        <p class="hint">В режиме «Авто» обычные гарантийные ремонты не замедляются — документация ищется только при негарантийных признаках.</p>
+      </div>
+
+      <div class="docs-pill" id="docs-live-badge"></div>
+
+      <div class="divider" style="margin:2px 0;"></div>
+
+      <div class="input-row">
+        <span class="hint" id="docs-cache-hint" style="margin:0; flex:1;">Кэш numberone.tools: 0 моделей</span>
+        <button type="button" class="btn btn-soft" id="btn-clear-docs-cache" style="padding:7px 10px; font-size:12px; white-space:nowrap;">Очистить кэш</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Header -->
 <header id="app-header" class="topbar no-print">
   <div class="topbar-inner">
@@ -883,6 +932,12 @@
     </div>
     <div class="topbar-right">
       <span class="desktop-badge">Ctrl+Enter — ИИ • Ctrl+P — печать • Ctrl+S — PDF</span>
+      <button type="button" class="btn-topbar" id="btn-open-docs" title="Автоподгрузка документации с numberone.tools">
+        <span class="dot muted" id="docs-topbar-dot"></span>
+        <span>📘</span>
+        <span class="topbar-lbl-hide-xs">Доки</span>
+        <span class="docs-mode-tag" id="docs-mode-tag">Авто</span>
+      </button>
       <button type="button" class="btn-topbar" id="btn-open-history" title="История недавних актов">
         <span>🕘</span>
         <span class="topbar-lbl-hide-xs">История</span>
@@ -924,13 +979,9 @@
 
       <div class="divider"></div>
 
-      <button type="button" class="btn btn-soft btn-full" id="btn-settings-masters" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-soft btn-full" id="btn-settings-masters" style="margin-bottom:4px;">
         👥 Открыть библиотеку мастеров
       </button>
-      <div class="input-row">
-        <span class="hint" id="docs-cache-hint" style="margin:0; flex:1;">Кэш numberone.tools: 0 моделей</span>
-        <button type="button" class="btn btn-soft" id="btn-clear-docs-cache" style="padding:7px 10px; font-size:12px; white-space:nowrap;">Очистить кэш</button>
-      </div>
 
       <div class="divider"></div>
 
@@ -1019,17 +1070,6 @@
           <option value="Признаки самостоятельного вскрытия или неквалифицированного вмешательства.">Самостоятельное вскрытие / ремонт</option>
           <option value="Заявленная неисправность при диагностике не подтвердилась. Проведена проверка и профилактика.">Неисправность не подтвердилась (диагностика)</option>
         </select>
-      </div>
-
-      <!-- Auto Docs Lookup (numberone.tools) -->
-      <div class="docs-auto-box">
-        <label class="field-label" for="docs-mode-select" style="margin-bottom:2px;">Документация с numberone.tools</label>
-        <select id="docs-mode-select" class="sel">
-          <option value="auto">Авто — при «не гарантия», «лояльность», «исключение» и др.</option>
-          <option value="always">Всегда сверять документацию на сайте</option>
-          <option value="off">Выкл (только заметки и мои файлы)</option>
-        </select>
-        <div class="docs-pill" id="docs-live-badge"></div>
       </div>
 
       <!-- Fill via AI -->
@@ -1666,14 +1706,46 @@
     return (v === 'auto' || v === 'always' || v === 'off') ? v : 'auto';
   }
 
+  function syncDocsTopbarIndicator(mode, stateCls, tooltipText) {
+    const btn = $('btn-open-docs');
+    const dot = $('docs-topbar-dot');
+    const tag = $('docs-mode-tag');
+    if (!btn || !dot || !tag) return;
+
+    btn.classList.remove('docs-trigger', 'docs-ready', 'docs-off');
+    dot.className = 'dot';
+
+    const modeLabels = { auto: 'Авто', always: 'Всегда', off: 'Выкл' };
+    tag.textContent = modeLabels[mode] || 'Авто';
+
+    if (stateCls === 'ready') {
+      btn.classList.add('docs-ready');
+      dot.classList.add('ok');
+    } else if (stateCls === 'trigger') {
+      btn.classList.add('docs-trigger');
+      dot.classList.add('warn');
+    } else if (mode === 'off') {
+      btn.classList.add('docs-off');
+      dot.classList.add('muted');
+    } else if (stateCls === 'info') {
+      dot.classList.add('ok');
+    } else {
+      dot.classList.add('muted');
+    }
+
+    btn.title = tooltipText || 'Автоподгрузка документации с numberone.tools';
+  }
+
   function updateDocsLiveBadge(customState = null) {
     const badge = $('docs-live-badge');
+    const mode = getDocsMode();
     if (!badge) return;
     badge.innerHTML = '';
     badge.className = 'docs-pill';
 
     if (customState) {
-      badge.classList.add('show', customState.cls || 'ready');
+      const cls = customState.cls || 'ready';
+      badge.classList.add('show', cls);
       const txt = document.createElement('span');
       txt.textContent = customState.text;
       badge.appendChild(txt);
@@ -1685,43 +1757,70 @@
         a.textContent = /\.pdf(?:\?|$)/i.test(customState.url) ? 'Открыть PDF ↗' : 'Открыть на сайте ↗';
         badge.appendChild(a);
       }
+      syncDocsTopbarIndicator(mode, cls, customState.text);
       return;
     }
 
     if (rulesPhotos.length > 0) {
+      const msg = `📎 Прикреплены ваши файлы условий (${rulesPhotos.length}) — автопоиск сайта не требуется`;
       badge.classList.add('show', 'info');
       const txt = document.createElement('span');
-      txt.textContent = `📎 Прикреплены ваши файлы условий (${rulesPhotos.length}) — автопоиск сайта не требуется`;
+      txt.textContent = msg;
       badge.appendChild(txt);
+      syncDocsTopbarIndicator(mode, 'info', msg);
       return;
     }
 
-    const mode = getDocsMode();
-    if (mode === 'off') return;
+    if (mode === 'off') {
+      syncDocsTopbarIndicator(mode, '', 'Автоподгрузка с numberone.tools выключена');
+      return;
+    }
 
     const notes = $('notes-inp').value.trim();
     const trigger = detectNonWarrantyTrigger(notes);
     if (mode === 'always') {
       const cached = findCachedDocsForInput(notes, $('f-tool').value);
-      badge.classList.add('show', cached ? 'ready' : 'trigger');
-      const txt = document.createElement('span');
-      txt.textContent = cached
+      const cls = cached ? 'ready' : 'trigger';
+      const msg = cached
         ? `⚡ Документация ${cached.model} есть в кэше (0 сек задержки)`
         : '🔎 При заполнении ИИ сверится с документацией на numberone.tools';
+      badge.classList.add('show', cls);
+      const txt = document.createElement('span');
+      txt.textContent = msg;
       badge.appendChild(txt);
+      syncDocsTopbarIndicator(mode, cls, msg);
       return;
     }
 
     if (trigger) {
       const cached = findCachedDocsForInput(notes, $('f-tool').value);
-      badge.classList.add('show', cached ? 'ready' : 'trigger');
-      const txt = document.createElement('span');
-      txt.textContent = cached
+      const cls = cached ? 'ready' : 'trigger';
+      const msg = cached
         ? `⚡ Триггер «${trigger}» — документация ${cached.model} готова из кэша`
         : `🔎 Триггер «${trigger}» — подгрузим условия с numberone.tools`;
+      badge.classList.add('show', cls);
+      const txt = document.createElement('span');
+      txt.textContent = msg;
       badge.appendChild(txt);
+      syncDocsTopbarIndicator(mode, cls, msg);
+      return;
     }
+
+    syncDocsTopbarIndicator(mode, '', 'Документация numberone.tools: Авто (сработает при «не гарантия», «лояльность», «исключение»)');
   }
+
+  function openDocsModal() {
+    updateDocsCacheHint();
+    $('docs-modal').classList.add('open');
+  }
+  function closeDocsModal() {
+    $('docs-modal').classList.remove('open');
+  }
+  $('btn-open-docs').addEventListener('click', openDocsModal);
+  $('btn-close-docs').addEventListener('click', closeDocsModal);
+  $('docs-modal').addEventListener('click', e => {
+    if (e.target === $('docs-modal')) closeDocsModal();
+  });
 
   // --- Recent Acts Local History (Last 12 Acts) ---
   function loadActHistory() {
@@ -2296,8 +2395,11 @@
     safeSet(KEEP_RULES_STORE, $('chk-keep-rules').checked ? '1' : '0');
   });
   $('docs-mode-select').addEventListener('change', () => {
-    safeSet(DOCS_MODE_STORE, getDocsMode());
+    const m = getDocsMode();
+    safeSet(DOCS_MODE_STORE, m);
     updateDocsLiveBadge();
+    const names = { auto: 'Авто (при негарантии)', always: 'Всегда проверять сайт', off: 'Выключено' };
+    showToast('Документация: ' + (names[m] || m), 'ok');
   });
   $('btn-clear-docs-cache').addEventListener('click', () => {
     safeRemove(DOCS_CACHE_STORE);
@@ -2340,13 +2442,14 @@
 
   function setAppLockedUI(locked) {
     $('pin-screen').classList.toggle('locked', locked);
-    ['app-header', 'app-main', 'masters-modal', 'history-modal', 'fs-overlay'].forEach(id => {
+    ['app-header', 'app-main', 'masters-modal', 'history-modal', 'docs-modal', 'fs-overlay'].forEach(id => {
       const el = $(id);
       if (el) el.inert = locked;
     });
     if (locked) {
       closeMastersModal();
       closeHistoryModal();
+      closeDocsModal();
       closeSettingsPanel();
       $('fs-overlay').classList.remove('open');
       $('print-img').removeAttribute('src');
@@ -2494,6 +2597,7 @@
     }
     if (e.key === 'Escape') {
       if ($('fs-overlay').classList.contains('open')) $('fs-overlay').classList.remove('open');
+      else if ($('docs-modal').classList.contains('open')) closeDocsModal();
       else if ($('history-modal').classList.contains('open')) closeHistoryModal();
       else if ($('masters-modal').classList.contains('open')) closeMastersModal();
     }
