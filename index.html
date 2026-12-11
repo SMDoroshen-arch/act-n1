@@ -37,6 +37,11 @@
     text-size-adjust: 100%;
   }
 
+  /* Dedicated A4 Top-Half Print Container (hidden on screen) */
+  #print-only-sheet {
+    display: none;
+  }
+
   /* Header */
   .topbar {
     position: sticky; top: 0; z-index: 40;
@@ -121,6 +126,7 @@
   .btn-green:hover { background: var(--green-dark); }
   .btn-dark { background: var(--dark); color: #fff; }
   .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+  .btn-amber-soft { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
   .btn-danger-soft { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
   .btn-mic {
     background: #fff1f2; color: #be123c; border: 1.5px solid #fecdd3;
@@ -224,8 +230,17 @@
     min-width: 0;
   }
 
-  /* Photo upload */
-  .photo-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  /* Photo upload blocks */
+  .photo-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  }
+  .btn-photo-slot {
+    padding: 10px 8px; font-size: 12.5px; line-height: 1.25; flex-direction: column; gap: 4px;
+    min-height: 62px;
+  }
+  .btn-photo-slot .slot-sub {
+    font-size: 11px; font-weight: 500; opacity: 0.78;
+  }
   .photo-preview-wrap {
     display: none; align-items: center; gap: 10px;
     background: #f8fafc; border: 1px solid var(--border);
@@ -233,11 +248,47 @@
   }
   .photo-preview-wrap.has-photo { display: flex; }
   .photo-thumb {
-    width: 58px; height: 58px; object-fit: cover;
+    width: 54px; height: 54px; object-fit: cover;
     border-radius: 8px; border: 1px solid #cbd5e1; flex-shrink: 0;
   }
-  .photo-meta { flex: 1; font-size: 12px; color: #334155; }
+  .photo-meta { flex: 1; font-size: 12px; color: #334155; min-width: 0; }
   .photo-meta strong { display: block; font-size: 13px; color: var(--ink); }
+
+  /* Conditions / Rules Photos Preview */
+  .rules-box {
+    display: none; flex-direction: column; gap: 8px;
+    background: #fffbeb; border: 1.5px solid #fde68a;
+    border-radius: 10px; padding: 9px; margin-bottom: 10px;
+  }
+  .rules-box.has-rules { display: flex; }
+  .rules-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; font-weight: 700; color: #92400e;
+  }
+  .rules-thumbs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .rule-thumb-item {
+    position: relative; width: 64px; height: 64px; border-radius: 8px;
+    border: 1.5px solid #f59e0b; overflow: hidden; background: #fff;
+  }
+  .rule-thumb-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .rule-thumb-del {
+    position: absolute; top: 2px; right: 2px;
+    width: 22px; height: 22px; border-radius: 50%; border: none;
+    background: rgba(185, 28, 28, 0.9); color: #fff;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .keep-rules-label {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 600; color: #78350f; cursor: pointer; user-select: none;
+  }
+  .keep-rules-label input {
+    width: 16px; height: 16px; accent-color: #d97706; margin: 0;
+  }
 
   /* AI status bar */
   .ai-status {
@@ -251,7 +302,7 @@
     border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
 
-  /* Fixed Preview Stage (A5 Landscape: 210x148mm => 794x559px) */
+  /* Fixed Preview Stage (A5 Landscape / Top-half A4: 210x148mm => 794x559px) */
   .preview-shell {
     width: 100%;
     overflow: hidden;
@@ -282,7 +333,7 @@
   .act-sheet {
     width: 794px; height: 559px;
     background: #ffffff; color: #111111;
-    padding: 20px 26px 16px;
+    padding: 16px 18px 14px;
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     position: relative;
     overflow: hidden;
@@ -293,24 +344,24 @@
   /* Sheet header */
   .sheet-head {
     display: flex; align-items: flex-start; justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
   .sheet-logo-col {
-    width: 245px; display: flex; flex-direction: column; align-items: flex-start;
+    width: 236px; display: flex; flex-direction: column; align-items: flex-start;
     flex-shrink: 0;
   }
   .sheet-exec {
-    align-self: flex-end; font-size: 12px; color: #333; margin-top: -12px; margin-right: 4px;
+    align-self: flex-end; font-size: 12px; color: #333; margin-top: -12px; margin-right: 2px;
   }
-  .sheet-info-col { width: 475px; flex-shrink: 0; }
+  .sheet-info-col { width: 512px; flex-shrink: 0; }
   .sheet-title-wrap {
-    display: flex; align-items: baseline; gap: 4px; white-space: nowrap;
-    font-size: 18px; font-weight: 700; color: #111; margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 5px; white-space: nowrap;
+    font-size: 16.5px; font-weight: 700; color: #111; margin-bottom: 5px;
   }
   .sheet-date-inp {
-    font-family: inherit; font-size: 18px; font-weight: 700; color: #111;
+    font-family: inherit; font-size: 16.5px; font-weight: 700; color: #111;
     border: none; border-bottom: 1px dashed transparent; background: transparent;
-    padding: 0; width: 205px; outline: none;
+    padding: 0; width: 245px; outline: none;
   }
   .sheet-date-inp:focus { border-bottom-color: var(--primary); background: #eff6ff; }
   .sheet-req {
@@ -323,23 +374,23 @@
     margin-bottom: 7px;
   }
   .act-table th, .act-table td {
-    border: 1.2px solid #222; padding: 0; vertical-align: middle;
+    border: 1.25px solid #222; padding: 0; vertical-align: middle;
   }
-  .act-table .col-num { width: 32px; text-align: center; font-size: 12px; color: #222; }
-  .act-table .col-main { width: 510px; }
-  .act-table .col-type { width: 200px; }
+  .act-table .col-num { width: 32px; text-align: center; font-size: 12.5px; color: #222; }
+  .act-table .col-main { width: 520px; }
+  .act-table .col-type { width: 206px; }
   .act-table .hdr-cell {
     text-align: center; font-size: 13px; font-weight: 700; color: #111;
-    height: 22px; background: #fff;
+    height: 23px; background: #fff;
   }
   .act-table .hdr-sub {
     text-align: center; font-size: 13px; font-weight: 400; color: #111;
-    height: 22px;
+    height: 23px;
   }
-  .act-table .data-row { height: 24px; }
+  .act-table .data-row { height: 25px; }
   .cell-inp {
-    width: 100%; height: 23px; border: none; outline: none; background: transparent;
-    font-family: Arial, sans-serif; font-size: 12.5px; color: #000;
+    width: 100%; height: 24px; border: none; outline: none; background: transparent;
+    font-family: Arial, sans-serif; font-size: 13px; color: #000;
     padding: 2px 6px;
   }
   .cell-inp:focus { background: #eff6ff; }
@@ -352,7 +403,7 @@
     margin-top: 2px;
   }
   .rt-opt {
-    font-size: 11px; color: #111; padding: 2px 5px; border-radius: 999px;
+    font-size: 11.5px; color: #111; padding: 2px 5px; border-radius: 999px;
     cursor: pointer; border: 1.6px solid transparent; user-select: none;
     white-space: nowrap;
   }
@@ -366,11 +417,17 @@
     font-size: 12.5px; color: #111; margin: 5px 0 6px;
   }
   .sum-box {
-    width: 112px; height: 22px; border: 1.2px dashed #222;
+    width: 112px; height: 22px; border: 1.25px dashed #222;
     font-family: Arial, sans-serif; font-size: 12.5px; text-align: center;
-    padding: 1px 4px; outline: none; background: transparent;
+    padding: 1px 4px; outline: none; background-color: transparent;
   }
-  .sum-box:focus { background: #eff6ff; border-color: var(--primary); }
+  .sum-box:placeholder-shown:not(:focus) {
+    background-image: linear-gradient(#111111, #111111);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 84% 1.4px;
+  }
+  .sum-box:focus { background-color: #eff6ff; border-color: var(--primary); }
 
   /* Comment lined block (5 lines) */
   .comment-wrap {
@@ -378,31 +435,31 @@
   }
   .comment-label {
     position: absolute; left: 0; top: 1px;
-    font-size: 12.5px; color: #111; pointer-events: none; z-index: 2;
+    font-size: 13px; color: #111; pointer-events: none; z-index: 2;
     background: #fff; padding-right: 4px;
   }
   .comment-area {
-    width: 100%; height: 110px;
+    width: 100%; height: 115px;
     border: none; outline: none; resize: none; overflow: hidden;
-    font-family: Arial, sans-serif; font-size: 12.5px; line-height: 22px;
-    color: #000; text-indent: 88px; padding: 0; margin: 0;
+    font-family: Arial, sans-serif; font-size: 13px; line-height: 23px;
+    color: #000; text-indent: 90px; padding: 0; margin: 0;
     background: repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 20.8px,
-      #222 20.8px,
-      #222 22px
+      transparent 21.8px,
+      #222 21.8px,
+      #222 23px
     );
   }
   .comment-area:focus { background-color: rgba(239,246,255,0.45); }
 
   /* Master footer */
   .master-row {
-    display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: #111;
+    display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; color: #111;
   }
   .master-inp {
-    width: 240px; border: none; border-bottom: 1.2px solid #222;
-    font-family: Arial, sans-serif; font-size: 13px; font-weight: 700;
+    width: 245px; border: none; border-bottom: 1.25px solid #222;
+    font-family: Arial, sans-serif; font-size: 13.5px; font-weight: 700;
     padding: 0 6px 1px; outline: none; background: transparent; color: #000;
   }
   .master-inp:focus { background: #eff6ff; }
@@ -468,22 +525,52 @@
   #toast.err { background: #b91c1c; }
   #toast.ok { background: #047857; }
 
-  /* Print CSS */
+  /* EXACT A4 Portrait Top-Half Print CSS (Zero Shrink / Zero Centering) */
   @media print {
-    @page { size: 210mm 148mm; margin: 0; }
-    body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
-    .topbar, .no-print, #toast, #fs-overlay, #pin-screen, #masters-modal { display: none !important; }
-    .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
-    .preview-card { border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
-    .preview-card .card-title { display: none !important; }
-    .preview-shell { background: #fff !important; padding: 0 !important; border-radius: 0 !important; display: block !important; height: auto !important; }
-    #preview-sizer { width: 210mm !important; height: 148mm !important; box-shadow: none !important; overflow: visible !important; border-radius: 0 !important; }
-    #preview-stage { position: static !important; transform: none !important; width: 210mm !important; height: 148mm !important; }
-    .act-sheet { width: 210mm !important; height: 148mm !important; }
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    html, body {
+      width: 210mm !important;
+      height: 297mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      overflow: hidden !important;
+    }
+    body > *:not(#print-only-sheet) {
+      display: none !important;
+    }
+    #print-only-sheet {
+      display: block !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      margin: 0 !important;
+      padding: 5mm 6mm 0 6mm !important;
+      background: #ffffff !important;
+      box-sizing: border-box !important;
+    }
+    #print-only-sheet img {
+      display: block !important;
+      width: 198mm !important;
+      height: auto !important;
+      max-height: 141mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
   }
 </style>
 </head>
 <body>
+
+<!-- Dedicated Full-Width A4 Top-Half Print Container -->
+<div id="print-only-sheet" aria-hidden="true">
+  <img id="print-img" alt="">
+</div>
 
 <!-- PIN Lock Overlay -->
 <div id="pin-screen">
@@ -520,7 +607,7 @@
       <div>
         <label class="field-label" for="new-master-inp">Добавить нового мастера</label>
         <div class="input-row">
-          <input type="text" id="new-master-inp" class="inp" placeholder="Например: SD, ИП, Иванов И.И." maxlength="40">
+          <input type="text" id="new-master-inp" class="inp" placeholder="Например: SD, ЕА, Иванов И.И." maxlength="40">
           <button type="button" class="btn btn-primary" id="btn-add-master" style="white-space:nowrap;">+ Добавить</button>
         </div>
       </div>
@@ -583,25 +670,49 @@
     <p class="hint" id="pin-status-hint">PIN-код не установлен.</p>
   </section>
 
-  <!-- Step 1: Input & AI -->
+  <!-- Step 1: Photos, Operating Conditions & AI -->
   <section class="card no-print">
     <div class="card-title">
-      <span>1. Фото инструмента и описание поломки</span>
+      <span>1. Фото, условия эксплуатации и описание</span>
       <span class="card-sub">Голос + ИИ</span>
     </div>
 
-    <!-- Photo input -->
+    <!-- Two Photo Slots: Tool Box/Label + Operating/Warranty Conditions -->
     <input type="file" id="photo-input" accept="image/*" style="display:none;">
-    <div class="photo-bar">
-      <button type="button" class="btn btn-soft btn-full" id="btn-photo">📷 Фото коробки / шильдика (для точной модели)</button>
+    <input type="file" id="rules-input" accept="image/*" multiple style="display:none;">
+
+    <div class="photo-grid">
+      <button type="button" class="btn btn-soft btn-photo-slot" id="btn-photo">
+        <span>📷 Инструмент / шильдик</span>
+        <span class="slot-sub">для точной модели</span>
+      </button>
+      <button type="button" class="btn btn-amber-soft btn-photo-slot" id="btn-rules-photo">
+        <span>📄 Условия эксплуатации</span>
+        <span class="slot-sub">талон / инструкция (до 3 фото)</span>
+      </button>
     </div>
+
+    <!-- Tool Photo Preview -->
     <div class="photo-preview-wrap" id="photo-preview-wrap">
       <img id="photo-thumb" class="photo-thumb" alt="Фото инструмента">
       <div class="photo-meta">
-        <strong>Фото прикреплено</strong>
+        <strong>Фото инструмента / коробки</strong>
         <span id="photo-size-info">Сжато для быстрой отправки</span>
       </div>
       <button type="button" class="btn btn-danger-soft" id="btn-remove-photo" style="padding:7px 11px;">✕</button>
+    </div>
+
+    <!-- Conditions / Warranty Photos Preview -->
+    <div class="rules-box" id="rules-box">
+      <div class="rules-head">
+        <span id="rules-count-label">📄 Условия эксплуатации (0/3)</span>
+        <button type="button" class="btn btn-danger-soft" id="btn-clear-rules" style="padding:4px 9px; font-size:12px;">Очистить</button>
+      </div>
+      <div class="rules-thumbs" id="rules-thumbs"></div>
+      <label class="keep-rules-label">
+        <input type="checkbox" id="chk-keep-rules">
+        <span>Не удалять фото условий при сбросе бланка</span>
+      </label>
     </div>
 
     <!-- Silent Push-to-Start / Push-to-Stop Voice Button -->
@@ -613,7 +724,7 @@
     </p>
 
     <!-- Notes textarea -->
-    <textarea id="notes-inp" class="txt" placeholder="Надиктуй или напиши своими словами: что за инструмент, что вышло из строя, какие запчасти менялись (если не менялись — не пиши), гарантия или ремонт по лояльности..."></textarea>
+    <textarea id="notes-inp" class="txt" placeholder="Надиктуй или напиши своими словами: что за инструмент, что вышло из строя, какие запчасти менялись (если не менялись — не пиши), гарантия, отказ по условиям или ремонт по лояльности..."></textarea>
 
     <!-- Quick tags dropdown -->
     <div style="margin-top:10px;">
@@ -621,6 +732,7 @@
       <select id="tag-select" class="sel">
         <option value="">— Добавить шаблон причины —</option>
         <option value="Случай негарантийный, но выполнен ремонт в рамках лояльности сервисного центра (в виде исключения).">Ремонт по лояльности СЦ (в виде исключения)</option>
+        <option value="Отказ в гарантийном ремонте в связи с нарушением условий эксплуатации (см. приложенные правила).">Отказ в гарантии по условиям эксплуатации</option>
         <option value="Перегрузка инструмента при эксплуатации, перегрев обмоток электродвигателя.">Перегрузка / перегрев обмоток</option>
         <option value="Естественный износ расходных элементов (щётки, подшипники, уплотнения).">Естественный износ расходников</option>
         <option value="Попадание пыли, влаги или посторонних частиц внутрь механизма.">Попадание пыли / влаги / грязи</option>
@@ -648,7 +760,7 @@
   <section class="card no-print">
     <div class="card-title">
       <span>2. Мастер, отправка PDF в MAX и печать</span>
-      <span class="card-sub">A5 • 210×148 мм</span>
+      <span class="card-sub">Пол-листа A4 (верх)</span>
     </div>
 
     <!-- Master Quick Selector -->
@@ -659,7 +771,7 @@
     </div>
 
     <button type="button" class="btn btn-green btn-full" id="btn-share-pdf" style="padding:14px; font-size:15px; margin-bottom:9px;">
-      📤 Поделиться PDF (A5)
+      📤 Поделиться PDF (A4 • верх)
     </button>
 
     <div class="grid-3">
@@ -672,7 +784,7 @@
   <!-- Ready Act Card -->
   <section class="card no-print" id="ready-card">
     <div class="card-title" style="color:#065f46;">
-      <span>Готовый акт (A5)</span>
+      <span>Готовый акт (пол-листа A4 сверху)</span>
       <span class="card-sub" id="ready-filename" style="color:#047857;"></span>
     </div>
     <div class="grid-3">
@@ -680,15 +792,15 @@
       <button type="button" class="btn btn-primary" id="btn-ready-share-png" style="font-size:12px; padding:9px 6px;">🖼️ PNG</button>
       <button type="button" class="btn btn-soft" id="btn-fullscreen" style="font-size:12px; padding:9px 6px;">🔍 На экран</button>
     </div>
-    <img id="ready-img" class="ready-img" alt="Готовый акт A5">
-    <p class="hint" style="color:#065f46;">Если мессенджер не прикрепил файл — нажми «PNG» или зажми пальцем изображение выше.</p>
+    <img id="ready-img" class="ready-img" alt="Готовый акт">
+    <p class="hint" style="color:#065f46;">PDF и печать настроены на лист A4 вертикально: акт занимает ровно верхнюю половину листа во всю ширину.</p>
   </section>
 
   <!-- Step 3: Live Editable A5 Form Preview -->
   <section class="card preview-card">
     <div class="card-title no-print">
       <span>3. Бланк акта (можно править вручную)</span>
-      <span class="card-sub">A5 • 210×148 мм</span>
+      <span class="card-sub">Верхняя половина A4</span>
     </div>
 
     <div class="preview-shell" id="preview-shell">
@@ -805,7 +917,7 @@
             <!-- Sum -->
             <div class="sum-row">
               <span>Всего наименований на сумму</span>
-              <input type="text" id="f-sum" class="sum-box" value="">
+              <input type="text" id="f-sum" class="sum-box" value="" placeholder=" ">
               <span>руб. (Заполняется, если платный ремонт)</span>
             </div>
 
@@ -862,23 +974,24 @@
     document.head.appendChild(mLink);
   } catch (e) {}
 
-  // --- Helpers & Storage (existing keys preserved so API key & PIN stay intact) ---
+  // --- Helpers & Storage (existing keys preserved so API key, PIN & masters stay intact) ---
   const STORAGE_KEY = 'n1_repair_act_state_v6';
   const API_KEY_STORE = 'n1_gemini_api_key_v6';
   const MODEL_STORE = 'n1_gemini_model_v6';
   const PIN_STORE = 'n1_app_pin_v6';
   const MASTERS_STORE = 'n1_masters_list_v1';
   const SELECTED_MASTER_STORE = 'n1_selected_master_v1';
+  const KEEP_RULES_STORE = 'n1_keep_rules_v1';
 
   const $ = id => document.getElementById(id);
 
-  const MONTHS_RU = [
-    'январь','февраль','март','апрель','май','июнь',
-    'июль','август','сентябрь','октябрь','ноябрь','декабрь'
+  const MONTHS_RU_GEN = [
+    'января','февраля','марта','апреля','мая','июня',
+    'июля','августа','сентября','октября','ноября','декабря'
   ];
   function getDefaultDateStr() {
     const d = new Date();
-    return MONTHS_RU[d.getMonth()] + ' ' + d.getFullYear() + ' г.';
+    return d.getDate() + ' ' + MONTHS_RU_GEN[d.getMonth()] + ' ' + d.getFullYear() + ' года';
   }
 
   let toastTimer = null;
@@ -904,12 +1017,22 @@
   let repairType = '';
   let photoBase64 = '';
   let photoMime = 'image/jpeg';
+  let rulesPhotos = []; // Array of { base64, mime, dataUrl } (up to 3 high-res readable photos)
+  const MAX_RULES_PHOTOS = 3;
   let lastPdfBlob = null;
   let lastPngBlob = null;
   let lastPngUrl = '';
   let lastFileBase = 'Акт_SD';
   let aiAbort = null;
   let aiTickTimer = null;
+  let dateManuallyEdited = false;
+
+  function syncCurrentDateIfAuto() {
+    if (!dateManuallyEdited || !$('f-date').value.trim()) {
+      dateManuallyEdited = false;
+    $('f-date').value = getDefaultDateStr();
+    }
+  }
 
   // --- Master Library State ---
   let mastersList = ['SD'];
@@ -951,7 +1074,6 @@
       if (name === selectedMaster) opt.selected = true;
       sel.appendChild(opt);
     });
-    $('btn-clear').textContent = '🗑️ Сброс';
   }
 
   function applySelectedMaster(name, persist = true) {
@@ -1164,12 +1286,15 @@
         if (data.apiKey && !safeGet(API_KEY_STORE)) safeSet(API_KEY_STORE, data.apiKey);
       } catch (e) {}
     }
-    if (!$('f-date').value.trim()) $('f-date').value = getDefaultDateStr();
+    dateManuallyEdited = false;
+    $('f-date').value = getDefaultDateStr();
     if (!$('f-master').value.trim()) $('f-master').value = selectedMaster;
     else if (mastersList.includes($('f-master').value.trim())) {
       selectedMaster = $('f-master').value.trim();
     }
     renderMasterSelect();
+
+    $('chk-keep-rules').checked = safeGet(KEEP_RULES_STORE) === '1';
 
     const savedKey = safeGet(API_KEY_STORE);
     if (savedKey) $('api-key-inp').value = savedKey;
@@ -1194,6 +1319,9 @@
 
   formIds.forEach(id => {
     $(id).addEventListener('input', () => {
+      if (id === 'f-date') {
+        dateManuallyEdited = Boolean($('f-date').value.trim());
+      }
       if (id === 'f-master') {
         const v = $('f-master').value.trim();
         if (mastersList.includes(v)) {
@@ -1207,6 +1335,9 @@
   });
   $('rt-warranty').addEventListener('click', () => setRepairType('warranty'));
   $('rt-nonwarranty').addEventListener('click', () => setRepairType('non-warranty'));
+  $('chk-keep-rules').addEventListener('change', () => {
+    safeSet(KEEP_RULES_STORE, $('chk-keep-rules').checked ? '1' : '0');
+  });
 
   // --- PIN Lock Logic ---
   let pinBuffer = '';
@@ -1282,37 +1413,51 @@
     showToast('API-ключ сохранён', 'ok');
   });
 
-  // --- Photo Upload & Compression ---
-  function handleImageFile(file) {
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const MAX_DIM = 768;
-        let w = img.width, h = img.height;
-        if (w > MAX_DIM || h > MAX_DIM) {
-          if (w >= h) { h = Math.round(h * MAX_DIM / w); w = MAX_DIM; }
-          else { w = Math.round(w * MAX_DIM / h); h = MAX_DIM; }
-        }
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = c.toDataURL('image/jpeg', 0.68);
-        photoBase64 = dataUrl.split(',')[1];
-        photoMime = 'image/jpeg';
-        $('photo-thumb').src = dataUrl;
-        const kb = Math.round((photoBase64.length * 3) / 4 / 1024);
-        $('photo-size-info').textContent = w + '×' + h + ' px • ~' + kb + ' КБ';
-        $('photo-preview-wrap').classList.add('has-photo');
-        showToast('Фото прикреплено', 'ok');
+  // --- Image Compression Helper ---
+  function compressImageFile(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) return reject(new Error('Не изображение'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Ошибка чтения файла'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Ошибка декодирования фото'));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', quality);
+          const base64 = dataUrl.split(',')[1];
+          const kb = Math.round((base64.length * 3) / 4 / 1024);
+          resolve({ base64, mime: 'image/jpeg', dataUrl, w, h, kb });
+        };
+        img.src = reader.result;
       };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // --- Tool Photo Upload ---
+  async function handleToolImageFile(file) {
+    try {
+      const res = await compressImageFile(file, 800, 0.70);
+      photoBase64 = res.base64;
+      photoMime = res.mime;
+      $('photo-thumb').src = res.dataUrl;
+      $('photo-size-info').textContent = res.w + '×' + res.h + ' px • ~' + res.kb + ' КБ';
+      $('photo-preview-wrap').classList.add('has-photo');
+      showToast('Фото инструмента прикреплено', 'ok');
+    } catch (e) {
+      showToast('Не удалось загрузить фото', 'err');
+    }
   }
 
   $('btn-photo').addEventListener('click', () => {
@@ -1320,7 +1465,7 @@
     $('photo-input').click();
   });
   $('photo-input').addEventListener('change', e => {
-    if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+    if (e.target.files && e.target.files[0]) handleToolImageFile(e.target.files[0]);
     e.target.value = '';
   });
   $('btn-remove-photo').addEventListener('click', () => {
@@ -1328,12 +1473,76 @@
     $('photo-thumb').src = '';
     $('photo-preview-wrap').classList.remove('has-photo');
   });
+
+  // --- Operating / Warranty Conditions Photos Upload (up to 3 high-res readable photos) ---
+  function renderRulesPhotos() {
+    const box = $('rules-box');
+    const thumbs = $('rules-thumbs');
+    thumbs.innerHTML = '';
+    $('rules-count-label').textContent = `📄 Условия эксплуатации (${rulesPhotos.length}/${MAX_RULES_PHOTOS})`;
+    box.classList.toggle('has-rules', rulesPhotos.length > 0);
+
+    rulesPhotos.forEach((item, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'rule-thumb-item';
+      const img = document.createElement('img');
+      img.src = item.dataUrl;
+      img.alt = 'Условия ' + (idx + 1);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'rule-thumb-del';
+      del.textContent = '✕';
+      del.title = 'Удалить фото условий';
+      del.addEventListener('click', () => {
+        rulesPhotos.splice(idx, 1);
+        renderRulesPhotos();
+      });
+      wrap.appendChild(img);
+      wrap.appendChild(del);
+      thumbs.appendChild(wrap);
+    });
+  }
+
+  $('btn-rules-photo').addEventListener('click', () => {
+    if (rulesPhotos.length >= MAX_RULES_PHOTOS) {
+      return showToast('Максимум 3 фото условий. Удалите лишнее перед добавлением.', 'err');
+    }
+    saveAllState();
+    $('rules-input').click();
+  });
+
+  $('rules-input').addEventListener('change', async e => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+    let added = 0;
+    for (const file of files) {
+      if (rulesPhotos.length >= MAX_RULES_PHOTOS) break;
+      try {
+        // High resolution (1400px, q=0.80) so small Russian print in manuals/warranty cards stays crisp for Gemini
+        const res = await compressImageFile(file, 1400, 0.80);
+        rulesPhotos.push(res);
+        added++;
+      } catch (err) {}
+    }
+    renderRulesPhotos();
+    if (added > 0) {
+      showToast(`Добавлено фото условий: ${added} (ИИ учтёт их при заполнении)`, 'ok');
+    }
+  });
+
+  $('btn-clear-rules').addEventListener('click', () => {
+    rulesPhotos = [];
+    renderRulesPhotos();
+    showToast('Фото условий очищены');
+  });
+
   window.addEventListener('paste', e => {
     const items = e.clipboardData && e.clipboardData.items;
     if (!items) return;
     for (const item of items) {
       if (item.type.startsWith('image/')) {
-        handleImageFile(item.getAsFile());
+        handleToolImageFile(item.getAsFile());
         break;
       }
     }
@@ -1544,7 +1753,7 @@
         role: 'user',
         parts: [
           { inlineData: { mimeType: audioPayload.mimeType, data: audioPayload.base64 } },
-          { text: 'Точно расшифруй эту голосовую заметку мастера по ремонту электро- и бензоинструмента на русском языке. Расставь знаки препинания, но ничего не добавляй и не выдумывай. Если на записи тишина, верни пустую строку. Верни ТОЛЬКО текст расшифровки без пояснений.' }
+          { text: 'Точно расшифруй эту голосовую заметку мастера по ремонту электро- и бензоинструмента на русском языке. Соблюдай все правила русской орфографии, грамматики и пунктуации, правильно пиши технические термины, но ничего не добавляй и не выдумывай. Если на записи тишина, верни пустую строку. Верни ТОЛЬКО текст расшифровки без пояснений.' }
         ]
       }],
       generationConfig: genConfig
@@ -1701,7 +1910,6 @@
         updateMicButtonState('recording', formatSec(sec));
       }, 500);
 
-      // Safety cap at 3 minutes so file stays compact
       recMaxTimeout = setTimeout(() => {
         if (isRecordingAudio) {
           showToast('Достигнут лимит 3 мин — завершаю запись');
@@ -1754,12 +1962,12 @@
     else startSilentRecording();
   });
 
-  // --- Gemini API: Act Generation (Anti-Hallucination) ---
+  // --- Gemini API: Act Generation (Anti-Hallucination + Operating/Warranty Conditions OCR) ---
   async function callGeminiModel(apiKey, modelName, parts, signal, disableThinking = true) {
     const genConfig = {
       temperature: 0.1,
       topP: 0.8,
-      maxOutputTokens: 700,
+      maxOutputTokens: 900,
       responseMimeType: "application/json"
     };
     if (disableThinking) {
@@ -1772,15 +1980,25 @@
         parts: [{
           text:
 `Ты — технический специалист сервисного центра по ремонту электро- и бензоинструмента Number One.
-Твоя задача: заполнить поля «Акта передачи из ремонта» строго по фактам от мастера и (если есть) фото коробки/шильдика.
+Твоя задача: заполнить поля «Акта передачи из ремонта» строго по фактам от мастера, фото инструмента/шильдика и (если загружены) фото условий эксплуатации или гарантийного талона.
 
 СТРОГИЕ ПРАВИЛА ПРОТИВ ВЫДУМОК:
 1. ЗАПРЕЩЕНО придумывать неисправности, сломанные детали, трещины, деформации, разрушение лопастей или замену запчастей, о которых мастер НЕ говорил!
 2. Если мастер НЕ сказал, что какие-то запчасти менялись — поля part1, part2, part3 ОБЯЗАНЫ быть пустыми строками "".
-3. Если приложено фото коробки/шильдика — бери точное название, бренд и модель инструмента с фото в приоритете.
-4. Поле work1 и work2 — только реально выполненные работы (кратко, до 55 символов на строку, например: "Диагностика инструмента", "Разборка, очистка и просушка узла", "Замена ротора и щёток"). Если работа одна, work2 оставь "".
-5. Поле repairType: строго "warranty" (если гарантийный случай / заводской брак) или "non-warranty" (если негарантийный случай, нарушение эксплуатации, перегрузка, мороз, либо ремонт в рамках лояльности/исключения).
-6. Поле comment: грамотное, вежливое техническое заключение на 2–4 предложения (до 320 символов, чтобы уместиться в 5 строк бланка A5). Опирайся СТРОГО на слова мастера. Если указан ремонт по лояльности / в виде исключения — обязательно чётко отрази это в комментарии и укажи рекомендацию по правильной эксплуатации.
+3. Если приложено фото инструмента/коробки/шильдика — бери точное название, бренд и модель инструмента с этого фото в приоритете.
+4. Если приложены фото условий эксплуатации / гарантийного талона / инструкции:
+   - Внимательно прочитай текст на этих фото.
+   - Сопоставь слова мастера с реальными правилами и ограничениями из текста на фото.
+   - В поле comment составь грамотное, вежливое и аргументированное техническое заключение с опорой на конкретные формулировки (и точный номер пункта, если он явно виден на фото) из этих условий эксплуатации/гарантии.
+   - Если случай негарантийный (отказ в гарантии или ремонт в рамках лояльности) — чётко и корректно сошлись на нарушенное правило с фото. ЗАПРЕЩЕНО придумывать номера пунктов, которых нет на фото!
+5. Поле work1 и work2 — только реально выполненные работы (кратко, до 55 символов на строку, например: "Диагностика инструмента", "Разборка, очистка и просушка узла", "Замена ротора и щёток"). Если работа одна, work2 оставь "".
+6. Поле repairType: строго "warranty" (если гарантийный случай / заводской брак) или "non-warranty" (если негарантийный случай, нарушение условий эксплуатации, отказ в гарантии, перегрузка, мороз, либо ремонт в рамках лояльности/исключения).
+7. Поле comment: 2–4 чётких предложения, максимум 340 символов (чтобы гарантированно полностью поместиться в 5 строк бланка без обрезки!).
+8. БЕЗУПРЕЧНАЯ ОРФОГРАФИЯ, ПУНКТУАЦИЯ И ГРАММАТИКА (СТРОГО ОБЯЗАТЕЛЬНО):
+   - Все поля акта (toolName, work1, work2, part1, part2, part3, comment) должны быть написаны абсолютно грамотным русским языком в официально-деловом техническом стиле.
+   - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ любые орфографические, пунктуационные, грамматические ошибки, опечатки, пропущенные буквы или запятые, несогласованные падежи, роды и числа.
+   - Внимательно проверяй слитное и раздельное написание слов («негарантийный», «вследствие», «в течение», «в рамках», «не подлежит», «неисправность»), а также грамотное написание технических терминов (крыльчатка, подшипник, сальник, уплотнение, щётки, обмотка, электродвигатель, карбюратор, редуктор, ротор, статор, конденсатор, цилиндро-поршневая группа и др.).
+   - Перед выдачей JSON обязательно перепроверь орфографию и пунктуацию каждого слова во всех полях.
 
 Верни ТОЛЬКО JSON-объект без markdown-разметки:
 {
@@ -1855,18 +2073,19 @@
       return showToast('Сначала вставьте и сохраните Gemini API-ключ в Настройках', 'err');
     }
     const notes = $('notes-inp').value.trim();
-    if (!notes && !photoBase64) {
+    if (!notes && !photoBase64 && !rulesPhotos.length) {
       return showToast('Надиктуйте/напишите описание или прикрепите фото', 'err');
     }
 
     aiAbort = new AbortController();
     const t0 = Date.now();
-    const hardTimeout = setTimeout(() => { if (aiAbort) aiAbort.abort(); }, 18000);
+    const timeoutMs = rulesPhotos.length > 0 ? 30000 : 18000;
+    const hardTimeout = setTimeout(() => { if (aiAbort) aiAbort.abort(); }, timeoutMs);
     clearInterval(aiTickTimer);
-    setAiLoading(true, 'Отправляю запрос в Gemini... (0 с)');
+    setAiLoading(true, rulesPhotos.length > 0 ? 'Анализирую фото условий и текст... (0 с)' : 'Отправляю запрос в Gemini... (0 с)');
     aiTickTimer = setInterval(() => {
       const sec = Math.floor((Date.now() - t0) / 1000);
-      $('ai-status-text').textContent = `Обработка ИИ... (${sec} с)`;
+      $('ai-status-text').textContent = (rulesPhotos.length > 0 ? 'Читаю условия и заполняю акт... (' : 'Обработка ИИ... (') + sec + ' с)';
     }, 500);
 
     try {
@@ -1874,10 +2093,17 @@
 
       const parts = [];
       if (photoBase64) {
+        parts.push({ text: 'Фото инструмента / коробки / шильдика (для точного названия и модели):' });
         parts.push({ inlineData: { mimeType: photoMime, data: photoBase64 } });
       }
+      if (rulesPhotos.length > 0) {
+        parts.push({ text: `Фото условий эксплуатации / гарантийного талона (${rulesPhotos.length} шт.). Изучи текст правил на этих фото и используй реальные формулировки/пункты для грамотного заключения:` });
+        rulesPhotos.forEach(rp => {
+          parts.push({ inlineData: { mimeType: rp.mime, data: rp.base64 } });
+        });
+      }
       parts.push({
-        text: `Заметки мастера:\n${notes || '(текст не введён, определи название инструмента по фото)'}\n\nЗаполни JSON строго по фактам без домыслов.`
+        text: `Заметки мастера:\n${notes || '(текст не введён, определи данные по приложенным фото)'}\n\nЗаполни JSON строго по фактам без домыслов.`
       });
 
       let rawReply = '';
@@ -1900,6 +2126,7 @@
       updateApiStatusUI();
 
       const parsed = extractJson(rawReply);
+      syncCurrentDateIfAuto();
       if (parsed.toolName) $('f-tool').value = parsed.toolName;
       $('f-work1').value = parsed.work1 || '';
       $('f-work2').value = parsed.work2 || '';
@@ -1911,10 +2138,10 @@
         setRepairType(parsed.repairType, false);
       }
       saveAllState();
-      showToast('Акт заполнен! Проверь бланк и отправляй PDF', 'ok');
+      showToast(rulesPhotos.length > 0 ? 'Акт заполнен с учётом условий эксплуатации!' : 'Акт заполнен! Проверь бланк и печатай', 'ok');
     } catch (e) {
       if (e.name === 'AbortError') {
-        showToast('Запрос отменён или превысил 18 с. Проверь VPN.', 'err');
+        showToast('Запрос отменён или превысил таймаут. Проверь VPN.', 'err');
       } else {
         showToast('Ошибка Gemini: ' + e.message, 'err');
       }
@@ -1926,7 +2153,7 @@
     }
   });
 
-  // --- Fixed Proportional A5 Preview Scaling ---
+  // --- Fixed Proportional Preview Scaling ---
   function updateScale() {
     const shell = $('preview-shell');
     const sizer = $('preview-sizer');
@@ -1947,7 +2174,7 @@
     new ResizeObserver(updateScale).observe($('preview-shell'));
   }
 
-  // --- Pure Canvas Renderer (1684x1187 px — Crisp A5 Landscape) ---
+  // --- Pure Canvas Renderer (1684x1187 px — Crisp Full-Width Top-Half A4 Act) ---
   function drawGear(ctx, cx, cy, outerR, innerR, teeth, toothW, toothH, color) {
     ctx.save();
     ctx.translate(cx, cy);
@@ -2016,13 +2243,13 @@
     ctx.fillRect(0, 0, W, H);
     ctx.scale(S, S);
 
-    const mx = 26;
-    const contentW = 794 - mx * 2;
+    const mx = 16;
+    const contentW = 794 - mx * 2; // 762px — full width, crisp & large
 
     // 1. Monochrome Vector Logo NUMBER ONE
     ctx.save();
-    ctx.translate(mx, 18);
-    ctx.scale(0.87, 0.87);
+    ctx.translate(mx, 14);
+    ctx.scale(0.88, 0.88);
     ctx.fillStyle = '#555555';
     ctx.fillRect(8, 4, 14, 38);
     ctx.fillStyle = '#444444';
@@ -2054,33 +2281,34 @@
 
     ctx.fillStyle = '#333333';
     ctx.font = '400 12px Arial, Helvetica, sans-serif';
-    ctx.fillText('Исполнитель:', mx + 178, 88);
+    ctx.fillText('Исполнитель:', mx + 168, 85);
 
     // 2. Title & Requisites
-    const rx = mx + 267;
+    const rx = mx + 248;
+    const maxTitleW = contentW - 248;
     ctx.fillStyle = '#111111';
-    ctx.font = '700 18px Arial, Helvetica, sans-serif';
+    ctx.font = '700 17px Arial, Helvetica, sans-serif';
     const dateStr = $('f-date').value.trim() || getDefaultDateStr();
-    ctx.fillText('Акт передачи из ремонта ' + dateStr, rx, 36);
+    ctx.fillText('Акт передачи из ремонта ' + dateStr, rx, 32, maxTitleW);
 
     ctx.fillStyle = '#222222';
-    ctx.font = '400 11.5px Arial, Helvetica, sans-serif';
-    ctx.fillText('Индивидуальный предприниматель Сибирко М.Д. ИНН', rx, 55);
-    ctx.fillText('263203175220 Юридический адрес: 357501, Россия,', rx, 70);
-    ctx.fillText('Ставропольский край, г. Пятигорск, тел.+7 906 411-79-88', rx, 85);
+    ctx.font = '400 11.8px Arial, Helvetica, sans-serif';
+    ctx.fillText('Индивидуальный предприниматель Сибирко М.Д. ИНН', rx, 52);
+    ctx.fillText('263203175220 Юридический адрес: 357501, Россия,', rx, 67);
+    ctx.fillText('Ставропольский край, г. Пятигорск, тел.+7 906 411-79-88', rx, 82);
 
     // 3. Main Table
-    const ty = 104;
+    const ty = 99;
     const c1 = 32;
-    const c2 = 510;
-    const c3 = contentW - c1 - c2;
-    const rowHs = [23, 25, 23, 25, 25, 23, 25, 25, 25];
+    const c2 = 524;
+    const c3 = contentW - c1 - c2; // 206
+    const rowHs = [24, 26, 24, 26, 26, 24, 26, 26, 26];
     const ys = [ty];
     for (let h of rowHs) ys.push(ys[ys.length - 1] + h);
     const totalTH = ys[ys.length - 1] - ty;
 
-    ctx.strokeStyle = '#222222';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = 1.25;
     ctx.strokeRect(mx, ty, contentW, totalTH);
 
     for (let i = 1; i < ys.length - 1; i++) {
@@ -2100,40 +2328,40 @@
 
     ctx.fillStyle = '#111111';
     ctx.textAlign = 'center';
-    ctx.font = '400 12px Arial, sans-serif';
+    ctx.font = '400 12.5px Arial, sans-serif';
     ctx.fillText('№', mx + c1 / 2, ys[0] + 16);
-    ctx.fillText('1', mx + c1 / 2, ys[1] + 17);
-    ctx.fillText('1', mx + c1 / 2, ys[3] + 17);
-    ctx.fillText('2', mx + c1 / 2, ys[4] + 17);
-    ctx.fillText('1', mx + c1 / 2, ys[6] + 17);
-    ctx.fillText('2', mx + c1 / 2, ys[7] + 17);
-    ctx.fillText('3', mx + c1 / 2, ys[8] + 17);
+    ctx.fillText('1', mx + c1 / 2, ys[1] + 18);
+    ctx.fillText('1', mx + c1 / 2, ys[3] + 18);
+    ctx.fillText('2', mx + c1 / 2, ys[4] + 18);
+    ctx.fillText('1', mx + c1 / 2, ys[6] + 18);
+    ctx.fillText('2', mx + c1 / 2, ys[7] + 18);
+    ctx.fillText('3', mx + c1 / 2, ys[8] + 18);
 
-    ctx.font = '700 13px Arial, sans-serif';
+    ctx.font = '700 13.2px Arial, sans-serif';
     ctx.fillText('Наименование инструмента', mx + c1 + (c2 + c3) / 2, ys[0] + 16);
     ctx.fillText('Вид ремонта:', mx + c1 + c2 + c3 / 2, ys[2] + 16);
 
-    ctx.font = '400 13px Arial, sans-serif';
+    ctx.font = '400 13.2px Arial, sans-serif';
     ctx.fillText('Выполненная работа:', mx + c1 + c2 / 2, ys[2] + 16);
     ctx.fillText('Установленные запчасти:', mx + c1 + (c2 + c3) / 2, ys[5] + 16);
 
-    const rtY = ys[3] + 22;
-    const rtLeftX = mx + c1 + c2 + 46;
-    const rtRightX = mx + c1 + c2 + 144;
-    ctx.font = (repairType === 'warranty' ? '700' : '400') + ' 11.5px Arial, sans-serif';
+    const rtY = ys[3] + 24;
+    const rtLeftX = mx + c1 + c2 + 48;
+    const rtRightX = mx + c1 + c2 + 148;
+    ctx.font = (repairType === 'warranty' ? '700' : '400') + ' 11.8px Arial, sans-serif';
     ctx.fillText('Гарантийный', rtLeftX, rtY);
-    ctx.font = (repairType === 'non-warranty' ? '700' : '400') + ' 11.5px Arial, sans-serif';
+    ctx.font = (repairType === 'non-warranty' ? '700' : '400') + ' 11.8px Arial, sans-serif';
     ctx.fillText('Не гарантийный', rtRightX, rtY);
 
     if (repairType === 'warranty' || repairType === 'non-warranty') {
       ctx.save();
       ctx.strokeStyle = '#111111';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.7;
       ctx.beginPath();
       if (repairType === 'warranty') {
-        ctx.ellipse(rtLeftX, rtY - 4, 42, 11, 0, 0, Math.PI * 2);
+        ctx.ellipse(rtLeftX, rtY - 4, 43, 11.5, 0, 0, Math.PI * 2);
       } else {
-        ctx.ellipse(rtRightX, rtY - 4, 51, 11, 0, 0, Math.PI * 2);
+        ctx.ellipse(rtRightX, rtY - 4, 52, 11.5, 0, 0, Math.PI * 2);
       }
       ctx.stroke();
       ctx.restore();
@@ -2141,59 +2369,68 @@
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#000000';
-    ctx.font = '400 12.5px Arial, sans-serif';
-    drawClippedText(ctx, $('f-tool').value.trim(), mx + c1 + 6, ys[1] + 17, c2 + c3 - 12);
-    drawClippedText(ctx, $('f-work1').value.trim(), mx + c1 + 6, ys[3] + 17, c2 - 12);
-    drawClippedText(ctx, $('f-work2').value.trim(), mx + c1 + 6, ys[4] + 17, c2 - 12);
-    drawClippedText(ctx, $('f-part1').value.trim(), mx + c1 + 6, ys[6] + 17, c2 + c3 - 12);
-    drawClippedText(ctx, $('f-part2').value.trim(), mx + c1 + 6, ys[7] + 17, c2 + c3 - 12);
-    drawClippedText(ctx, $('f-part3').value.trim(), mx + c1 + 6, ys[8] + 17, c2 + c3 - 12);
+    ctx.font = '400 13px Arial, sans-serif';
+    drawClippedText(ctx, $('f-tool').value.trim(), mx + c1 + 6, ys[1] + 18, c2 + c3 - 12);
+    drawClippedText(ctx, $('f-work1').value.trim(), mx + c1 + 6, ys[3] + 18, c2 - 12);
+    drawClippedText(ctx, $('f-work2').value.trim(), mx + c1 + 6, ys[4] + 18, c2 - 12);
+    drawClippedText(ctx, $('f-part1').value.trim(), mx + c1 + 6, ys[6] + 18, c2 + c3 - 12);
+    drawClippedText(ctx, $('f-part2').value.trim(), mx + c1 + 6, ys[7] + 18, c2 + c3 - 12);
+    drawClippedText(ctx, $('f-part3').value.trim(), mx + c1 + 6, ys[8] + 18, c2 + c3 - 12);
 
     // 4. Sum line
-    const sumY = ys[ys.length - 1] + 22;
+    const sumY = ys[ys.length - 1] + 23;
     ctx.fillStyle = '#111111';
-    ctx.font = '400 12.5px Arial, sans-serif';
+    ctx.font = '400 12.8px Arial, sans-serif';
     ctx.fillText('Всего наименований на сумму', mx, sumY);
 
-    const boxX = mx + 186, boxY = sumY - 15, boxW = 112, boxH = 22;
+    const boxX = mx + 190, boxY = sumY - 15, boxW = 114, boxH = 22;
     ctx.save();
     ctx.setLineDash([6, 3, 2, 3]);
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = '#111111';
     ctx.strokeRect(boxX, boxY, boxW, boxH);
     ctx.restore();
 
     const sumVal = $('f-sum').value.trim();
-    if (sumVal) {
+    if (sumVal && !/^[-—–_]+$/.test(sumVal)) {
       ctx.textAlign = 'center';
       ctx.fillText(sumVal, boxX + boxW / 2, sumY);
       ctx.textAlign = 'left';
+    } else {
+      ctx.save();
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(boxX + 9, boxY + boxH / 2 + 0.5);
+      ctx.lineTo(boxX + boxW - 9, boxY + boxH / 2 + 0.5);
+      ctx.stroke();
+      ctx.restore();
     }
     ctx.fillText('руб. (Заполняется, если платный ремонт)', boxX + boxW + 8, sumY);
 
     // 5. Comment (5 lined rows)
-    const commStartY = sumY + 28;
-    const lineStep = 23;
+    const commStartY = sumY + 27;
+    const lineStep = 23.5;
     ctx.fillStyle = '#111111';
-    ctx.font = '400 12.5px Arial, sans-serif';
+    ctx.font = '400 13px Arial, sans-serif';
     ctx.fillText('Комментарий:', mx, commStartY);
 
-    ctx.strokeStyle = '#222222';
+    ctx.strokeStyle = '#111111';
     ctx.lineWidth = 1.05;
     for (let i = 0; i < 5; i++) {
       const ly = commStartY + i * lineStep + 3;
       ctx.beginPath();
-      ctx.moveTo(i === 0 ? mx + 86 : mx, ly);
+      ctx.moveTo(i === 0 ? mx + 88 : mx, ly);
       ctx.lineTo(mx + contentW, ly);
       ctx.stroke();
     }
 
     const commText = $('f-comment').value.trim();
     ctx.fillStyle = '#000000';
-    ctx.font = '400 12.5px Arial, sans-serif';
-    const cLines = wrapLines(ctx, commText, contentW - 92, contentW - 4, 5);
+    ctx.font = '400 13px Arial, sans-serif';
+    const cLines = wrapLines(ctx, commText, contentW - 94, contentW - 4, 5);
     cLines.forEach((ln, idx) => {
-      const tx = idx === 0 ? (mx + 90) : mx;
+      const tx = idx === 0 ? (mx + 92) : mx;
       const tyLine = commStartY + idx * lineStep;
       ctx.fillText(ln, tx, tyLine);
     });
@@ -2201,24 +2438,24 @@
     // 6. Master footer
     const mastY = commStartY + 5 * lineStep + 14;
     ctx.fillStyle = '#111111';
-    ctx.font = '400 13px Arial, sans-serif';
+    ctx.font = '400 13.5px Arial, sans-serif';
     ctx.fillText('Мастер:', mx, mastY);
 
-    ctx.strokeStyle = '#222222';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(mx + 56, mastY + 3);
-    ctx.lineTo(mx + 296, mastY + 3);
+    ctx.lineTo(mx + 300, mastY + 3);
     ctx.stroke();
 
     ctx.fillStyle = '#000000';
-    ctx.font = '700 13px Arial, sans-serif';
+    ctx.font = '700 13.5px Arial, sans-serif';
     ctx.fillText($('f-master').value.trim() || selectedMaster || 'SD', mx + 64, mastY);
 
     return c;
   }
 
-  // --- Pure JS Binary PDF 1.4 Generator (A5 Landscape: 595.28 x 419.53 pt) ---
+  // --- Pure JS Binary PDF 1.4 Generator: EXACT ISO A4 Portrait (595.28 x 841.89 pt) with Act on TOP HALF ---
   function jpegDataUrlToPdfBlob(jpegDataUrl, imgW, imgH) {
     const b64 = jpegDataUrl.split(',')[1];
     const binStr = atob(b64);
@@ -2240,8 +2477,17 @@
       pos += b.length;
     }
 
+    // ISO A4 Portrait (210mm x 297mm)
     const pageW = 595.28;
-    const pageH = 419.53;
+    const pageH = 841.89;
+
+    // Place act in upper half with safe 6mm (~17pt) margin on left/right/top
+    const marginX = 17.0;
+    const marginTop = 14.2; // ~5mm from top edge
+    const drawW = pageW - marginX * 2; // 561.28 pt (~198mm full width)
+    const drawH = +(drawW * (imgH / imgW)).toFixed(2); // ~395.63 pt (~139.6mm — cleanly fits inside top half 148.5mm)
+    const drawX = marginX;
+    const drawY = +(pageH - marginTop - drawH).toFixed(2); // PDF origin is bottom-left => sits cleanly at TOP of A4
 
     pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
 
@@ -2259,7 +2505,7 @@
     pushBytes(imgBytes);
     pushStr('\nendstream\nendobj\n');
 
-    const streamStr = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+    const streamStr = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${drawX.toFixed(2)} ${drawY.toFixed(2)} cm\n/Im0 Do\nQ\n`;
     offsets.push(pos);
     pushStr(`5 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
 
@@ -2281,8 +2527,10 @@
   }
 
   async function generateOutputs() {
+    syncCurrentDateIfAuto();
+    saveAllState();
     const canvas = renderActCanvas();
-    const jpegUrl = canvas.toDataURL('image/jpeg', 0.92);
+    const jpegUrl = canvas.toDataURL('image/jpeg', 0.94);
     lastPdfBlob = jpegDataUrlToPdfBlob(jpegUrl, canvas.width, canvas.height);
 
     lastPngBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
@@ -2294,6 +2542,7 @@
     $('ready-img').src = lastPngUrl;
     $('fs-img').src = lastPngUrl;
     $('ready-card').classList.add('show');
+    return canvas;
   }
 
   function triggerDownload(blob, filename) {
@@ -2351,8 +2600,17 @@
     showToast('PDF сохранён: ' + lastFileBase + '.pdf', 'ok');
   });
 
-  $('btn-print').addEventListener('click', () => {
-    window.print();
+  // Crisp Top-Half A4 Print via Dedicated Image Container
+  $('btn-print').addEventListener('click', async () => {
+    const canvas = await generateOutputs();
+    const printImg = $('print-img');
+    printImg.src = canvas.toDataURL('image/png');
+    try {
+      if (printImg.decode) await printImg.decode();
+    } catch (e) {}
+    setTimeout(() => {
+      window.print();
+    }, 60);
   });
 
   $('btn-fullscreen').addEventListener('click', async () => {
@@ -2374,6 +2632,10 @@
     photoBase64 = '';
     $('photo-thumb').src = '';
     $('photo-preview-wrap').classList.remove('has-photo');
+    if (!$('chk-keep-rules').checked) {
+      rulesPhotos = [];
+      renderRulesPhotos();
+    }
     $('ready-card').classList.remove('show');
     saveAllState();
     showToast('Бланк очищен (мастер ' + (selectedMaster || 'SD') + ' сохранён)', 'ok');
