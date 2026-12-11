@@ -3,40 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://generativelanguage.googleapis.com; media-src blob:; manifest-src 'self' blob:; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://generativelanguage.googleapis.com; media-src blob:; manifest-src 'self' blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#141619">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Акт N1">
-<title>Акт N1 — Генератор актов ремонта</title>
-<link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='84' fill='%23ffffff'%3EN1%3C/text%3E%3Cpolygon points='148,36 168,36 168,56' fill='%2310b981'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='84' fill='%23ffffff'%3EN1%3C/text%3E%3Cpolygon points='148,36 168,36 168,56' fill='%2310b981'/%3E%3C/svg%3E">
+<title>NUMBER ONE • Генератор актов ремонта</title>
+<link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%23141619'/%3E%3Ctext x='92' y='122' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='86' fill='%23ffffff'%3EN1%3C/text%3E%3Cpolygon points='138,26 168,26 168,56' fill='%23E85A0C'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%23141619'/%3E%3Ctext x='92' y='122' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='86' fill='%23ffffff'%3EN1%3C/text%3E%3Cpolygon points='138,26 168,26 168,56' fill='%23E85A0C'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #f1f5f9;
+    /* NUMBER ONE Industrial Brand Palette (numberone.tools) */
+    --bg: #eef0f4;
     --card: #ffffff;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
+    --surface: #f7f8fa;
+    --ink: #141619;
+    --ink-soft: #3f4652;
+    --muted: #646e7d;
+    --border: #dde2ea;
+    --border-strong: #c6ceda;
+
+    --brand: #e85a0c;
+    --brand-hover: #cf4d07;
+    --brand-soft: #fff4ed;
+    --brand-border: #fdba8c;
+    --brand-ink: #9a3412;
+
+    --dark: #141619;
+    --dark-elev: #1f2329;
+    --dark-border: #323842;
+
     --green: #059669;
-    --green-dark: #047857;
+    --green-hover: #047857;
     --red: #dc2626;
-    --dark: #111827;
-    --radius: 14px;
+    --radius: 12px;
+    --shadow-sm: 0 1px 3px rgba(20, 22, 25, 0.06);
   }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 15px; line-height: 1.4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; line-height: 1.42;
     overscroll-behavior-y: contain;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Dedicated A4 Top-Half Print Container (hidden on screen) */
@@ -44,48 +59,96 @@
     display: none;
   }
 
-  /* Header */
+  /* Top Navigation Bar — NUMBER ONE Industrial Header (centered inner max-width for ultrawide PC) */
   .topbar {
     position: sticky; top: 0; z-index: 40;
     background: var(--dark); color: #fff;
-    padding: 10px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    border-bottom: 2px solid var(--brand);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+  }
+  .topbar-inner {
+    max-width: 1400px; margin: 0 auto;
+    padding: 9px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   .brand {
-    display: flex; align-items: center; gap: 8px;
-    font-weight: 800; font-size: 15px; letter-spacing: 0.2px;
+    display: flex; align-items: center; gap: 9px;
+    min-width: 0;
+  }
+  .brand-mark {
+    position: relative;
+    width: 34px; height: 30px;
+    background: #ffffff; color: var(--dark);
+    font-weight: 900; font-size: 14px; letter-spacing: -0.4px;
+    border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute; top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 11px 11px 0;
+    border-color: transparent var(--brand) transparent transparent;
+  }
+  .brand-text {
+    display: flex; flex-direction: column; min-width: 0; line-height: 1.12;
+  }
+  .brand-title {
+    font-weight: 900; font-size: 14.5px; letter-spacing: 0.7px;
+    text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-title .accent { color: #ff7a29; }
+  .brand-sub {
+    font-size: 11px; color: #9ca3af; font-weight: 600; letter-spacing: 0.2px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .brand-badge {
-    background: #fff; color: var(--dark);
-    font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 6px;
-  }
   .topbar-right {
-    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
   }
   .desktop-badge {
-    display: none; font-size: 11.5px; color: #94a3b8; font-weight: 600;
-    background: rgba(255,255,255,0.08); padding: 4px 9px; border-radius: 8px;
+    display: none; font-size: 11.5px; color: #9ca3af; font-weight: 600;
+    background: var(--dark-elev); border: 1px solid var(--dark-border);
+    padding: 5px 10px; border-radius: 8px;
   }
-  .btn-settings {
-    background: #1f2937; color: #fff; border: 1px solid #374151;
-    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-    flex-shrink: 0; transition: background 0.15s;
+  .btn-topbar {
+    background: var(--dark-elev); color: #fff; border: 1px solid var(--dark-border);
+    border-radius: 9px; padding: 7px 10px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    flex-shrink: 0; transition: background 0.15s, border-color 0.15s;
+    line-height: 1.1;
   }
-  .btn-settings:hover { background: #374151; }
-  .btn-settings:active { background: #4b5563; }
+  .btn-topbar:hover { background: #2a3038; border-color: #4b5563; }
+  .btn-topbar:active { background: #363d47; }
+  .btn-topbar:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  #btn-lock-now { display: none; padding: 7px 9px; }
+  #btn-lock-now.visible { display: inline-flex; }
+  .topbar-lbl-hide-xs { display: inline; }
+  .hist-count-badge {
+    background: rgba(255, 255, 255, 0.14); color: #fff;
+    font-size: 11px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
+    display: none;
+  }
+  .hist-count-badge.show { display: inline-block; }
   .dot {
     width: 8px; height: 8px; border-radius: 50%; display: inline-block;
-    background: #ef4444;
+    background: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
   }
-  .dot.ok { background: #10b981; }
+  .dot.ok { background: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+
+  @media (max-width: 460px) {
+    .topbar-inner { padding: 8px 10px; }
+    .brand-title { font-size: 13.5px; }
+    .brand-sub { font-size: 10.5px; }
+    .topbar-lbl-hide-xs { display: none; }
+    .btn-topbar { padding: 7px 9px; font-size: 12.5px; }
+  }
 
   /* Responsive Layout: Single-column on mobile/tablet, Two-column split on Desktop */
   .wrap {
     max-width: 860px; margin: 0 auto;
-    padding: 12px 12px 90px;
+    padding: 12px 12px 92px;
     display: flex; flex-direction: column; gap: 12px;
   }
   .col-controls, .col-preview {
@@ -93,96 +156,127 @@
   }
 
   @media (min-width: 1140px) {
+    .topbar-inner { padding: 10px 22px; }
     .desktop-badge { display: inline-block; }
     .wrap {
-      max-width: 1380px;
-      padding: 18px 20px 60px;
+      max-width: 1400px;
+      padding: 18px 22px 60px;
       display: grid;
-      grid-template-columns: 445px minmax(0, 1fr);
+      grid-template-columns: 452px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
     .col-preview {
       position: sticky;
-      top: 64px;
+      top: 66px;
     }
   }
 
+  /* Technical Industrial Cards */
   .card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 14px;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    box-shadow: var(--shadow-sm);
   }
   .card-title {
-    font-size: 14px; font-weight: 700; color: var(--ink);
-    margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; font-weight: 800; color: var(--ink);
+    margin: 0 0 11px; display: flex; align-items: center; justify-content: space-between;
     gap: 8px;
   }
-  .card-sub { font-size: 12px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+  .card-title-left {
+    display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 22px; padding: 0 5px;
+    border-radius: 6px; background: var(--dark); color: #fff;
+    font-size: 11px; font-weight: 900; letter-spacing: 0.4px;
+    border-bottom: 2px solid var(--brand); flex-shrink: 0;
+  }
+  .card-sub {
+    font-size: 11.5px; color: var(--muted); font-weight: 600; flex-shrink: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 6px;
+  }
 
   /* Settings panel (hidden by default) */
-  #settings-panel { display: none; border-color: #cbd5e1; background: #f8fafc; }
+  #settings-panel {
+    display: none; border-color: var(--border-strong); background: #f9fafb;
+    border-top: 3px solid var(--brand);
+  }
   #settings-panel.open { display: block; }
   .field-label {
-    display: block; font-size: 12px; font-weight: 700; color: #334155;
-    text-transform: uppercase; letter-spacing: 0.4px; margin: 0 0 6px;
+    display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.55px; margin: 0 0 6px;
   }
   .input-row { display: flex; gap: 8px; align-items: center; }
   .inp, .sel, .txt {
-    width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    width: 100%; border: 1.5px solid var(--border-strong); border-radius: 9px;
     padding: 10px 12px; font-size: 14px; font-family: inherit;
     background: #fff; color: var(--ink); outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .inp:focus, .sel:focus, .txt:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(232, 90, 12, 0.15);
   }
-  .txt { min-height: 104px; resize: vertical; line-height: 1.45; }
+  .txt { min-height: 106px; resize: vertical; line-height: 1.45; }
   .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
-  .hint a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .hint a { color: var(--brand-hover); text-decoration: none; font-weight: 700; }
   .hint a:hover { text-decoration: underline; }
-  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .divider { height: 1px; background: var(--border); margin: 13px 0; }
 
-  /* Buttons */
+  /* Industrial Buttons */
   .btn {
-    border: none; border-radius: 11px; padding: 11px 14px;
+    border: none; border-radius: 10px; padding: 11px 14px;
     font-size: 14px; font-weight: 700; font-family: inherit;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    transition: background 0.15s, border-color 0.15s, opacity 0.15s, transform 0.08s;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.08s;
     text-align: center;
   }
-  .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .btn:active:not(:disabled) { transform: scale(0.985); }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-full { width: 100%; }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-  .btn-green { background: var(--green); color: #fff; }
-  .btn-green:hover:not(:disabled) { background: var(--green-dark); }
+  .btn-primary {
+    background: var(--brand); color: #fff;
+    box-shadow: 0 2px 6px rgba(232, 90, 12, 0.28);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--brand-hover);
+    box-shadow: 0 4px 12px rgba(232, 90, 12, 0.34);
+  }
+  .btn-green {
+    background: var(--green); color: #fff;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.24);
+  }
+  .btn-green:hover:not(:disabled) { background: var(--green-hover); }
   .btn-dark { background: var(--dark); color: #fff; }
-  .btn-dark:hover:not(:disabled) { background: #1f2937; }
-  .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-  .btn-soft:hover:not(:disabled) { background: #e2e8f0; }
-  .btn-amber-soft { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
-  .btn-amber-soft:hover:not(:disabled) { background: #fef3c7; }
-  .btn-danger-soft { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .btn-dark:hover:not(:disabled) { background: var(--dark-elev); }
+  .btn-soft { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-strong); }
+  .btn-soft:hover:not(:disabled) { background: #e6e9ef; border-color: #aeb7c6; }
+  .btn-amber-soft { background: var(--brand-soft); color: var(--brand-ink); border: 1.5px solid var(--brand-border); }
+  .btn-amber-soft:hover:not(:disabled) { background: #ffeadb; border-color: #fb923c; }
+  .btn-danger-soft { background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; }
   .btn-danger-soft:hover:not(:disabled) { background: #fee2e2; }
+  .btn-confirm-warn {
+    background: #dc2626 !important; color: #fff !important; border: 1.5px solid #b91c1c !important;
+  }
   .btn-mic {
     background: #fff1f2; color: #be123c; border: 1.5px solid #fecdd3;
   }
   .btn-mic:hover:not(:disabled):not(.recording) { background: #ffe4e6; }
   .btn-mic.recording {
-    background: #dc2626; color: #fff; border-color: #dc2626;
+    background: var(--red); color: #fff; border-color: var(--red);
     animation: pulse 1.2s infinite;
   }
   .btn-mic.processing {
-    background: #eff6ff; color: #1d4ed8; border-color: #93c5fd;
+    background: var(--brand-soft); color: var(--brand-ink); border-color: var(--brand-border);
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); }
-    70% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
-    100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
   }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -191,57 +285,55 @@
   /* Master Selector Bar */
   .master-bar {
     display: flex; align-items: center; gap: 8px;
-    background: #f8fafc; border: 1px solid var(--border);
-    border-radius: 11px; padding: 8px 10px; margin-bottom: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; margin-bottom: 10px;
   }
   .master-bar-label {
-    font-size: 12px; font-weight: 700; color: #475569; white-space: nowrap;
+    font-size: 12px; font-weight: 800; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
   }
-  .master-bar .sel {
-    padding: 8px 10px; font-weight: 700;
-  }
-  .btn-manage-masters {
-    padding: 8px 11px; font-size: 13px; white-space: nowrap; flex-shrink: 0;
-  }
+  .master-bar .sel { padding: 8px 10px; font-weight: 700; }
+  .btn-manage-masters { padding: 8px 11px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
 
-  /* Master Library Modal */
-  #masters-modal {
+  /* Shared Modal Backdrop & Box (Masters & History) */
+  .modal-backdrop {
     display: none; position: fixed; inset: 0; z-index: 120;
-    background: rgba(15, 23, 42, 0.58);
+    background: rgba(15, 18, 24, 0.65);
+    backdrop-filter: blur(2px);
     align-items: center; justify-content: center; padding: 14px;
   }
-  #masters-modal.open { display: flex; }
+  .modal-backdrop.open { display: flex; }
   .modal-box {
-    width: 100%; max-width: 440px; max-height: 85vh;
-    background: #fff; border-radius: 16px;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+    width: 100%; max-width: 460px; max-height: 86vh;
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
     display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--border);
   }
   .modal-head {
     padding: 13px 16px; background: var(--dark); color: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    font-weight: 700; font-size: 15px;
+    border-bottom: 2px solid var(--brand);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 800; font-size: 14.5px; letter-spacing: 0.3px;
   }
   .modal-close {
-    background: rgba(255,255,255,0.14); color: #fff; border: none;
-    border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
-  .modal-close:hover { background: rgba(255,255,255,0.24); }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.22); }
   .modal-body {
     padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
   }
-  .master-list {
-    display: flex; flex-direction: column; gap: 8px;
-  }
+
+  /* Master List Items */
+  .master-list { display: flex; flex-direction: column; gap: 8px; }
   .master-item {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    border: 1.5px solid var(--border); border-radius: 11px; padding: 8px 10px;
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px;
     background: #fff; transition: border-color 0.15s, background 0.15s;
   }
-  .master-item:hover { border-color: #cbd5e1; }
-  .master-item.active {
-    border-color: var(--green); background: #ecfdf5;
-  }
+  .master-item:hover { border-color: var(--border-strong); }
+  .master-item.active { border-color: var(--brand); background: var(--brand-soft); }
   .master-item-main {
     flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
     cursor: pointer; padding: 2px 0;
@@ -251,100 +343,151 @@
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     font-size: 11px; color: #fff;
   }
-  .master-item.active .master-radio {
-    border-color: var(--green); background: var(--green);
-  }
+  .master-item.active .master-radio { border-color: var(--brand); background: var(--brand); }
   .master-name {
     font-weight: 700; font-size: 14px; color: var(--ink);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .master-item-actions {
-    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-  }
+  .master-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .btn-icon {
-    border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
     border-radius: 8px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
-  .btn-icon:hover { background: #e2e8f0; }
+  .btn-icon:hover { background: #e2e6ed; }
   .btn-icon.del { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
   .btn-icon.del:hover { background: #fee2e2; }
-  .btn-icon.save { border-color: #6ee7b7; background: #059669; color: #fff; }
+  .btn-icon.save { border-color: var(--green); background: var(--green); color: #fff; }
   .master-edit-inp {
-    flex: 1; border: 1.5px solid var(--primary); border-radius: 8px;
+    flex: 1; border: 1.5px solid var(--brand); border-radius: 8px;
     padding: 6px 9px; font-size: 14px; font-weight: 600; font-family: inherit; outline: none;
     min-width: 0;
   }
 
-  /* Photo upload blocks with Desktop Drag & Drop highlight */
-  .photo-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  /* History List Items */
+  .hist-list { display: flex; flex-direction: column; gap: 8px; }
+  .hist-empty {
+    text-align: center; padding: 22px 12px; color: var(--muted); font-size: 13.5px;
+    background: var(--surface); border-radius: 10px; border: 1px dashed var(--border-strong);
   }
+  .hist-item {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 11px;
+    background: #fff; display: flex; flex-direction: column; gap: 6px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .hist-item:hover { border-color: var(--brand-border); background: #fffcfa; }
+  .hist-item-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  }
+  .hist-tool {
+    font-weight: 800; font-size: 13.5px; color: var(--ink); line-height: 1.3;
+    word-break: break-word;
+  }
+  .hist-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--muted); font-weight: 600;
+  }
+  .hist-tag {
+    padding: 1px 6px; border-radius: 5px; font-size: 11px; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft);
+  }
+  .hist-tag.warranty { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .hist-tag.non-warranty { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-ink); }
+  .hist-comment {
+    font-size: 12px; color: var(--ink-soft); line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .hist-actions {
+    display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px;
+  }
+
+  /* Photo upload blocks with Desktop Drag & Drop highlight */
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .btn-photo-slot {
     padding: 10px 8px; font-size: 12.5px; line-height: 1.25; flex-direction: column; gap: 4px;
     min-height: 64px;
   }
   .btn-photo-slot.drag-over {
-    border: 2px dashed var(--primary) !important;
-    background: #dbeafe !important;
-    color: #1e3a8a !important;
+    border: 2px dashed var(--brand) !important;
+    background: var(--brand-soft) !important;
+    color: var(--brand-ink) !important;
   }
-  .btn-photo-slot .slot-sub {
-    font-size: 11px; font-weight: 500; opacity: 0.78;
-  }
+  .btn-photo-slot .slot-sub { font-size: 11px; font-weight: 500; opacity: 0.78; }
   .photo-preview-wrap {
     display: none; align-items: center; gap: 10px;
-    background: #f8fafc; border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border);
     border-radius: 10px; padding: 8px; margin-bottom: 10px;
   }
   .photo-preview-wrap.has-photo { display: flex; }
   .photo-thumb {
     width: 54px; height: 54px; object-fit: cover;
-    border-radius: 8px; border: 1px solid #cbd5e1; flex-shrink: 0;
+    border-radius: 8px; border: 1px solid var(--border-strong); flex-shrink: 0;
   }
-  .photo-meta { flex: 1; font-size: 12px; color: #334155; min-width: 0; }
+  .photo-meta { flex: 1; font-size: 12px; color: var(--ink-soft); min-width: 0; }
   .photo-meta strong { display: block; font-size: 13px; color: var(--ink); }
 
-  /* Conditions / Rules Photos Preview */
+  /* Conditions / Rules Preview */
   .rules-box {
     display: none; flex-direction: column; gap: 8px;
-    background: #fffbeb; border: 1.5px solid #fde68a;
+    background: var(--brand-soft); border: 1.5px solid var(--brand-border);
     border-radius: 10px; padding: 9px; margin-bottom: 10px;
   }
   .rules-box.has-rules { display: flex; }
   .rules-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 12.5px; font-weight: 700; color: #92400e;
+    font-size: 12.5px; font-weight: 700; color: var(--brand-ink);
   }
-  .rules-thumbs {
-    display: flex; gap: 8px; flex-wrap: wrap;
-  }
+  .rules-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
   .rule-thumb-item {
     position: relative; width: 64px; height: 64px; border-radius: 8px;
-    border: 1.5px solid #f59e0b; overflow: hidden; background: #fff;
+    border: 1.5px solid var(--brand); overflow: hidden; background: #fff;
   }
-  .rule-thumb-item img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
+  .rule-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .rule-thumb-del {
     position: absolute; top: 2px; right: 2px;
     width: 22px; height: 22px; border-radius: 50%; border: none;
-    background: rgba(185, 28, 28, 0.9); color: #fff;
+    background: rgba(185, 28, 28, 0.92); color: #fff;
     font-size: 12px; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; justify-content: center; padding: 0;
   }
   .keep-rules-label {
     display: flex; align-items: center; gap: 7px;
-    font-size: 12px; font-weight: 600; color: #78350f; cursor: pointer; user-select: none;
+    font-size: 12px; font-weight: 600; color: var(--brand-ink); cursor: pointer; user-select: none;
   }
-  .keep-rules-label input {
-    width: 16px; height: 16px; accent-color: #d97706; margin: 0;
+  .keep-rules-label input { width: 16px; height: 16px; accent-color: var(--brand); margin: 0; }
+  .rule-thumb-pdf {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #fef2f2; color: #991b1b; padding: 4px; text-align: center;
+    font-size: 10px; font-weight: 700; line-height: 1.15;
   }
+  .rule-thumb-pdf span:first-child { font-size: 20px; margin-bottom: 2px; }
+  .rule-thumb-pdf .pdf-name {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  /* Auto Docs Lookup Bar (numberone.tools) */
+  .docs-auto-box {
+    margin-top: 10px; padding: 9px 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .docs-auto-box .sel { padding: 8px 10px; font-size: 13px; }
+  .docs-pill {
+    display: none; font-size: 12px; font-weight: 600; line-height: 1.35;
+    padding: 6px 9px; border-radius: 8px;
+    align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .docs-pill.show { display: flex; }
+  .docs-pill.trigger { background: var(--brand-soft); color: var(--brand-ink); border: 1px solid var(--brand-border); }
+  .docs-pill.ready { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .docs-pill.info { background: #f1f5f9; color: var(--ink-soft); border: 1px solid var(--border-strong); }
+  .docs-pill a { color: inherit; font-weight: 800; text-decoration: underline; }
 
   /* AI status bar */
   .ai-status {
     display: none; align-items: center; justify-content: space-between; gap: 10px;
-    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
-    border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-size: 13px; font-weight: 600;
+    background: var(--brand-soft); border: 1px solid var(--brand-border); color: var(--brand-ink);
+    border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-size: 13px; font-weight: 700;
   }
   .ai-status.show { display: flex; }
   .btn-cancel-ai {
@@ -353,12 +496,12 @@
   }
   .btn-cancel-ai:hover { background: #fef2f2; }
 
-  /* Preview Stage (A5 Landscape / Top-half A4: 210x148mm => 794x559px, expands cleanly for complex cases) */
+  /* Preview Stage (Official Monochrome Paper Sheet — pixel-matched to Canvas 794px, Mx=16px, Content=762px) */
   .preview-shell {
     width: 100%;
     overflow: hidden;
-    background: #cbd5e1;
-    border-radius: 12px;
+    background: #cfd5df;
+    border-radius: 10px;
     padding: 10px;
     display: flex;
     justify-content: center;
@@ -369,9 +512,9 @@
     width: 100%;
     overflow: hidden;
     flex-shrink: 0;
-    border-radius: 4px;
+    border-radius: 3px;
     background: #ffffff;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+    box-shadow: 0 4px 16px rgba(20, 22, 25, 0.2);
   }
   #preview-stage {
     position: absolute;
@@ -384,7 +527,7 @@
   .act-sheet {
     width: 794px; min-height: 559px; height: auto;
     background: #ffffff; color: #111111;
-    padding: 16px 18px 16px;
+    padding: 14px 16px 16px;
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     position: relative;
     overflow: hidden;
@@ -403,29 +546,27 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin-bottom: 8px; flex-wrap: wrap;
   }
-  .parts-ctrl-btns {
-    display: flex; align-items: center; gap: 6px;
-  }
+  .parts-ctrl-btns { display: flex; align-items: center; gap: 6px; }
   .btn-mini {
-    border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
     border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .btn-mini:hover { background: #e2e8f0; }
-  .btn-mini:active { background: #cbd5e1; }
+  .btn-mini:hover { background: #e2e6ed; }
+  .btn-mini:active { background: #d5dce6; }
 
-  /* Sheet header */
+  /* Sheet header (762px inner width: 242px logo + 514px info) */
   .sheet-head {
     display: flex; align-items: flex-start; justify-content: space-between;
-    margin-bottom: 7px;
+    gap: 6px; margin-bottom: 7px;
   }
   .sheet-logo-col {
-    width: 236px; display: flex; flex-direction: column; align-items: flex-start;
+    width: 242px; display: flex; flex-direction: column; align-items: flex-start;
     flex-shrink: 0;
   }
   .sheet-exec {
-    align-self: flex-end; font-size: 12px; color: #333; margin-top: -12px; margin-right: 2px;
+    align-self: flex-end; font-size: 12px; color: #333; margin-top: -12px; margin-right: 4px;
   }
-  .sheet-info-col { width: 512px; flex-shrink: 0; }
+  .sheet-info-col { width: 514px; flex-shrink: 0; }
   .sheet-title-wrap {
     display: flex; align-items: baseline; gap: 5px; white-space: nowrap;
     font-size: 16.5px; font-weight: 700; color: #111; margin-bottom: 5px;
@@ -433,14 +574,12 @@
   .sheet-date-inp {
     font-family: inherit; font-size: 16.5px; font-weight: 700; color: #111;
     border: none; border-bottom: 1px dashed transparent; background: transparent;
-    padding: 0; width: 245px; outline: none;
+    padding: 0; flex: 1; min-width: 140px; outline: none;
   }
-  .sheet-date-inp:focus { border-bottom-color: var(--primary); background: #eff6ff; }
-  .sheet-req {
-    font-size: 11.5px; line-height: 1.35; color: #222;
-  }
+  .sheet-date-inp:focus { border-bottom-color: var(--brand); background: var(--brand-soft); }
+  .sheet-req { font-size: 11.8px; line-height: 1.35; color: #222; }
 
-  /* Sheet table */
+  /* Sheet table (32 + 524 + 206 = 762px exact match to Canvas) */
   .act-table {
     width: 100%; border-collapse: collapse; table-layout: fixed;
     margin-bottom: 7px;
@@ -449,7 +588,7 @@
     border: 1.25px solid #222; padding: 0; vertical-align: middle;
   }
   .act-table .col-num { width: 32px; text-align: center; font-size: 12.5px; color: #222; }
-  .act-table .col-main { width: 520px; }
+  .act-table .col-main { width: 524px; }
   .act-table .col-type { width: 206px; }
   .act-table .hdr-cell {
     text-align: center; font-size: 13px; font-weight: 700; color: #111;
@@ -465,47 +604,43 @@
     font-family: Arial, sans-serif; font-size: 13px; color: #000;
     padding: 2px 6px;
   }
-  .cell-inp:focus { background: #eff6ff; }
+  .cell-inp:focus { background: var(--brand-soft); }
 
   .repair-type-cell {
-    vertical-align: top !important; padding: 5px 3px !important; text-align: center;
+    vertical-align: middle !important; padding: 4px 3px !important; text-align: center;
   }
   .rt-wrap {
     display: flex; align-items: center; justify-content: space-around; gap: 2px;
-    margin-top: 2px;
   }
   .rt-opt {
-    font-size: 11.5px; color: #111; padding: 2px 5px; border-radius: 999px;
+    font-size: 11.5px; color: #111; padding: 3px 5px; border-radius: 999px;
     cursor: pointer; border: 1.6px solid transparent; user-select: none;
     white-space: nowrap;
   }
   .rt-opt:hover { background: #f1f5f9; }
-  .rt-opt.active {
-    border-color: #111; font-weight: 700; background: transparent;
-  }
+  .rt-opt.active { border-color: #111; font-weight: 700; background: transparent; }
 
   /* Sum line */
   .sum-row {
     display: flex; align-items: center; gap: 6px; white-space: nowrap;
-    font-size: 12.5px; color: #111; margin: 5px 0 6px;
+    font-size: 12.6px; color: #111; margin: 5px 0 6px;
   }
   .sum-box {
-    width: 112px; height: 22px; border: 1.25px dashed #222;
-    font-family: Arial, sans-serif; font-size: 12.5px; text-align: center;
+    width: 114px; height: 22px; border: 1.25px dashed #222;
+    font-family: Arial, sans-serif; font-size: 12.6px; font-weight: 700; text-align: center;
     padding: 1px 4px; outline: none; background-color: transparent;
   }
   .sum-box:placeholder-shown:not(:focus) {
+    font-weight: 400;
     background-image: linear-gradient(#111111, #111111);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 84% 1.4px;
   }
-  .sum-box:focus { background-color: #eff6ff; border-color: var(--primary); }
+  .sum-box:focus { background-color: var(--brand-soft); border-color: var(--brand); }
 
-  /* Comment lined block (5 lines default, dynamically expands up to 14 lines for complex cases) */
-  .comment-wrap {
-    position: relative; margin-bottom: 10px;
-  }
+  /* Comment lined block (5..16 dynamic lines) */
+  .comment-wrap { position: relative; margin-bottom: 10px; }
   .comment-label {
     position: absolute; left: 0; top: 1px;
     font-size: 13px; color: #111; pointer-events: none; z-index: 2;
@@ -525,82 +660,101 @@
       #222 23px
     );
   }
-  .comment-area:focus { background-color: rgba(239,246,255,0.45); }
+  .comment-area:focus { background-color: rgba(255, 244, 237, 0.55); }
 
   /* Master footer */
-  .master-row {
-    display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; color: #111;
-  }
+  .master-row { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; color: #111; }
   .master-inp {
     width: 245px; border: none; border-bottom: 1.25px solid #222;
     font-family: Arial, sans-serif; font-size: 13.5px; font-weight: 700;
     padding: 0 6px 1px; outline: none; background: transparent; color: #000;
   }
-  .master-inp:focus { background: #eff6ff; }
+  .master-inp:focus { background: var(--brand-soft); }
 
   /* Ready act card */
   #ready-card { display: none; border: 1.5px solid #6ee7b7; background: #ecfdf5; }
   #ready-card.show { display: block; }
+  .ready-head-right { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .btn-ready-close {
+    border: 1px solid #a7f3d0; background: #fff; color: #065f46;
+    border-radius: 7px; padding: 2px 7px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .btn-ready-close:hover { background: #d1fae5; }
   .ready-img {
     width: 100%; height: auto; border-radius: 8px;
-    border: 1px solid #cbd5e1; background: #fff; display: block; margin-top: 10px;
+    border: 1px solid var(--border-strong); background: #fff; display: block; margin-top: 10px;
   }
 
   /* Fullscreen viewer */
   #fs-overlay {
     display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(255,255,255,0.97); flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(20, 22, 25, 0.92); flex-direction: column; align-items: center; justify-content: center;
     padding: 16px;
   }
   #fs-overlay.open { display: flex; }
   #fs-overlay img {
     max-width: 100%; max-height: 88vh; object-fit: contain;
-    box-shadow: 0 4px 22px rgba(0,0,0,0.16);
-    border-radius: 4px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+    border-radius: 4px; background: #fff;
   }
   .fs-close {
     position: fixed; top: 14px; right: 14px;
-    background: rgba(15,23,42,0.86); color: #fff; border: none;
-    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    background: var(--dark); color: #fff; border: 1px solid var(--brand);
+    border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
-  .fs-close:hover { background: #0f172a; }
+  .fs-close:hover { background: var(--brand); }
 
-  /* PIN Lock Screen */
+  /* PIN Lock Screen — NUMBER ONE Carbon Industrial */
   #pin-screen {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background: #0f172a; color: #fff;
+    background: radial-gradient(circle at top, #1f242b 0%, #111317 65%);
+    color: #fff;
     flex-direction: column; align-items: center; justify-content: center; padding: 24px;
   }
   #pin-screen.locked { display: flex; }
-  .pin-dots { display: flex; gap: 14px; margin: 18px 0 24px; }
+  .pin-logo {
+    position: relative; width: 54px; height: 48px; border-radius: 11px;
+    background: #ffffff; color: var(--dark);
+    font-weight: 900; font-size: 22px; letter-spacing: -0.5px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px; overflow: hidden;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  }
+  .pin-logo::after {
+    content: ""; position: absolute; top: 0; right: 0;
+    border-style: solid; border-width: 0 16px 16px 0;
+    border-color: transparent var(--brand) transparent transparent;
+  }
+  .pin-dots { display: flex; gap: 14px; margin: 18px 0 22px; }
   .pin-dot {
-    width: 16px; height: 16px; border-radius: 50%;
-    border: 2px solid #64748b; background: transparent;
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 2px solid #4b5563; background: transparent;
+    transition: background 0.12s, border-color 0.12s;
   }
-  .pin-dot.filled { background: #10b981; border-color: #10b981; }
-  .pin-pad {
-    display: grid; grid-template-columns: repeat(3, 74px); gap: 12px;
-  }
+  .pin-dot.filled { background: var(--brand); border-color: var(--brand); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 11px; }
   .pin-key {
-    height: 60px; border-radius: 14px; border: 1px solid #334155;
-    background: #1e293b; color: #fff; font-size: 22px; font-weight: 700; cursor: pointer;
+    height: 58px; border-radius: 12px; border: 1px solid #2e343e;
+    background: #1a1e24; color: #fff; font-size: 22px; font-weight: 800; cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
   }
-  .pin-key:hover { background: #293548; }
-  .pin-key:active { background: #334155; }
-  .pin-err { color: #f87171; font-size: 13px; min-height: 20px; margin-bottom: 8px; }
+  .pin-key:hover { background: #262c35; border-color: var(--brand); }
+  .pin-key:active { background: var(--brand); border-color: var(--brand); }
+  .pin-err { color: #f87171; font-size: 13px; min-height: 20px; margin-bottom: 8px; text-align: center; }
 
   /* Single clean bottom toast */
   #toast {
     position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(24px);
     z-index: 150; max-width: calc(100vw - 24px);
-    background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 12px;
-    font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    background: var(--dark); color: #fff; padding: 11px 16px; border-radius: 11px;
+    border-left: 4px solid var(--brand);
+    font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
     text-align: center;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  #toast.err { background: #b91c1c; }
-  #toast.ok { background: #047857; }
+  #toast.err { background: #991b1b; border-left-color: #fca5a5; }
+  #toast.ok { background: #065f46; border-left-color: #34d399; }
 
   /* EXACT A4 Portrait Top-Half Print CSS (Zero Shrink / Expands cleanly down page for complex cases) */
   @media print {
@@ -653,8 +807,9 @@
 
 <!-- PIN Lock Overlay -->
 <div id="pin-screen">
-  <div style="font-size:13px; color:#94a3b8; font-weight:700; letter-spacing:1px;">NUMBER ONE • АКТ РЕМОНТА</div>
-  <h2 style="margin:6px 0 0; font-size:20px;">Введите PIN-код</h2>
+  <div class="pin-logo">N1</div>
+  <div style="font-size:12px; color:#9ca3af; font-weight:800; letter-spacing:1.2px;">NUMBER ONE • СЕРВИС</div>
+  <h2 style="margin:6px 0 0; font-size:20px; font-weight:800;">Введите PIN-код</h2>
   <div class="pin-dots" id="pin-dots">
     <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
   </div>
@@ -669,14 +824,14 @@
     <button type="button" class="pin-key" data-k="7">7</button>
     <button type="button" class="pin-key" data-k="8">8</button>
     <button type="button" class="pin-key" data-k="9">9</button>
-    <button type="button" class="pin-key" data-k="C" style="font-size:15px;color:#cbd5e1;">Сброс</button>
+    <button type="button" class="pin-key" data-k="C" style="font-size:14px;color:#cbd5e1;">Сброс</button>
     <button type="button" class="pin-key" data-k="0">0</button>
     <button type="button" class="pin-key" data-k="B" style="font-size:18px;">⌫</button>
   </div>
 </div>
 
 <!-- Master Library Modal -->
-<div id="masters-modal" class="no-print">
+<div id="masters-modal" class="modal-backdrop no-print">
   <div class="modal-box">
     <div class="modal-head">
       <span>👥 Библиотека мастеров</span>
@@ -699,18 +854,47 @@
   </div>
 </div>
 
+<!-- Act History Modal (Last 12 generated/printed acts) -->
+<div id="history-modal" class="modal-backdrop no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>🕘 Недавние акты (до 12 шт.)</span>
+      <button type="button" class="modal-close" id="btn-close-history">✕ Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <div class="input-row" style="justify-content:space-between;">
+        <span class="hint" style="margin:0;">Сохраняются автоматически при печати и выгрузке PDF/PNG.</span>
+        <button type="button" class="btn btn-danger-soft" id="btn-clear-history" style="padding:5px 10px; font-size:12px; white-space:nowrap;">Очистить</button>
+      </div>
+      <div class="hist-list" id="history-list"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Header -->
 <header id="app-header" class="topbar no-print">
-  <div class="brand">
-    <span class="brand-badge">N1</span>
-    <span>NUMBER ONE • Акт ремонта</span>
-  </div>
-  <div class="topbar-right">
-    <span class="desktop-badge">Ctrl+Enter — ИИ • Ctrl+P — печать</span>
-    <button type="button" class="btn-settings" id="btn-toggle-settings">
-      <span class="dot" id="api-dot"></span>
-      <span>⚙️ Настройки</span>
-    </button>
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">N1</span>
+      <div class="brand-text">
+        <span class="brand-title">NUMBER <span class="accent">ONE</span></span>
+        <span class="brand-sub">Акт передачи из ремонта</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="desktop-badge">Ctrl+Enter — ИИ • Ctrl+P — печать • Ctrl+S — PDF</span>
+      <button type="button" class="btn-topbar" id="btn-open-history" title="История недавних актов">
+        <span>🕘</span>
+        <span class="topbar-lbl-hide-xs">История</span>
+        <span class="hist-count-badge" id="hist-count-badge">0</span>
+      </button>
+      <button type="button" class="btn-topbar" id="btn-lock-now" title="Заблокировать экран (PIN)">🔒</button>
+      <button type="button" class="btn-topbar" id="btn-toggle-settings" title="Настройки API и защиты">
+        <span class="dot" id="api-dot"></span>
+        <span>⚙️</span>
+        <span class="topbar-lbl-hide-xs">Настройки</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -720,7 +904,7 @@
     <!-- Hidden Settings Panel -->
     <section class="card no-print" id="settings-panel">
       <div class="card-title">
-        <span>Настройки Gemini API и защиты</span>
+        <span class="card-title-left">⚙️ Настройки Gemini API и защиты</span>
         <span class="card-sub" id="active-model-label">Модель: авто</span>
       </div>
 
@@ -730,18 +914,23 @@
         <button type="button" class="btn btn-soft" id="btn-eye" style="padding:10px 12px;" title="Показать/скрыть">👁️</button>
       </div>
       <p class="hint">
-        Бесплатный ключ: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (нужен VPN). Ключ хранится только в памяти этого браузера.
+        Бесплатный ключ: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (нужен VPN). Ключ хранится только локально в этом браузере.
       </p>
-      <div class="grid-2" style="margin-top:10px;">
-        <button type="button" class="btn btn-primary" id="btn-save-api">Сохранить ключ</button>
-        <button type="button" class="btn btn-soft" id="btn-test-api">Проверить ключ</button>
+      <div class="grid-3" style="margin-top:10px;">
+        <button type="button" class="btn btn-primary" id="btn-save-api" style="font-size:13px; padding:10px 6px;">Сохранить</button>
+        <button type="button" class="btn btn-soft" id="btn-test-api" style="font-size:13px; padding:10px 6px;">Проверить</button>
+        <button type="button" class="btn btn-danger-soft" id="btn-delete-api" style="font-size:13px; padding:10px 6px;">Удалить</button>
       </div>
 
       <div class="divider"></div>
 
-      <button type="button" class="btn btn-soft btn-full" id="btn-settings-masters" style="margin-bottom:4px;">
+      <button type="button" class="btn btn-soft btn-full" id="btn-settings-masters" style="margin-bottom:8px;">
         👥 Открыть библиотеку мастеров
       </button>
+      <div class="input-row">
+        <span class="hint" id="docs-cache-hint" style="margin:0; flex:1;">Кэш numberone.tools: 0 моделей</span>
+        <button type="button" class="btn btn-soft" id="btn-clear-docs-cache" style="padding:7px 10px; font-size:12px; white-space:nowrap;">Очистить кэш</button>
+      </div>
 
       <div class="divider"></div>
 
@@ -754,25 +943,28 @@
       <p class="hint" id="pin-status-hint">PIN-код не установлен.</p>
     </section>
 
-    <!-- Step 1: Photos, Operating Conditions & AI -->
+    <!-- Step 01: Photos, Operating Conditions & AI -->
     <section class="card no-print">
       <div class="card-title">
-        <span>1. Фото, условия эксплуатации и описание</span>
+        <span class="card-title-left">
+          <span class="step-num">01</span>
+          <span>Фото, условия и описание</span>
+        </span>
         <span class="card-sub">Голос + ИИ</span>
       </div>
 
       <!-- Two Photo Slots (Click, Paste or Drag & Drop on PC) -->
       <input type="file" id="photo-input" accept="image/*" style="display:none;">
-      <input type="file" id="rules-input" accept="image/*" multiple style="display:none;">
+      <input type="file" id="rules-input" accept="image/*,application/pdf" multiple style="display:none;">
 
       <div class="photo-grid">
         <button type="button" class="btn btn-soft btn-photo-slot" id="btn-photo" title="Нажмите или перетащите фото инструмента">
           <span>📷 Инструмент / шильдик</span>
           <span class="slot-sub">нажмите или перетащите</span>
         </button>
-        <button type="button" class="btn btn-amber-soft btn-photo-slot" id="btn-rules-photo" title="Нажмите или перетащите фото условий эксплуатации (до 3 шт.)">
+        <button type="button" class="btn btn-amber-soft btn-photo-slot" id="btn-rules-photo" title="Нажмите или перетащите фото или PDF инструкции (до 3 файлов)">
           <span>📄 Условия эксплуатации</span>
-          <span class="slot-sub">талон / инструкция (до 3 фото)</span>
+          <span class="slot-sub">фото или PDF (до 3 файлов)</span>
         </button>
       </div>
 
@@ -786,7 +978,7 @@
         <button type="button" class="btn btn-danger-soft" id="btn-remove-photo" style="padding:7px 11px;">✕</button>
       </div>
 
-      <!-- Conditions / Warranty Photos Preview -->
+      <!-- Conditions / Warranty Files Preview -->
       <div class="rules-box" id="rules-box">
         <div class="rules-head">
           <span id="rules-count-label">📄 Условия эксплуатации (0/3)</span>
@@ -795,7 +987,7 @@
         <div class="rules-thumbs" id="rules-thumbs"></div>
         <label class="keep-rules-label">
           <input type="checkbox" id="chk-keep-rules">
-          <span>Не удалять фото условий при сбросе бланка</span>
+          <span>Не удалять файлы условий при сбросе бланка</span>
         </label>
       </div>
 
@@ -829,8 +1021,19 @@
         </select>
       </div>
 
+      <!-- Auto Docs Lookup (numberone.tools) -->
+      <div class="docs-auto-box">
+        <label class="field-label" for="docs-mode-select" style="margin-bottom:2px;">Документация с numberone.tools</label>
+        <select id="docs-mode-select" class="sel">
+          <option value="auto">Авто — при «не гарантия», «лояльность», «исключение» и др.</option>
+          <option value="always">Всегда сверять документацию на сайте</option>
+          <option value="off">Выкл (только заметки и мои файлы)</option>
+        </select>
+        <div class="docs-pill" id="docs-live-badge"></div>
+      </div>
+
       <!-- Fill via AI -->
-      <button type="button" class="btn btn-primary btn-full" id="btn-fill-ai" style="margin-top:12px; padding:13px;">
+      <button type="button" class="btn btn-primary btn-full" id="btn-fill-ai" style="margin-top:12px; padding:13px; font-size:15px;">
         ⚡ Заполнить акт через ИИ
       </button>
 
@@ -840,10 +1043,13 @@
       </div>
     </section>
 
-    <!-- Step 2: Master selector, Share / PDF / Print -->
+    <!-- Step 02: Master selector, Share / PDF / Print (Zero duplicate buttons on Mobile & Desktop) -->
     <section class="card no-print">
       <div class="card-title">
-        <span>2. Мастер, PDF и печать</span>
+        <span class="card-title-left">
+          <span class="step-num">02</span>
+          <span>Мастер, печать и выгрузка</span>
+        </span>
         <span class="card-sub">Пол-листа A4 (верх)</span>
       </div>
 
@@ -854,13 +1060,13 @@
         <button type="button" class="btn btn-soft btn-manage-masters" id="btn-open-masters">✏️ Мастера</button>
       </div>
 
-      <button type="button" class="btn btn-green btn-full" id="btn-share-pdf" style="padding:14px; font-size:15px; margin-bottom:9px;">
+      <button type="button" class="btn btn-green btn-full" id="btn-primary-action" style="padding:14px; font-size:15px; margin-bottom:9px;">
         📤 Поделиться PDF (A4 • верх)
       </button>
 
       <div class="grid-3">
         <button type="button" class="btn btn-dark" id="btn-download-pdf" style="font-size:13px; padding:10px 6px;">💾 PDF</button>
-        <button type="button" class="btn btn-soft" id="btn-print" style="font-size:13px; padding:10px 6px;">🖨️ Печать</button>
+        <button type="button" class="btn btn-soft" id="btn-secondary-action" style="font-size:13px; padding:10px 6px;">🖨️ Печать</button>
         <button type="button" class="btn btn-soft" id="btn-clear" style="font-size:13px; padding:10px 6px;">🗑️ Сброс</button>
       </div>
     </section>
@@ -868,10 +1074,13 @@
 
   <!-- Right Column on Desktop (Sticky): Live Editable Blank + Ready Act Card -->
   <div class="col-preview">
-    <!-- Step 3: Live Editable A5/A4 Form Preview -->
+    <!-- Step 03: Live Editable A5/A4 Form Preview -->
     <section class="card preview-card">
       <div class="card-title no-print">
-        <span>3. Бланк акта (можно править вручную)</span>
+        <span class="card-title-left">
+          <span class="step-num">03</span>
+          <span>Бланк акта (можно править вручную)</span>
+        </span>
         <span class="card-sub">Верхняя половина A4</span>
       </div>
       <div class="parts-ctrl-bar no-print">
@@ -991,7 +1200,7 @@
                 <span>руб. (Заполняется, если платный ремонт)</span>
               </div>
 
-              <!-- Comment (5+ dynamic lines) -->
+              <!-- Comment (5..16 dynamic lines) -->
               <div class="comment-wrap">
                 <span class="comment-label">Комментарий:</span>
                 <textarea id="f-comment" class="comment-area" rows="5"></textarea>
@@ -1011,8 +1220,11 @@
     <!-- Ready Act Card -->
     <section class="card no-print" id="ready-card">
       <div class="card-title" style="color:#065f46;">
-        <span>Готовый акт (лист A4 • верхняя часть)</span>
-        <span class="card-sub" id="ready-filename" style="color:#047857;"></span>
+        <span>✅ Готовый акт (A4 • верх)</span>
+        <div class="ready-head-right">
+          <span class="card-sub" id="ready-filename" style="color:#047857; border-color:#a7f3d0; background:#fff;"></span>
+          <button type="button" class="btn-ready-close" id="btn-close-ready" title="Скрыть превью">✕</button>
+        </div>
       </div>
       <div class="grid-3">
         <button type="button" class="btn btn-green" id="btn-ready-share-pdf" style="font-size:12px; padding:9px 6px;">📤 PDF</button>
@@ -1038,30 +1250,31 @@
 (function() {
   'use strict';
 
-  // --- Dynamic PWA Manifest (absolute start_url for blob: compatibility) ---
-  try {
-    const startUrl = (location.protocol === 'http:' || location.protocol === 'https:')
-      ? (location.origin + location.pathname)
-      : './';
-    const manifest = {
-      name: "Акт передачи из ремонта — Number One",
-      short_name: "Акт N1",
-      start_url: startUrl,
-      display: "standalone",
-      background_color: "#f1f5f9",
-      theme_color: "#111827",
-      icons: [{
-        src: document.getElementById('pwa-icon').href,
-        sizes: "192x192",
-        type: "image/svg+xml"
-      }]
-    };
-    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const mLink = document.createElement('link');
-    mLink.rel = 'manifest';
-    mLink.href = URL.createObjectURL(mBlob);
-    document.head.appendChild(mLink);
-  } catch (e) {}
+  const IS_HTTP_CONTEXT = (location.protocol === 'http:' || location.protocol === 'https:');
+
+  // --- Dynamic PWA Manifest (only on HTTP/HTTPS; skipped on local file:// to keep console clean) ---
+  if (IS_HTTP_CONTEXT) {
+    try {
+      const manifest = {
+        name: "Акт передачи из ремонта — Number One",
+        short_name: "Акт N1",
+        start_url: location.origin + location.pathname,
+        display: "standalone",
+        background_color: "#eef0f4",
+        theme_color: "#141619",
+        icons: [{
+          src: document.getElementById('pwa-icon').href,
+          sizes: "192x192",
+          type: "image/svg+xml"
+        }]
+      };
+      const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const mLink = document.createElement('link');
+      mLink.rel = 'manifest';
+      mLink.href = URL.createObjectURL(mBlob);
+      document.head.appendChild(mLink);
+    } catch (e) {}
+  }
 
   // Clear legacy window.name payload so secrets cannot leak across cross-origin navigations
   try {
@@ -1080,8 +1293,15 @@
   const MASTERS_STORE = 'n1_masters_list_v1';
   const SELECTED_MASTER_STORE = 'n1_selected_master_v1';
   const KEEP_RULES_STORE = 'n1_keep_rules_v1';
+  const DOCS_MODE_STORE = 'n1_docs_mode_v1';
+  const DOCS_CACHE_STORE = 'n1_docs_cache_v2';
+  const HISTORY_STORE = 'n1_act_history_v1';
+  const DOCS_CACHE_MAX = 40;
+  const DOCS_CACHE_TTL_MS = 60 * 24 * 60 * 60 * 1000; // 60 days
+  const MAX_HISTORY_ITEMS = 12;
 
   const MODEL_NAME_RE = /^models\/[a-zA-Z0-9._-]+$/;
+  const NON_WARRANTY_TRIGGER_RE = /(не\s*гарант[а-яё]*|негарант[а-яё]*|в\s+виде\s+исключен[а-яё]*|как\s+исключен[а-яё]*|исключени[а-яё]*|лояльност[а-яё]*|отказ[а-яё]*\s+в\s+гарант[а-яё]*|платн[а-яё]*\s+ремонт[а-яё]*|ремонт[а-яё]*\s+платн[а-яё]*|нарушен[а-яё]*\s+(?:услови|правил)[а-яё]*\s+эксплуат[а-яё]*|неправильн[а-яё]*\s+эксплуат[а-яё]*|самостоятельн[а-яё]*\s+(?:вскрыт|ремонт)[а-яё]*|снят[а-яё]*\s+с\s+гарант[а-яё]*|не\s+подлежит\s+гарант[а-яё]*|не\s+является\s+гарант[а-яё]*|по\s+вине\s+(?:клиент|пользовател|покупател)[а-яё]*|перегруз[а-яё]*|перегрев[а-яё]*\s+обмот[а-яё]*|без\s+(?:масл|смазк)[а-яё]*|(?:плох|некачествен)[а-яё]*\s+(?:топлив|бензин|смес)[а-яё]*|зам[её]рз[а-яё]*|размороз[а-яё]*|на\s+мороз[а-яё]*|механическ[а-яё]*\s+поврежд[а-яё]*|после\s+(?:удар|паден)[а-яё]*|попадан[а-яё]*\s+(?:вод|влаг|жидкост|гряз|пыл)[а-яё]*|залит[а-яё]*\s+вод[а-яё]*|естественн[а-яё]*\s+износ[а-яё]*)/i;
   const $ = id => document.getElementById(id);
 
   const MONTHS_RU_GEN = [
@@ -1131,14 +1351,73 @@
   }
   const hasNativeFileShare = checkNativeFileShareSupport();
 
-  // --- PIN Hashing (Web Crypto SHA-256 with deterministic fallback for file://) ---
+  // --- Standard SHA-256 (Web Crypto on HTTPS + Pure-JS RFC 6234 SHA-256 on file://) ---
+  function sha256PureJs(str) {
+    const bytes = typeof TextEncoder !== 'undefined'
+      ? new TextEncoder().encode(str)
+      : new Uint8Array(unescape(encodeURIComponent(str)).split('').map(c => c.charCodeAt(0)));
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const msg = new Uint8Array(paddedLen);
+    msg.set(bytes);
+    msg[bytes.length] = 0x80;
+    const dv = new DataView(msg.buffer);
+    dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+    const W = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H = [
+        (H[0] + a) >>> 0, (H[1] + b) >>> 0, (H[2] + c) >>> 0, (H[3] + d) >>> 0,
+        (H[4] + e) >>> 0, (H[5] + f) >>> 0, (H[6] + g) >>> 0, (H[7] + h) >>> 0
+      ];
+    }
+    return H.map(x => x.toString(16).padStart(8, '0')).join('');
+  }
+
   async function hashPin(pin) {
     const salted = 'n1-act-pin-salt-v1:' + String(pin);
     if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
-      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      return 'sha256:' + hex;
+      try {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return 'sha256:' + hex;
+      } catch (e) {}
     }
+    return 'sha256:' + sha256PureJs(salted);
+  }
+
+  function legacyHashPinV1(pin) {
+    const salted = 'n1-act-pin-salt-v1:' + String(pin);
     let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
     for (let i = 0; i < salted.length; i++) {
       const ch = salted.charCodeAt(i);
@@ -1152,22 +1431,28 @@
   let repairType = '';
   let photoBase64 = '';
   let photoMime = 'image/jpeg';
-  let rulesPhotos = []; // Array of { base64, mime, dataUrl } (up to 3 high-res readable photos)
+  let rulesPhotos = []; // Array of { base64, mime, dataUrl?, isPdf?, name?, kb } (up to 3 files)
   const MAX_RULES_PHOTOS = 3;
   const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+  const MAX_PDF_BYTES = 12 * 1024 * 1024;
+  const MAX_TOTAL_RULES_KB = 12288;
   let lastPdfBlob = null;
   let lastPngBlob = null;
   let lastPngUrl = '';
   let lastFileBase = 'Акт_SD';
   let aiAbort = null;
   let aiTickTimer = null;
+  let transcribeAbort = null;
   let isExporting = false;
   let isTestingApi = false;
+  let lastManualPrintPrepAt = 0;
+  let clearConfirmTimer = null;
+  let clearArmed = false;
   let dateManuallyEdited = false;
   const MIN_PARTS_ROWS = 3;
   const MAX_PARTS_ROWS = 12;
   const MIN_COMMENT_LINES = 5;
-  const MAX_COMMENT_LINES = 14;
+  const MAX_COMMENT_LINES = 16;
   let partsValues = ['', '', ''];
 
   function syncCurrentDateIfAuto() {
@@ -1177,7 +1462,7 @@
   }
 
   function normalizePartsList(arr) {
-    const clean = (Array.isArray(arr) ? arr : []).map(v => String(v || '').trim());
+    const clean = (Array.isArray(arr) ? arr : []).map(v => String(v || '').trim().slice(0, 100));
     while (clean.length > MIN_PARTS_ROWS && !clean[clean.length - 1]) {
       clean.pop();
     }
@@ -1191,7 +1476,8 @@
     if (raw === undefined || raw === null) return '';
     const cleaned = String(raw)
       .replace(/\s*(рублей|рубля|руб\.?|р\.?|₽)\s*$/i, '')
-      .trim();
+      .trim()
+      .slice(0, 24);
     if (!cleaned || /^[-—–_]+$/.test(cleaned)) return '';
     if (!/\d/.test(cleaned)) return '';
     const numericVal = parseFloat(cleaned.replace(/\s+/g, '').replace(',', '.'));
@@ -1199,7 +1485,6 @@
     return cleaned;
   }
 
-  // Auto-resize comment textarea in exact 23px ruled-line increments (5..14 lines)
   function autoResizeComment() {
     const el = $('f-comment');
     if (!el) return;
@@ -1213,7 +1498,7 @@
     requestAnimationFrame(updateScale);
   }
 
-  function renderPartsRows() {
+  function renderPartsRows(focusIndex = -1) {
     const tbody = $('parts-tbody');
     tbody.innerHTML = '';
     partsValues.forEach((val, idx) => {
@@ -1241,6 +1526,10 @@
       tr.appendChild(tdNum);
       tr.appendChild(tdVal);
       tbody.appendChild(tr);
+
+      if (idx === focusIndex) {
+        setTimeout(() => { try { inp.focus(); } catch (e) {} }, 20);
+      }
     });
 
     const sheet = $('act-sheet');
@@ -1251,6 +1540,391 @@
     $('parts-count-info').textContent = 'Строк запчастей: ' + partsValues.length;
     requestAnimationFrame(updateScale);
   }
+
+  // --- Documentation Lookup Mode, Trigger Words & Local Cache (numberone.tools) ---
+  function sanitizeNumberOneUrl(raw) {
+    if (!raw || typeof raw !== 'string') return '';
+    try {
+      const u = new URL(raw.trim());
+      if (u.protocol !== 'https:') return '';
+      if (u.hostname === 'numberone.tools' || u.hostname === 'www.numberone.tools') {
+        return u.href;
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function normalizeModelKey(str) {
+    return String(str || '')
+      .toUpperCase()
+      .replace(/,/g, '.')
+      .replace(/[^A-ZА-Я0-9/.-]/g, '')
+      .slice(0, 48);
+  }
+
+  function extractSkuCandidates(text) {
+    const src = String(text || '');
+    const found = [];
+    const skuRe = /\b(?:[A-Z]{2,6}\s?\d{2,5}[A-Z0-9/.,-]{0,16})\b/gi;
+    let m;
+    while ((m = skuRe.exec(src)) !== null) {
+      const key = normalizeModelKey(m[0]);
+      if (key.length >= 4 && /\d/.test(key) && !found.includes(key)) {
+        found.push(key);
+      }
+    }
+    return found;
+  }
+
+  function buildCanonicalDocsCacheKey(modelStr, fallbackNotes) {
+    const fromModel = extractSkuCandidates(modelStr);
+    if (fromModel.length > 0) return fromModel[0];
+    const fromNotes = extractSkuCandidates(fallbackNotes);
+    if (fromNotes.length > 0) return fromNotes[0];
+    const norm = normalizeModelKey(modelStr);
+    if (!norm || norm === 'NUMBERONE' || norm === 'N1' || norm === 'NUMBER1') return '';
+    return norm;
+  }
+
+  function loadDocsCache() {
+    const raw = safeGet(DOCS_CACHE_STORE);
+    if (!raw) return {};
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        const now = Date.now();
+        const fresh = {};
+        Object.keys(obj).forEach(k => {
+          const item = obj[k];
+          if (item && typeof item.rulesText === 'string' && item.rulesText && (!item.savedAt || (now - item.savedAt) < DOCS_CACHE_TTL_MS)) {
+            fresh[k] = item;
+          }
+        });
+        return fresh;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function saveDocsCache(cacheObj) {
+    try {
+      const keys = Object.keys(cacheObj);
+      if (keys.length > DOCS_CACHE_MAX) {
+        keys.sort((a, b) => (cacheObj[b].savedAt || 0) - (cacheObj[a].savedAt || 0));
+        const trimmed = {};
+        keys.slice(0, DOCS_CACHE_MAX).forEach(k => { trimmed[k] = cacheObj[k]; });
+        cacheObj = trimmed;
+      }
+      safeSet(DOCS_CACHE_STORE, JSON.stringify(cacheObj));
+    } catch (e) {}
+    updateDocsCacheHint();
+  }
+
+  function updateDocsCacheHint() {
+    const el = $('docs-cache-hint');
+    if (!el) return;
+    const count = Object.keys(loadDocsCache()).length;
+    el.textContent = 'Кэш numberone.tools: ' + count + ' ' + (count === 1 ? 'модель' : (count >= 2 && count <= 4 ? 'модели' : 'моделей'));
+  }
+
+  function findCachedDocsForInput(notes, toolField) {
+    const cache = loadDocsCache();
+    const keys = Object.keys(cache);
+    if (!keys.length) return null;
+
+    const searchStr = photoBase64 ? notes : (notes + ' ' + (toolField || ''));
+    const candidates = extractSkuCandidates(searchStr);
+    for (const cKey of candidates) {
+      if (cache[cKey]) return { key: cKey, ...cache[cKey] };
+    }
+    for (const cKey of candidates) {
+      if (cKey.length < 6) continue;
+      const partial = keys.find(k => k.length >= 6 && (k === cKey || k.startsWith(cKey + '-') || cKey.startsWith(k + '-')));
+      if (partial) return { key: partial, ...cache[partial] };
+    }
+    const normAll = normalizeModelKey(searchStr);
+    if (normAll.length >= 6) {
+      for (const k of keys) {
+        if (k.length >= 6 && normAll.includes(k)) {
+          return { key: k, ...cache[k] };
+        }
+      }
+    }
+    return null;
+  }
+
+  function detectNonWarrantyTrigger(notes) {
+    const m = String(notes || '').match(NON_WARRANTY_TRIGGER_RE);
+    if (m && m[0]) return m[0].trim();
+    if (repairType === 'non-warranty') return 'вид ремонта: Не гарантийный';
+    return '';
+  }
+
+  function getDocsMode() {
+    const sel = $('docs-mode-select');
+    const v = sel ? sel.value : 'auto';
+    return (v === 'auto' || v === 'always' || v === 'off') ? v : 'auto';
+  }
+
+  function updateDocsLiveBadge(customState = null) {
+    const badge = $('docs-live-badge');
+    if (!badge) return;
+    badge.innerHTML = '';
+    badge.className = 'docs-pill';
+
+    if (customState) {
+      badge.classList.add('show', customState.cls || 'ready');
+      const txt = document.createElement('span');
+      txt.textContent = customState.text;
+      badge.appendChild(txt);
+      if (customState.url) {
+        const a = document.createElement('a');
+        a.href = customState.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = /\.pdf(?:\?|$)/i.test(customState.url) ? 'Открыть PDF ↗' : 'Открыть на сайте ↗';
+        badge.appendChild(a);
+      }
+      return;
+    }
+
+    if (rulesPhotos.length > 0) {
+      badge.classList.add('show', 'info');
+      const txt = document.createElement('span');
+      txt.textContent = `📎 Прикреплены ваши файлы условий (${rulesPhotos.length}) — автопоиск сайта не требуется`;
+      badge.appendChild(txt);
+      return;
+    }
+
+    const mode = getDocsMode();
+    if (mode === 'off') return;
+
+    const notes = $('notes-inp').value.trim();
+    const trigger = detectNonWarrantyTrigger(notes);
+    if (mode === 'always') {
+      const cached = findCachedDocsForInput(notes, $('f-tool').value);
+      badge.classList.add('show', cached ? 'ready' : 'trigger');
+      const txt = document.createElement('span');
+      txt.textContent = cached
+        ? `⚡ Документация ${cached.model} есть в кэше (0 сек задержки)`
+        : '🔎 При заполнении ИИ сверится с документацией на numberone.tools';
+      badge.appendChild(txt);
+      return;
+    }
+
+    if (trigger) {
+      const cached = findCachedDocsForInput(notes, $('f-tool').value);
+      badge.classList.add('show', cached ? 'ready' : 'trigger');
+      const txt = document.createElement('span');
+      txt.textContent = cached
+        ? `⚡ Триггер «${trigger}» — документация ${cached.model} готова из кэша`
+        : `🔎 Триггер «${trigger}» — подгрузим условия с numberone.tools`;
+      badge.appendChild(txt);
+    }
+  }
+
+  // --- Recent Acts Local History (Last 12 Acts) ---
+  function loadActHistory() {
+    const raw = safeGet(HISTORY_STORE);
+    if (!raw) return [];
+    try {
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .filter(item => item && typeof item === 'object' && typeof item.tool === 'string')
+        .slice(0, MAX_HISTORY_ITEMS);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveActHistory(list) {
+    try {
+      safeSet(HISTORY_STORE, JSON.stringify(list.slice(0, MAX_HISTORY_ITEMS)));
+    } catch (e) {}
+    updateHistoryBadge();
+  }
+
+  function updateHistoryBadge() {
+    const badge = $('hist-count-badge');
+    if (!badge) return;
+    const n = loadActHistory().length;
+    badge.textContent = String(n);
+    badge.classList.toggle('show', n > 0);
+  }
+
+  function recordCurrentActToHistory() {
+    const tool = $('f-tool').value.trim().slice(0, 140);
+    const work1 = $('f-work1').value.trim().slice(0, 120);
+    const work2 = $('f-work2').value.trim().slice(0, 120);
+    const comment = $('f-comment').value.trim().slice(0, 1400);
+    const sum = sanitizePaidSum($('f-sum').value);
+    const parts = partsValues.map(p => String(p || '').trim().slice(0, 100)).filter(Boolean);
+    if (!tool && !work1 && !comment) return;
+
+    const entry = {
+      id: Date.now(),
+      savedAt: Date.now(),
+      date: $('f-date').value.trim() || getDefaultDateStr(),
+      tool: tool || 'Без названия',
+      work1,
+      work2,
+      parts,
+      sum,
+      comment,
+      repairType: (repairType === 'warranty' || repairType === 'non-warranty') ? repairType : '',
+      master: ($('f-master').value.trim() || selectedMaster || 'SD').slice(0, 40)
+    };
+
+    const list = loadActHistory();
+    const sig = `${entry.tool}|${entry.work1}|${entry.comment}|${entry.sum}|${entry.repairType}|${entry.parts.join(',')}`;
+    const filtered = list.filter(item => {
+      const itemSig = `${item.tool}|${item.work1 || ''}|${item.comment || ''}|${item.sum || ''}|${item.repairType || ''}|${(item.parts || []).join(',')}`;
+      return itemSig !== sig;
+    });
+    filtered.unshift(entry);
+    saveActHistory(filtered);
+  }
+
+  function restoreActFromHistory(entry) {
+    if (!entry) return;
+    $('f-date').value = entry.date || getDefaultDateStr();
+    dateManuallyEdited = Boolean(entry.date && entry.date !== getDefaultDateStr());
+    $('f-tool').value = entry.tool || '';
+    $('f-work1').value = entry.work1 || '';
+    $('f-work2').value = entry.work2 || '';
+    partsValues = normalizePartsList(entry.parts || []);
+    renderPartsRows();
+    $('f-sum').value = sanitizePaidSum(entry.sum);
+    $('f-comment').value = entry.comment || '';
+    autoResizeComment();
+    setRepairType(entry.repairType || '', false);
+    if (entry.master) {
+      $('f-master').value = entry.master;
+      if (mastersList.includes(entry.master)) {
+        selectedMaster = entry.master;
+        saveMasters();
+        renderMasterSelect();
+      }
+    }
+    saveAllState();
+    closeHistoryModal();
+    showToast('Акт загружен из истории', 'ok');
+  }
+
+  function formatHistTime(ts) {
+    try {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function renderHistoryModal() {
+    const listEl = $('history-list');
+    listEl.innerHTML = '';
+    const items = loadActHistory();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'hist-empty';
+      empty.textContent = 'История пуста. Сформированные акты (PDF / PNG / Печать) будут автоматически сохраняться здесь.';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    items.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'hist-item';
+
+      const top = document.createElement('div');
+      top.className = 'hist-item-top';
+      const title = document.createElement('div');
+      title.className = 'hist-tool';
+      title.textContent = item.tool || 'Без названия';
+      const time = document.createElement('span');
+      time.className = 'hist-tag';
+      time.textContent = formatHistTime(item.savedAt);
+      top.appendChild(title);
+      top.appendChild(time);
+
+      const meta = document.createElement('div');
+      meta.className = 'hist-meta';
+      if (item.repairType === 'warranty') {
+        const t = document.createElement('span');
+        t.className = 'hist-tag warranty';
+        t.textContent = 'Гарантийный';
+        meta.appendChild(t);
+      } else if (item.repairType === 'non-warranty') {
+        const t = document.createElement('span');
+        t.className = 'hist-tag non-warranty';
+        t.textContent = item.sum ? `Не гарант. • ${item.sum} ₽` : 'Не гарантийный';
+        meta.appendChild(t);
+      }
+      const mTag = document.createElement('span');
+      mTag.className = 'hist-tag';
+      mTag.textContent = 'Мастер: ' + (item.master || 'SD');
+      meta.appendChild(mTag);
+
+      card.appendChild(top);
+      card.appendChild(meta);
+
+      if (item.comment) {
+        const comm = document.createElement('div');
+        comm.className = 'hist-comment';
+        comm.textContent = item.comment;
+        card.appendChild(comm);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'hist-actions';
+
+      const btnLoad = document.createElement('button');
+      btnLoad.type = 'button';
+      btnLoad.className = 'btn-mini';
+      btnLoad.textContent = 'Открыть в бланке';
+      btnLoad.addEventListener('click', () => restoreActFromHistory(item));
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn-icon del';
+      btnDel.style.padding = '4px 8px';
+      btnDel.textContent = '🗑️';
+      btnDel.title = 'Удалить из истории';
+      btnDel.addEventListener('click', () => {
+        const cur = loadActHistory();
+        cur.splice(idx, 1);
+        saveActHistory(cur);
+        renderHistoryModal();
+      });
+
+      actions.appendChild(btnLoad);
+      actions.appendChild(btnDel);
+      card.appendChild(actions);
+      listEl.appendChild(card);
+    });
+  }
+
+  function openHistoryModal() {
+    renderHistoryModal();
+    $('history-modal').classList.add('open');
+  }
+  function closeHistoryModal() {
+    $('history-modal').classList.remove('open');
+  }
+
+  $('btn-open-history').addEventListener('click', openHistoryModal);
+  $('btn-close-history').addEventListener('click', closeHistoryModal);
+  $('history-modal').addEventListener('click', e => {
+    if (e.target === $('history-modal')) closeHistoryModal();
+  });
+  $('btn-clear-history').addEventListener('click', () => {
+    safeRemove(HISTORY_STORE);
+    updateHistoryBadge();
+    renderHistoryModal();
+    showToast('История актов очищена', 'ok');
+  });
 
   // --- Master Library State ---
   let mastersList = ['SD'];
@@ -1263,7 +1937,7 @@
       try {
         const arr = JSON.parse(rawList);
         if (Array.isArray(arr) && arr.length > 0) {
-          mastersList = arr.map(s => String(s).trim()).filter(Boolean);
+          mastersList = arr.map(s => String(s).trim().slice(0, 40)).filter(Boolean);
         }
       } catch (e) {}
     }
@@ -1523,6 +2197,13 @@
     renderMasterSelect();
 
     $('chk-keep-rules').checked = safeGet(KEEP_RULES_STORE) === '1';
+    const savedDocsMode = safeGet(DOCS_MODE_STORE);
+    if (savedDocsMode === 'auto' || savedDocsMode === 'always' || savedDocsMode === 'off') {
+      $('docs-mode-select').value = savedDocsMode;
+    }
+    updateDocsCacheHint();
+    updateDocsLiveBadge();
+    updateHistoryBadge();
 
     const savedKey = safeGet(API_KEY_STORE);
     if (savedKey) $('api-key-inp').value = savedKey;
@@ -1532,11 +2213,19 @@
     adaptActionButtonsForDevice();
   }
 
+  // Zero-duplication action buttons: Mobile focuses on Share PDF to MAX; Desktop focuses on Print + PDF + PNG
   function adaptActionButtonsForDevice() {
     if (!hasNativeFileShare) {
-      $('btn-share-pdf').textContent = '💾 Скачать PDF (A4 • верх)';
+      $('btn-primary-action').textContent = '🖨️ Печать акта (A4 • верх)';
+      $('btn-secondary-action').textContent = '🖼️ PNG';
       $('btn-ready-share-pdf').textContent = '💾 PDF';
       $('btn-ready-share-png').textContent = '🖼️ PNG';
+    } else {
+      $('btn-primary-action').textContent = '📤 Поделиться PDF (A4 • верх)';
+      $('btn-secondary-action').textContent = '🖨️ Печать';
+    }
+    if (!IS_HTTP_CONTEXT) {
+      $('mic-hint').textContent = 'Локальный файл: текст, фото, ИИ, PDF и печать работают. Для микрофона откройте сайт по HTTPS (GitHub Pages).';
     }
   }
 
@@ -1554,6 +2243,7 @@
     $('rt-warranty').classList.toggle('active', repairType === 'warranty');
     $('rt-nonwarranty').classList.toggle('active', repairType === 'non-warranty');
     if (persist) saveAllState();
+    updateDocsLiveBadge();
   }
 
   formIds.forEach(id => {
@@ -1563,6 +2253,9 @@
       }
       if (id === 'f-comment') {
         autoResizeComment();
+      }
+      if (id === 'notes-inp' || id === 'f-tool') {
+        updateDocsLiveBadge();
       }
       if (id === 'f-master') {
         const v = $('f-master').value.trim();
@@ -1576,7 +2269,6 @@
     });
   });
 
-  // Normalize sum field on blur so empty/zero/dashes cleanly render the long dash in preview
   $('f-sum').addEventListener('blur', () => {
     const cleaned = sanitizePaidSum($('f-sum').value);
     if ($('f-sum').value !== cleaned) {
@@ -1585,12 +2277,17 @@
     }
   });
 
-  // Desktop shortcut: Ctrl+Enter inside notes triggers AI fill
   $('notes-inp').addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       $('btn-fill-ai').click();
     }
+  });
+  $('api-key-inp').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('btn-save-api').click(); }
+  });
+  $('pin-inp').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('btn-save-pin').click(); }
   });
 
   $('rt-warranty').addEventListener('click', () => setRepairType('warranty'));
@@ -1598,12 +2295,22 @@
   $('chk-keep-rules').addEventListener('change', () => {
     safeSet(KEEP_RULES_STORE, $('chk-keep-rules').checked ? '1' : '0');
   });
+  $('docs-mode-select').addEventListener('change', () => {
+    safeSet(DOCS_MODE_STORE, getDocsMode());
+    updateDocsLiveBadge();
+  });
+  $('btn-clear-docs-cache').addEventListener('click', () => {
+    safeRemove(DOCS_CACHE_STORE);
+    updateDocsCacheHint();
+    updateDocsLiveBadge();
+    showToast('Кэш документации очищен', 'ok');
+  });
   $('btn-add-part-row').addEventListener('click', () => {
     if (partsValues.length >= MAX_PARTS_ROWS) {
       return showToast('Максимум ' + MAX_PARTS_ROWS + ' строк запчастей', 'err');
     }
     partsValues.push('');
-    renderPartsRows();
+    renderPartsRows(partsValues.length - 1);
     saveAllState();
   });
   $('btn-remove-part-row').addEventListener('click', () => {
@@ -1615,7 +2322,14 @@
     saveAllState();
   });
 
-  // --- Hardened PIN Lock Logic (Hashed storage + Brute-force cooldown + Inert background) ---
+  // Auto-refresh date if tab stays open overnight on workshop PC
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      syncCurrentDateIfAuto();
+    }
+  });
+
+  // --- Hardened PIN Lock Logic (SHA-256 + Brute-force cooldown + Full Inert background + Quick Lock) ---
   let pinBuffer = '';
   let pinVerifying = false;
 
@@ -1626,19 +2340,27 @@
 
   function setAppLockedUI(locked) {
     $('pin-screen').classList.toggle('locked', locked);
-    const hdr = $('app-header');
-    const main = $('app-main');
-    if (hdr) hdr.inert = locked;
-    if (main) main.inert = locked;
+    ['app-header', 'app-main', 'masters-modal', 'history-modal', 'fs-overlay'].forEach(id => {
+      const el = $(id);
+      if (el) el.inert = locked;
+    });
     if (locked) {
+      closeMastersModal();
+      closeHistoryModal();
+      closeSettingsPanel();
+      $('fs-overlay').classList.remove('open');
       $('print-img').removeAttribute('src');
+    } else {
+      requestAnimationFrame(() => { autoResizeComment(); updateScale(); });
     }
   }
 
   function updatePinHint() {
-    $('pin-status-hint').textContent = hasConfiguredPin()
-      ? 'PIN-код включён (защищённое хеширование).'
+    const configured = hasConfiguredPin();
+    $('pin-status-hint').textContent = configured
+      ? 'PIN-код включён (SHA-256 защита).'
       : 'PIN-код не установлен.';
+    $('btn-lock-now').classList.toggle('visible', configured);
   }
 
   function checkPinOnStart() {
@@ -1679,13 +2401,17 @@
         if (/^\d{4}$/.test(stored)) {
           if (attempt === stored) {
             ok = true;
-            const hashed = await hashPin(attempt);
-            safeSet(PIN_STORE, hashed);
+            safeSet(PIN_STORE, await hashPin(attempt));
             updatePinHint();
           }
-        } else if (stored.startsWith('sha256:') || stored.startsWith('h1:')) {
-          const hashed = await hashPin(attempt);
-          ok = (hashed === stored);
+        } else if (stored.startsWith('h1:')) {
+          if (legacyHashPinV1(attempt) === stored) {
+            ok = true;
+            safeSet(PIN_STORE, await hashPin(attempt));
+            updatePinHint();
+          }
+        } else if (stored.startsWith('sha256:')) {
+          ok = ((await hashPin(attempt)) === stored);
         }
       } catch (e) {}
 
@@ -1716,6 +2442,14 @@
     btn.addEventListener('click', () => handlePinInput(btn.dataset.k));
   });
 
+  $('btn-lock-now').addEventListener('click', () => {
+    if (!hasConfiguredPin()) return;
+    pinBuffer = '';
+    renderPinDots();
+    $('pin-err').textContent = '';
+    setAppLockedUI(true);
+  });
+
   $('btn-save-pin').addEventListener('click', async () => {
     const val = $('pin-inp').value.replace(/\D/g, '');
     if (val.length !== 4) return showToast('Введите ровно 4 цифры для PIN-кода', 'err');
@@ -1737,7 +2471,7 @@
     showToast('PIN-код отключён', 'ok');
   });
 
-  // Global keyboard shortcuts (PIN entry + Escape to close modals)
+  // Global Desktop Keyboard Shortcuts (PIN entry, Escape, Ctrl+P crisp print, Ctrl+S PDF download)
   window.addEventListener('keydown', e => {
     if ($('pin-screen').classList.contains('locked')) {
       if (/^\d$/.test(e.key)) { e.preventDefault(); handlePinInput(e.key); }
@@ -1745,8 +2479,22 @@
       else if (e.key === 'Escape') { e.preventDefault(); handlePinInput('C'); }
       return;
     }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey) {
+      const low = e.key.toLowerCase();
+      if (low === 'p') {
+        e.preventDefault();
+        runPrintAction();
+        return;
+      }
+      if (low === 's') {
+        e.preventDefault();
+        $('btn-download-pdf').click();
+        return;
+      }
+    }
     if (e.key === 'Escape') {
       if ($('fs-overlay').classList.contains('open')) $('fs-overlay').classList.remove('open');
+      else if ($('history-modal').classList.contains('open')) closeHistoryModal();
       else if ($('masters-modal').classList.contains('open')) closeMastersModal();
     }
   });
@@ -1774,6 +2522,14 @@
     updateApiStatusUI();
     closeSettingsPanel();
     showToast('API-ключ сохранён', 'ok');
+  });
+  $('btn-delete-api').addEventListener('click', () => {
+    safeRemove(API_KEY_STORE);
+    safeRemove(MODEL_STORE);
+    $('api-key-inp').value = '';
+    $('api-key-inp').type = 'password';
+    updateApiStatusUI();
+    showToast('API-ключ удалён из этого браузера', 'ok');
   });
 
   // --- Memory-Safe Image Compression Helper (ObjectURL) ---
@@ -1830,6 +2586,7 @@
       $('photo-thumb').src = res.dataUrl;
       $('photo-size-info').textContent = res.w + '×' + res.h + ' px • ~' + res.kb + ' КБ';
       $('photo-preview-wrap').classList.add('has-photo');
+      updateDocsLiveBadge();
       showToast('Фото инструмента прикреплено', 'ok');
     } catch (e) {
       showToast(e.message || 'Не удалось загрузить фото', 'err');
@@ -1848,9 +2605,39 @@
     photoBase64 = '';
     $('photo-thumb').removeAttribute('src');
     $('photo-preview-wrap').classList.remove('has-photo');
+    updateDocsLiveBadge();
   });
 
-  // --- Operating / Warranty Conditions Photos Upload (up to 3 high-res readable photos) ---
+  // --- Operating / Warranty Conditions Upload (Images or Validated PDF manuals, up to 3 files) ---
+  function readPdfFileForAi(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('Пустой файл'));
+      if (file.size > MAX_PDF_BYTES) return reject(new Error('PDF слишком большой (макс. 12 МБ)'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Ошибка чтения PDF'));
+      reader.onload = () => {
+        try {
+          const bytes = new Uint8Array(reader.result);
+          if (bytes.length < 5 || bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46 || bytes[4] !== 0x2D) {
+            return reject(new Error('Файл не является корректным PDF-документом'));
+          }
+          const kb = Math.round(bytes.length / 1024);
+          const base64 = uint8ToBase64(bytes);
+          resolve({
+            base64,
+            mime: 'application/pdf',
+            isPdf: true,
+            name: file.name || 'Инструкция.pdf',
+            kb
+          });
+        } catch (err) {
+          reject(err);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
   function renderRulesPhotos() {
     const box = $('rules-box');
     const thumbs = $('rules-thumbs');
@@ -1861,50 +2648,76 @@
     rulesPhotos.forEach((item, idx) => {
       const wrap = document.createElement('div');
       wrap.className = 'rule-thumb-item';
-      const img = document.createElement('img');
-      img.src = item.dataUrl;
-      img.alt = 'Условия ' + (idx + 1);
+      if (item.isPdf) {
+        const tile = document.createElement('div');
+        tile.className = 'rule-thumb-pdf';
+        const icon = document.createElement('span');
+        icon.textContent = '📄';
+        const label = document.createElement('span');
+        label.className = 'pdf-name';
+        label.textContent = item.name || 'PDF';
+        label.title = (item.name || 'PDF') + (item.kb ? ` (${item.kb} КБ)` : '');
+        tile.appendChild(icon);
+        tile.appendChild(label);
+        wrap.appendChild(tile);
+      } else {
+        const img = document.createElement('img');
+        img.src = item.dataUrl;
+        img.alt = 'Условия ' + (idx + 1);
+        wrap.appendChild(img);
+      }
       const del = document.createElement('button');
       del.type = 'button';
       del.className = 'rule-thumb-del';
       del.textContent = '✕';
-      del.title = 'Удалить фото условий';
+      del.title = 'Удалить файл условий';
       del.addEventListener('click', () => {
         rulesPhotos.splice(idx, 1);
         renderRulesPhotos();
       });
-      wrap.appendChild(img);
       wrap.appendChild(del);
       thumbs.appendChild(wrap);
     });
+    updateDocsLiveBadge();
   }
 
   async function handleRulesImageFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
     if (rulesPhotos.length >= MAX_RULES_PHOTOS) {
-      return showToast('Максимум 3 фото условий. Удалите лишнее перед добавлением.', 'err');
+      return showToast('Максимум 3 файла условий. Удалите лишнее перед добавлением.', 'err');
     }
     let added = 0;
+    let lastErrMsg = '';
     for (const file of files) {
       if (rulesPhotos.length >= MAX_RULES_PHOTOS) break;
       try {
-        const res = await compressImageFile(file, 1400, 0.80);
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+        const res = isPdf
+          ? await readPdfFileForAi(file)
+          : await compressImageFile(file, 1400, 0.80);
+        const currentKb = rulesPhotos.reduce((s, r) => s + (r.kb || 0), 0);
+        if (currentKb + (res.kb || 0) > MAX_TOTAL_RULES_KB) {
+          lastErrMsg = 'Общий размер файлов условий превышает 12 МБ';
+          continue;
+        }
         rulesPhotos.push(res);
         added++;
-      } catch (err) {}
+      } catch (err) {
+        lastErrMsg = err.message || '';
+      }
     }
     renderRulesPhotos();
     if (added > 0) {
-      showToast(`Добавлено фото условий: ${added} (ИИ учтёт их при заполнении)`, 'ok');
+      showToast(`Добавлено файлов условий: ${added} (ИИ учтёт их при заполнении)`, 'ok');
     } else {
-      showToast('Не удалось обработать выбранные фото', 'err');
+      showToast(lastErrMsg || 'Не удалось обработать выбранные файлы', 'err');
     }
   }
 
   $('btn-rules-photo').addEventListener('click', () => {
     if (rulesPhotos.length >= MAX_RULES_PHOTOS) {
-      return showToast('Максимум 3 фото условий. Удалите лишнее перед добавлением.', 'err');
+      return showToast('Максимум 3 файла условий. Удалите лишнее перед добавлением.', 'err');
     }
     saveAllState();
     $('rules-input').click();
@@ -1919,7 +2732,7 @@
   $('btn-clear-rules').addEventListener('click', () => {
     rulesPhotos = [];
     renderRulesPhotos();
-    showToast('Фото условий очищены');
+    showToast('Файлы условий очищены');
   });
 
   // Desktop Drag & Drop onto Photo Slots
@@ -1952,6 +2765,7 @@
     if (!items) return;
     for (const item of items) {
       if (item.type.startsWith('image/')) {
+        e.preventDefault();
         handleToolImageFile(item.getAsFile());
         break;
       }
@@ -1967,6 +2781,7 @@
     area.value = cur ? (cur + '\n' + val) : val;
     e.target.value = '';
     saveAllState();
+    updateDocsLiveBadge();
     showToast('Шаблон добавлен', 'ok');
   });
 
@@ -2072,6 +2887,7 @@
   let mediaRecorder = null;
   let mediaStream = null;
   let audioChunks = [];
+  let recSessionToken = 0;
   let isStartingRecording = false;
   let isRecordingAudio = false;
   let isTranscribingAudio = false;
@@ -2115,7 +2931,7 @@
 
   function uint8ToBase64(bytes) {
     let bin = '';
-    const chunk = 0x8000;
+    const chunk = 0x4000;
     for (let i = 0; i < bytes.length; i += chunk) {
       bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
     }
@@ -2245,13 +3061,17 @@
       return showToast('Вставьте и сохраните Gemini API-ключ в Настройках', 'err');
     }
 
+    if (transcribeAbort) transcribeAbort.abort();
+    const ctrl = new AbortController();
+    transcribeAbort = ctrl;
     isTranscribingAudio = true;
     updateMicButtonState('processing');
-    const ctrl = new AbortController();
-    const tOut = setTimeout(() => ctrl.abort(), 35000);
+    let timedOut = false;
+    const tOut = setTimeout(() => { timedOut = true; ctrl.abort(); }, 35000);
 
     try {
       const audioPayload = await blobToAudioPayload(blob);
+      if (ctrl.signal.aborted) return;
       const candidates = await getCandidateModels(apiKey, ctrl.signal);
 
       let transcript = '';
@@ -2271,6 +3091,7 @@
         }
       }
 
+      if (ctrl.signal.aborted) return;
       if (!succeeded) throw lastErr || new Error('Не удалось расшифровать аудио');
 
       safeSet(MODEL_STORE, usedModel);
@@ -2281,20 +3102,24 @@
         const cur = area.value.trim();
         area.value = cur ? (cur + ' ' + transcript) : transcript;
         saveAllState();
+        updateDocsLiveBadge();
         showToast('Голос расшифрован', 'ok');
       } else {
         showToast('Речь не распознана (слишком тихо)', 'err');
       }
     } catch (e) {
       if (e.name === 'AbortError') {
-        showToast('Превышено время расшифровки. Проверьте VPN.', 'err');
+        if (timedOut) showToast('Превышено время расшифровки. Проверьте VPN.', 'err');
       } else {
         showToast('Ошибка расшифровки: ' + e.message, 'err');
       }
     } finally {
       clearTimeout(tOut);
-      isTranscribingAudio = false;
-      updateMicButtonState('idle');
+      if (transcribeAbort === ctrl) {
+        transcribeAbort = null;
+        isTranscribingAudio = false;
+        updateMicButtonState('idle');
+      }
     }
   }
 
@@ -2307,17 +3132,26 @@
       return showToast('Сначала сохраните Gemini API-ключ в Настройках', 'err');
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-      return showToast('Запись микрофона недоступна в этом браузере. Откройте сайт по HTTPS в Chrome или Edge.', 'err');
+      return showToast('Запись микрофона недоступна (нужен HTTPS, например GitHub Pages, в Chrome/Edge).', 'err');
     }
 
+    const myToken = ++recSessionToken;
     isStartingRecording = true;
     updateMicButtonState('starting');
     saveAllState();
 
     try {
-      mediaStream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
       });
+
+      if (myToken !== recSessionToken) {
+        stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+        updateMicButtonState('idle');
+        return;
+      }
+
+      mediaStream = stream;
 
       const mimePrefs = [
         'audio/webm;codecs=opus',
@@ -2350,6 +3184,10 @@
         mediaRecorder = null;
         isRecordingAudio = false;
 
+        if (myToken !== recSessionToken) {
+          updateMicButtonState('idle');
+          return;
+        }
         if (elapsedMs < 400 || blob.size < 500) {
           updateMicButtonState('idle');
           showToast('Запись слишком короткая', 'err');
@@ -2409,7 +3247,16 @@
   }
 
   function abortSilentRecording() {
-    if (!isRecordingAudio && !mediaStream) return;
+    recSessionToken++;
+    if (transcribeAbort) {
+      transcribeAbort.abort();
+      transcribeAbort = null;
+      isTranscribingAudio = false;
+    }
+    if (!isRecordingAudio && !mediaStream && !isStartingRecording) {
+      updateMicButtonState('idle');
+      return;
+    }
     isRecordingAudio = false;
     clearInterval(recTimerInterval);
     clearTimeout(recMaxTimeout);
@@ -2431,7 +3278,129 @@
     else startSilentRecording();
   });
 
-  // --- Gemini API: Act Generation (Anti-Hallucination + Detailed Complex Cases + Rules OCR) ---
+  // --- Gemini API: Grounded PDF Documentation Lookup on numberone.tools (with page citation) ---
+  function pickBestNumberOneUrl(urls) {
+    let fallback = '';
+    for (const raw of urls) {
+      const safe = sanitizeNumberOneUrl(raw);
+      if (!safe) continue;
+      if (/\.pdf(?:\?|$)/i.test(safe)) return safe;
+      if (!fallback) fallback = safe;
+    }
+    return fallback;
+  }
+
+  function parseDocsLookupText(text, groundingChunks, urlMetaList) {
+    const raw = String(text || '').trim();
+    if (!raw) return null;
+
+    const modelMatch = raw.match(/^MODEL:\s*(.+)$/im);
+    const sourceMatch = raw.match(/^SOURCE:\s*(.+)$/im);
+    const rulesIdx = raw.search(/^RULES:\s*/im);
+
+    const model = modelMatch ? modelMatch[1].trim().slice(0, 140) : '';
+    const candidateUrls = [];
+    if (sourceMatch) candidateUrls.push(sourceMatch[1].trim());
+    if (Array.isArray(urlMetaList)) {
+      urlMetaList.forEach(item => {
+        if (item && item.retrievedUrl) candidateUrls.push(item.retrievedUrl);
+      });
+    }
+    if (Array.isArray(groundingChunks)) {
+      groundingChunks.forEach(ch => {
+        if (ch && ch.web && ch.web.uri) candidateUrls.push(ch.web.uri);
+      });
+    }
+    const sourceUrl = pickBestNumberOneUrl(candidateUrls);
+
+    let rulesText = rulesIdx !== -1
+      ? raw.slice(rulesIdx).replace(/^RULES:\s*/i, '').trim()
+      : raw;
+
+    if (!rulesText || /^(нет|не найдено|none|n\/a|-)$/i.test(rulesText)) return null;
+    if (rulesText.length > 3000) rulesText = rulesText.slice(0, 3000).trim();
+
+    return { model, sourceUrl, rulesText };
+  }
+
+  async function callGeminiDocsLookup(apiKey, modelName, photoPart, notes, signal, disableThinking = true, useUrlContext = true) {
+    if (!isValidModelName(modelName)) throw new Error('Некорректное имя модели');
+    const genConfig = {
+      temperature: 0.1,
+      maxOutputTokens: 1300
+    };
+    if (disableThinking) {
+      if (/2\.5/i.test(modelName)) genConfig.thinkingConfig = { thinkingBudget: 0 };
+      else if (/gemini-3/i.test(modelName)) genConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+    }
+
+    const userParts = [];
+    if (photoPart) {
+      userParts.push({ text: 'Фото инструмента / шильдика / коробки:' });
+      userParts.push(photoPart);
+    }
+    userParts.push({
+      text:
+`Заметки мастера:
+${notes || '(текст не введён, определи модель по фото)'}
+
+Задача:
+1. Определи точное наименование и артикул модели инструмента Number One по фото и/или заметкам мастера.
+2. Найди через Google Search на сайте site:numberone.tools официальный PDF-файл руководства по эксплуатации / паспорта (приоритетно ищи прямой .pdf на site:numberone.tools) для этой модели. Если PDF найден — обязательно изучи его содержимое (оглавление, разделы по эксплуатации и гарантийным обязательствам). Если для конкретной модели PDF не найден — найди официальные правила эксплуатации и гарантийные условия Number One на site:numberone.tools для данного типа инструмента.
+3. Сделай точную выжимку РЕАЛЬНЫХ условий эксплуатации, ограничений и оснований для отказа в гарантии, которые относятся к ситуации мастера.
+4. УКАЗАНИЕ СТРАНИЦЫ И ПУНКТА (СТРОГО ПО ФАКТУ):
+   - Если в найденном PDF-файле или оглавлении явно указан номер страницы (например, в колонтитуле, нумерации страниц PDF или содержании) и/или название раздела и номер пункта — ОБЯЗАТЕЛЬНО укажи их рядом с соответствующим правилом в формате: [Раздел «...», п. X, стр. Y] или [стр. Y].
+   - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО придумывать, угадывать или примерно оценивать номер страницы или номер пункта! Если номер страницы в найденном тексте не виден — просто не пиши номер страницы.
+
+Ответь строго в формате 3 строк/блоков без лишних пояснений:
+MODEL: <точное название и артикул модели>
+SOURCE: <прямая ссылка https://numberone.tools/...pdf или страница товара, либо оставь пустым>
+RULES:
+<точная выжимка условий эксплуатации и исключений из гарантии с указанием раздела, пункта и стр. X при их наличии>`
+    });
+
+    const canTryUrlContext = useUrlContext && (/2\.5|gemini-3/i.test(modelName));
+    const tools = canTryUrlContext
+      ? [{ google_search: {} }, { url_context: {} }]
+      : [{ google_search: {} }];
+
+    const body = {
+      contents: [{ role: 'user', parts: userParts }],
+      tools,
+      generationConfig: genConfig
+    };
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify(body),
+      signal
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      if (res.status === 400 && disableThinking && /thinking/i.test(txt)) {
+        return callGeminiDocsLookup(apiKey, modelName, photoPart, notes, signal, false, useUrlContext);
+      }
+      if (res.status === 400 && canTryUrlContext && /url_context|urlContext|tool|not supported/i.test(txt)) {
+        return callGeminiDocsLookup(apiKey, modelName, photoPart, notes, signal, disableThinking, false);
+      }
+      throw buildApiError(res.status, txt);
+    }
+
+    const data = await res.json();
+    const cand = data?.candidates?.[0];
+    const outText = cand?.content?.parts?.map(p => p.text || '').join('') || '';
+    const chunks = cand?.groundingMetadata?.groundingChunks || [];
+    const urlMeta = cand?.urlContextMetadata?.urlMetadata || [];
+    return parseDocsLookupText(outText, chunks, urlMeta);
+  }
+
+  // --- Gemini API: Act Generation (Anti-Hallucination + Detailed Complex Cases + Page Citations) ---
   async function callGeminiModel(apiKey, modelName, parts, signal, disableThinking = true) {
     if (!isValidModelName(modelName)) throw new Error('Некорректное имя модели');
     const genConfig = {
@@ -2450,7 +3419,7 @@
         parts: [{
           text:
 `Ты — технический специалист сервисного центра по ремонту электро- и бензоинструмента Number One.
-Твоя задача: заполнить поля «Акта передачи из ремонта» строго по фактам от мастера, фото инструмента/шильдика и (если загружены) фото условий эксплуатации или гарантийного талона.
+Твоя задача: заполнить поля «Акта передачи из ремонта» строго по фактам от мастера, фото инструмента/шильдика и (если загружены) фото/PDF условий эксплуатации или найденной документации с numberone.tools.
 
 СТРОГИЕ ПРАВИЛА ПРОТИВ ВЫДУМОК И ПО ЗАПОЛНЕНИЮ ПОЛЕЙ:
 1. ЗАПРЕЩЕНО придумывать неисправности, сломанные детали, трещины, деформации или замену запчастей, о которых мастер НЕ говорил!
@@ -2464,14 +3433,16 @@
    - Если в заметках мастера указана стоимость / сумма платного ремонта (например: «платный ремонт на 3500», «сумма 2800 рублей», «итого 4 500 руб.», «вышло 1200») — ОБЯЗАТЕЛЬНО запиши в поле "sum" точную сумму цифрами (например, "3500" или "4 500"), БЕЗ слова «руб.» и БЕЗ знака валюты!
    - Если ремонт бесплатный (гарантийный, по лояльности СЦ) или сумма не называлась — поле "sum" ОБЯЗАНО быть пустой строкой "".
 4. Если приложено фото инструмента/коробки/шильдика — бери точное название, бренд и модель инструмента с этого фото в приоритете.
-5. Если приложены фото условий эксплуатации / гарантийного талона / инструкции:
-   - Внимательно прочитай текст на этих фото и сопоставь слова мастера с реальными правилами.
-   - В поле "comment" составь грамотное, вежливое и аргументированное техническое заключение с опорой на конкретные формулировки (и точный номер пункта, если он явно виден на фото). ЗАПРЕЩЕНО выдумывать номера пунктов, которых нет на фото!
+5. Если приложены фото/PDF условий эксплуатации, гарантийного талона, инструкции ИЛИ передана найденная документация с сайта numberone.tools:
+   - Внимательно прочитай текст документации и сопоставь слова мастера с реальными правилами и основаниями для отказа в гарантии.
+   - В поле "comment" составь грамотное, вежливое и аргументированное техническое заключение с опорой на конкретные формулировки из документации.
+   - ССЫЛКА НА СТРАНИЦУ И ПУНКТ (при наличии): если в приложенном PDF/фото или найденной документации с numberone.tools явно указан номер страницы (стр. X), название раздела и/или номер пункта (п. X) — ОБЯЗАТЕЛЬНО укажи ссылку на страницу (и пункт/раздел при наличии) прямо в комментарии (например: «согласно руководству по эксплуатации (раздел „Гарантийные обязательства“, стр. 12)» или «согласно инструкции по эксплуатации (п. 4.2, стр. 9)»).
+   - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО придумывать или угадывать номер страницы или пункта, если они явно не указаны в документе!
 6. Поля "work1" и "work2" — только реально выполненные работы (кратко, до 68 символов на строку, например: "Диагностика инструмента", "Замена цилиндро-поршневой группы и регулировка карбюратора"). Если работа одна, "work2" оставь "".
 7. Поле "repairType": строго "warranty" (гарантийный случай / заводской брак) или "non-warranty" (платный ремонт, негарантийный случай, нарушение условий эксплуатации, отказ в гарантии, перегрузка, мороз, либо ремонт в рамках лояльности/исключения).
-8. ПОЛЕ "comment" (АДАПТИВНАЯ ДЕТАЛИЗАЦИЯ — бланк автоматически расширяется до 14 строк при необходимости):
+8. ПОЛЕ "comment" (АДАПТИВНАЯ ДЕТАЛИЗАЦИЯ — бланк автоматически расширяется до 16 строк при необходимости):
    - Для простой/стандартной ситуации: 2–4 чётких предложения (200–360 символов).
-   - ДЛЯ СЛОЖНОЙ СИТУАЦИИ В РЕМОНТЕ (множественные дефекты, спорный или негарантийный отказ, следы самостоятельного вскрытия, нарушение условий эксплуатации по инструкции/талону, ремонт в рамках лояльности с оговорками, сложная диагностика двигателя/гидравлики/электрики): ОБЯЗАТЕЛЬНО опиши ситуацию ПОДРОБНО и аргументированно (5–10 предложений, до 950 символов)! Подробно раскрой все названные мастером факты: результаты вскрытия и диагностики, причинно-следственную связь возникновения неисправности, ссылки на конкретные положения приложенных условий эксплуатации (если есть фото), объём и результат выполненных работ (или обоснование отказа), а также чёткие рекомендации клиенту по дальнейшей эксплуатации. При этом НИЧЕГО не выдумывай сверх фактов мастера и фото!
+   - ДЛЯ СЛОЖНОЙ СИТУАЦИИ В РЕМОНТЕ (множественные дефекты, спорный или негарантийный отказ, следы самостоятельного вскрытия, нарушение условий эксплуатации по инструкции/талону, ремонт в рамках лояльности с оговорками, сложная диагностика двигателя/гидравлики/электрики): ОБЯЗАТЕЛЬНО опиши ситуацию ПОДРОБНО и аргументированно (5–10 предложений, до 950 символов)! Подробно раскрой все названные мастером факты: результаты вскрытия и диагностики, причинно-следственную связь возникновения неисправности, ссылки на конкретные положения и страницы документации (если есть), объём и результат выполненных работ (или обоснование отказа), а также чёткие рекомендации клиенту по дальнейшей эксплуатации. При этом НИЧЕГО не выдумывай сверх фактов мастера и документации!
 9. БЕЗУПРЕЧНАЯ ОРФОГРАФИЯ, ПУНКТУАЦИЯ И ГРАММАТИКА (СТРОГО ОБЯЗАТЕЛЬНО):
    - Все поля акта (toolName, work1, work2, parts, comment) должны быть написаны абсолютно грамотным русским языком в официально-деловом техническом стиле.
    - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ любые орфографические, пунктуационные, грамматические ошибки, опечатки, пропущенные буквы или запятые, несогласованные падежи, роды и числа.
@@ -2520,11 +3491,35 @@
   }
 
   function extractJson(raw) {
-    const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    const cleaned = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    try {
+      const direct = JSON.parse(cleaned);
+      if (direct && typeof direct === 'object' && !Array.isArray(direct)) return direct;
+    } catch (e) {}
+
     const start = cleaned.indexOf('{');
-    const end = cleaned.lastIndexOf('}');
-    if (start === -1 || end === -1 || end <= start) throw new Error('Некорректный формат ответа ИИ');
-    return JSON.parse(cleaned.slice(start, end + 1));
+    if (start === -1) throw new Error('Некорректный формат ответа ИИ');
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let i = start; i < cleaned.length; i++) {
+      const ch = cleaned[i];
+      if (inStr) {
+        if (esc) { esc = false; continue; }
+        if (ch === '\\') { esc = true; continue; }
+        if (ch === '"') inStr = false;
+      } else {
+        if (ch === '"') inStr = true;
+        else if (ch === '{') depth++;
+        else if (ch === '}') {
+          depth--;
+          if (depth === 0) {
+            return JSON.parse(cleaned.slice(start, i + 1));
+          }
+        }
+      }
+    }
+    throw new Error('Некорректный формат ответа ИИ');
   }
 
   function setAiLoading(loading, label = '') {
@@ -2556,20 +3551,74 @@
       return showToast('Надиктуйте/напишите описание или прикрепите фото', 'err');
     }
 
+    const docsMode = getDocsMode();
+    const triggerMatch = detectNonWarrantyTrigger(notes);
+    const shouldCheckSiteDocs = (rulesPhotos.length === 0) && (
+      docsMode === 'always' || (docsMode === 'auto' && Boolean(triggerMatch))
+    );
+
     aiAbort = new AbortController();
     const currentAbort = aiAbort;
     const t0 = Date.now();
-    const timeoutMs = rulesPhotos.length > 0 ? 40000 : 25000;
+    const timeoutMs = shouldCheckSiteDocs ? 45000 : (rulesPhotos.length > 0 ? 40000 : 25000);
     const hardTimeout = setTimeout(() => { currentAbort.abort(); }, timeoutMs);
     clearInterval(aiTickTimer);
-    setAiLoading(true, rulesPhotos.length > 0 ? 'Анализирую фото условий и текст... (0 с)' : 'Отправляю запрос в Gemini... (0 с)');
+
+    let aiPhaseLabel = rulesPhotos.length > 0
+      ? 'Читаю файлы условий и заполняю акт...'
+      : 'Обработка ИИ...';
+    setAiLoading(true, aiPhaseLabel + ' (0 с)');
     aiTickTimer = setInterval(() => {
       const sec = Math.floor((Date.now() - t0) / 1000);
-      $('ai-status-text').textContent = (rulesPhotos.length > 0 ? 'Читаю условия и заполняю акт... (' : 'Обработка ИИ... (') + sec + ' с)';
+      $('ai-status-text').textContent = `${aiPhaseLabel} (${sec} с)`;
     }, 500);
 
     try {
       const candidates = await getCandidateModels(apiKey, currentAbort.signal);
+
+      let siteDocsInfo = null;
+      if (shouldCheckSiteDocs) {
+        const cached = findCachedDocsForInput(notes, $('f-tool').value);
+        if (cached) {
+          siteDocsInfo = {
+            model: cached.model,
+            sourceUrl: cached.sourceUrl || '',
+            rulesText: cached.rulesText,
+            fromCache: true
+          };
+        } else {
+          aiPhaseLabel = 'Ищу документацию на numberone.tools...';
+          $('ai-status-text').textContent = `${aiPhaseLabel} (${Math.floor((Date.now() - t0) / 1000)} с)`;
+          const photoPart = photoBase64 ? { inlineData: { mimeType: photoMime, data: photoBase64 } } : null;
+          for (const m of candidates.slice(0, 3)) {
+            try {
+              const found = await callGeminiDocsLookup(apiKey, m, photoPart, notes, currentAbort.signal, true);
+              if (found && found.rulesText) {
+                siteDocsInfo = { ...found, fromCache: false };
+                const cacheKey = buildCanonicalDocsCacheKey(found.model, notes);
+                if (cacheKey.length >= 4) {
+                  const cacheObj = loadDocsCache();
+                  cacheObj[cacheKey] = {
+                    model: found.model || cacheKey,
+                    sourceUrl: found.sourceUrl || '',
+                    rulesText: found.rulesText,
+                    savedAt: Date.now()
+                  };
+                  saveDocsCache(cacheObj);
+                }
+                break;
+              }
+            } catch (err) {
+              if (err.name === 'AbortError' || err.fatal) throw err;
+            }
+          }
+        }
+      }
+
+      aiPhaseLabel = siteDocsInfo
+        ? 'Заполняю акт с учётом документации...'
+        : (rulesPhotos.length > 0 ? 'Читаю файлы условий и заполняю акт...' : 'Заполняю акт...');
+      $('ai-status-text').textContent = `${aiPhaseLabel} (${Math.floor((Date.now() - t0) / 1000)} с)`;
 
       const parts = [];
       if (photoBase64) {
@@ -2577,13 +3626,23 @@
         parts.push({ inlineData: { mimeType: photoMime, data: photoBase64 } });
       }
       if (rulesPhotos.length > 0) {
-        parts.push({ text: `Фото условий эксплуатации / гарантийного талона (${rulesPhotos.length} шт.). Изучи текст правил на этих фото и используй реальные формулировки/пункты для грамотного заключения:` });
+        parts.push({ text: `Приложенные файлы условий эксплуатации / гарантийного талона / PDF-инструкции (${rulesPhotos.length} шт.). Изучи текст правил в этих файлах и используй реальные формулировки, названия разделов, номера пунктов и ТОЧНЫЕ номера страниц (стр. X, если видны в PDF/на фото) для аргументированного заключения:` });
         rulesPhotos.forEach(rp => {
           parts.push({ inlineData: { mimeType: rp.mime, data: rp.base64 } });
         });
+      } else if (siteDocsInfo && siteDocsInfo.rulesText) {
+        parts.push({
+          text: `Найденная официальная документация с сайта numberone.tools${siteDocsInfo.model ? ' для модели ' + siteDocsInfo.model : ''}:
+${siteDocsInfo.rulesText}
+
+Используй эти реальные правила и ограничения эксплуатации для грамотного и аргументированного заключения в поле comment. Если в приведённой документации указан номер страницы (стр. X), раздел и/или номер пункта — ОБЯЗАТЕЛЬНО сошлись на них в комментарии. Не выдумывай номера страниц или пунктов, которых нет в тексте выше.`
+        });
       }
       parts.push({
-        text: `Заметки мастера:\n${notes || '(текст не введён, определи данные по приложенным фото)'}\n\nЗаполни JSON строго по фактам без домыслов. Если ситуация сложная, опиши её подробно и аргументированно в поле comment.`
+        text: `Заметки мастера:
+${notes || '(текст не введён, определи данные по приложенным фото)'}
+
+Заполни JSON строго по фактам без домыслов. Если ситуация сложная, опиши её подробно и аргументированно в поле comment.`
       });
 
       let rawReply = '';
@@ -2607,29 +3666,45 @@
 
       const parsed = extractJson(rawReply);
       syncCurrentDateIfAuto();
-      if (parsed.toolName) $('f-tool').value = String(parsed.toolName).trim();
-      $('f-work1').value = parsed.work1 ? String(parsed.work1).trim() : '';
-      $('f-work2').value = parsed.work2 ? String(parsed.work2).trim() : '';
+      const resolvedTool = (parsed.toolName ? String(parsed.toolName).trim().slice(0, 140) : '') || (siteDocsInfo && siteDocsInfo.model) || '';
+      if (resolvedTool) $('f-tool').value = resolvedTool;
+      $('f-work1').value = parsed.work1 ? String(parsed.work1).trim().slice(0, 120) : '';
+      $('f-work2').value = parsed.work2 ? String(parsed.work2).trim().slice(0, 120) : '';
 
       let extractedParts = [];
       if (Array.isArray(parsed.parts)) {
-        extractedParts = parsed.parts.map(p => String(p || '').trim()).filter(Boolean);
+        extractedParts = parsed.parts.map(p => String(p || '').trim().slice(0, 100)).filter(Boolean);
       } else {
         ['part1','part2','part3','part4','part5','part6','part7','part8'].forEach(k => {
-          if (parsed[k] && String(parsed[k]).trim()) extractedParts.push(String(parsed[k]).trim());
+          if (parsed[k] && String(parsed[k]).trim()) extractedParts.push(String(parsed[k]).trim().slice(0, 100));
         });
       }
       partsValues = normalizePartsList(extractedParts);
       renderPartsRows();
 
       $('f-sum').value = sanitizePaidSum(parsed.sum);
-      $('f-comment').value = parsed.comment ? String(parsed.comment).trim() : '';
+      $('f-comment').value = parsed.comment ? String(parsed.comment).trim().slice(0, 1400) : '';
       autoResizeComment();
       if (parsed.repairType === 'warranty' || parsed.repairType === 'non-warranty') {
         setRepairType(parsed.repairType, false);
       }
       saveAllState();
-      showToast(rulesPhotos.length > 0 ? 'Акт заполнен с учётом условий эксплуатации!' : 'Акт заполнен! Проверь бланк и печатай', 'ok');
+
+      if (siteDocsInfo) {
+        const labelModel = siteDocsInfo.model || resolvedTool || 'Number One';
+        updateDocsLiveBadge({
+          cls: 'ready',
+          text: siteDocsInfo.fromCache
+            ? `⚡ Учтены условия ${labelModel} (из кэша)`
+            : `📘 Учтены условия ${labelModel} (с numberone.tools, сохранено в кэш)`,
+          url: siteDocsInfo.sourceUrl || 'https://numberone.tools/'
+        });
+        showToast('Акт заполнен с учётом документации numberone.tools!', 'ok');
+      } else if (rulesPhotos.length > 0) {
+        showToast('Акт заполнен с учётом приложенных условий!', 'ok');
+      } else {
+        showToast('Акт заполнен! Проверь бланк и печатай', 'ok');
+      }
     } catch (e) {
       if (e.name === 'AbortError') {
         showToast('Запрос отменён или превысил таймаут. Проверь VPN.', 'err');
@@ -2664,6 +3739,9 @@
   window.addEventListener('resize', updateScale);
   window.addEventListener('orientationchange', () => setTimeout(updateScale, 120));
   window.addEventListener('load', () => { autoResizeComment(); updateScale(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { autoResizeComment(); updateScale(); }).catch(() => {});
+  }
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(updateScale).observe($('preview-shell'));
   }
@@ -2689,7 +3767,6 @@
     ctx.restore();
   }
 
-  // Paragraph-aware word wrapper (preserves manual line breaks & safely splits overlong tokens)
   function wrapLines(ctx, text, firstLineMaxW, otherLineMaxW, maxLines) {
     const rawText = (text || '').replace(/\r/g, '');
     if (!rawText.trim()) return [];
@@ -2758,7 +3835,6 @@
     ctx.restore();
   }
 
-  // Fits cell text by gently stepping down font size only if wider than cell (never clips model/part names unnecessarily)
   function drawFittedText(ctx, text, x, y, maxW, baseSize, weight = '400') {
     if (!text) return;
     ctx.save();
@@ -2801,14 +3877,21 @@
     const virtW = 794;
     const mx = 16;
     const contentW = virtW - mx * 2;
-    const commFontSize = Math.min(13, dataFont + 0.2);
+    let commFontSize = Math.min(13, dataFont + 0.2);
 
-    // Pre-measure comment lines so complex detailed descriptions never get truncated
     const measCanvas = document.createElement('canvas');
     const measCtx = measCanvas.getContext('2d');
-    measCtx.font = `400 ${commFontSize}px Arial, sans-serif`;
     const commText = $('f-comment').value.trim();
-    const cLines = wrapLines(measCtx, commText, contentW - 94, contentW - 4, MAX_COMMENT_LINES);
+    measCtx.font = `400 ${commFontSize}px Arial, sans-serif`;
+    let cLines = wrapLines(measCtx, commText, contentW - 94, contentW - 4, MAX_COMMENT_LINES + 4);
+    if (cLines.length > 14) {
+      commFontSize = 11.6;
+      lineStep = Math.min(lineStep, 20.5);
+      measCtx.font = `400 ${commFontSize}px Arial, sans-serif`;
+      cLines = wrapLines(measCtx, commText, contentW - 92, contentW - 4, MAX_COMMENT_LINES);
+    } else if (cLines.length > MAX_COMMENT_LINES) {
+      cLines = cLines.slice(0, MAX_COMMENT_LINES);
+    }
     const commRowCount = Math.max(MIN_COMMENT_LINES, cLines.length);
 
     const sumY = ys[ys.length - 1] + sumGap;
@@ -2948,7 +4031,7 @@
       ctx.restore();
     }
 
-    // Fill text values (auto-fitted so long names/works never get awkwardly cut off)
+    // Fill text values
     ctx.textAlign = 'left';
     ctx.fillStyle = '#000000';
     drawFittedText(ctx, $('f-tool').value.trim(), mx + c1 + 6, dataBaseline(1), c2 + c3 - 12, dataFont);
@@ -2990,7 +4073,7 @@
     }
     ctx.fillText('руб. (Заполняется, если платный ремонт)', boxX + boxW + 8, sumY);
 
-    // 5. Comment (5..14 dynamic ruled rows)
+    // 5. Comment (5..16 dynamic ruled rows)
     ctx.fillStyle = '#111111';
     ctx.font = `400 ${commFontSize}px Arial, sans-serif`;
     ctx.fillText('Комментарий:', mx, commStartY);
@@ -3070,7 +4153,6 @@
     const drawX = +((pageW - drawW) / 2).toFixed(2);
     const drawY = +(pageH - marginTop - drawH).toFixed(2);
 
-    // Exact PDF 1.4 header + 4-byte binary comment marker
     pushStr('%PDF-1.4\n');
     pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
 
@@ -3137,6 +4219,8 @@
   async function generateOutputs() {
     syncCurrentDateIfAuto();
     saveAllState();
+    recordCurrentActToHistory();
+
     const canvas = renderActCanvas();
     const jpegUrl = canvas.toDataURL('image/jpeg', 0.94);
     lastPdfBlob = jpegDataUrlToPdfBlob(jpegUrl, canvas.width, canvas.height);
@@ -3198,9 +4282,48 @@
     }
   }
 
-  $('btn-share-pdf').addEventListener('click', () => runExportLocked(async () => {
+  function runPrintAction() {
+    return runExportLocked(async () => {
+      const canvas = await generateOutputs();
+      const printImg = $('print-img');
+      printImg.src = canvas.toDataURL('image/png');
+      try {
+        if (printImg.decode) await printImg.decode();
+      } catch (e) {}
+      lastManualPrintPrepAt = Date.now();
+      await new Promise(r => setTimeout(r, 60));
+      window.print();
+    });
+  }
+
+  // Primary & Secondary buttons adapt cleanly between Mobile (Share PDF + Print) and Desktop (Print + PNG)
+  $('btn-primary-action').addEventListener('click', () => {
+    if (hasNativeFileShare) {
+      runExportLocked(async () => {
+        await generateOutputs();
+        await shareOrDownloadFile(lastPdfBlob, lastFileBase + '.pdf', 'application/pdf');
+      });
+    } else {
+      runPrintAction();
+    }
+  });
+
+  $('btn-secondary-action').addEventListener('click', () => {
+    if (hasNativeFileShare) {
+      runPrintAction();
+    } else {
+      runExportLocked(async () => {
+        await generateOutputs();
+        triggerDownload(lastPngBlob, lastFileBase + '.png');
+        showToast('PNG сохранён: ' + lastFileBase + '.png', 'ok');
+      });
+    }
+  });
+
+  $('btn-download-pdf').addEventListener('click', () => runExportLocked(async () => {
     await generateOutputs();
-    await shareOrDownloadFile(lastPdfBlob, lastFileBase + '.pdf', 'application/pdf');
+    triggerDownload(lastPdfBlob, lastFileBase + '.pdf');
+    showToast('PDF сохранён: ' + lastFileBase + '.pdf', 'ok');
   }));
 
   $('btn-ready-share-pdf').addEventListener('click', () => runExportLocked(async () => {
@@ -3213,36 +4336,23 @@
     await shareOrDownloadFile(lastPngBlob, lastFileBase + '.png', 'image/png');
   }));
 
-  $('btn-download-pdf').addEventListener('click', () => runExportLocked(async () => {
-    await generateOutputs();
-    triggerDownload(lastPdfBlob, lastFileBase + '.pdf');
-    showToast('PDF сохранён: ' + lastFileBase + '.pdf', 'ok');
-  }));
+  $('btn-close-ready').addEventListener('click', () => {
+    $('ready-card').classList.remove('show');
+  });
 
-  // Ensure native Ctrl+P on Desktop PC always renders the fresh act before printing (when unlocked)
+  // Fallback for native browser File -> Print menu
   window.addEventListener('beforeprint', () => {
     if ($('pin-screen').classList.contains('locked')) {
       $('print-img').removeAttribute('src');
       return;
     }
+    if (Date.now() - lastManualPrintPrepAt < 1500) return;
     try {
       syncCurrentDateIfAuto();
       const canvas = renderActCanvas();
       $('print-img').src = canvas.toDataURL('image/png');
     } catch (e) {}
   });
-
-  // Crisp Top-Half A4 Print via Dedicated Image Container
-  $('btn-print').addEventListener('click', () => runExportLocked(async () => {
-    const canvas = await generateOutputs();
-    const printImg = $('print-img');
-    printImg.src = canvas.toDataURL('image/png');
-    try {
-      if (printImg.decode) await printImg.decode();
-    } catch (e) {}
-    await new Promise(r => setTimeout(r, 60));
-    window.print();
-  }));
 
   $('btn-fullscreen').addEventListener('click', () => runExportLocked(async () => {
     await generateOutputs();
@@ -3251,10 +4361,31 @@
   $('btn-fs-close').addEventListener('click', () => {
     $('fs-overlay').classList.remove('open');
   });
+  $('fs-overlay').addEventListener('click', e => {
+    if (e.target === $('fs-overlay')) $('fs-overlay').classList.remove('open');
+  });
 
-  $('btn-clear').addEventListener('click', () => {
+  // 2-tap Safe Reset (prevents accidental loss of a completed act)
+  function disarmClearButton() {
+    clearArmed = false;
+    clearTimeout(clearConfirmTimer);
+    const btn = $('btn-clear');
+    btn.classList.remove('btn-confirm-warn');
+    btn.textContent = '🗑️ Сброс';
+  }
+
+  function hasUnsavedFormContent() {
+    const textIds = ['f-tool','f-work1','f-work2','f-sum','f-comment','notes-inp'];
+    if (textIds.some(id => $(id).value.trim().length > 0)) return true;
+    if (partsValues.some(v => v.trim().length > 0)) return true;
+    if (photoBase64) return true;
+    return false;
+  }
+
+  function performResetForm() {
+    disarmClearButton();
     if (aiAbort) aiAbort.abort();
-    if (isRecordingAudio || mediaStream) abortSilentRecording();
+    abortSilentRecording();
     ['f-tool','f-work1','f-work2','f-sum','f-comment','notes-inp'].forEach(id => {
       $(id).value = '';
     });
@@ -3282,8 +4413,23 @@
     $('fs-img').removeAttribute('src');
     $('print-img').removeAttribute('src');
     $('ready-card').classList.remove('show');
+    updateDocsLiveBadge();
     saveAllState();
     showToast('Бланк очищен (мастер ' + (selectedMaster || 'SD') + ' сохранён)', 'ok');
+  }
+
+  $('btn-clear').addEventListener('click', () => {
+    if (!clearArmed && hasUnsavedFormContent()) {
+      clearArmed = true;
+      const btn = $('btn-clear');
+      btn.classList.add('btn-confirm-warn');
+      btn.textContent = '⚠️ Точно?';
+      showToast('Нажмите «Точно?» ещё раз для очистки бланка');
+      clearTimeout(clearConfirmTimer);
+      clearConfirmTimer = setTimeout(disarmClearButton, 3500);
+      return;
+    }
+    performResetForm();
   });
 
   // Init
